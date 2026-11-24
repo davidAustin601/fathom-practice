@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taxes · Fathom Practice Guide</title>
+<meta name="description" content="Track estimated payments, see your self-employment tax, check your 1099s, and keep the year&#x27;s tax figures verified.">
+<style>
+:root { --ink:#000; --paper:#FFF5E0; --surface:#FFF; --yellow:#FFD84D; --graphite:#484848;
+  --pink:#FF8FAB; --orange:#FFB35C; --green:#7ED957; --cyan:#6FD0E0; --purple:#B79CFF; --hint:#4B3BD6; }
+* { box-sizing: border-box; }
+html { scroll-padding-top: 16px; }
+body { margin:0; background:var(--paper); color:var(--ink);
+  font: 500 17px/1.6 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
+a { color: var(--ink); text-decoration-thickness: 2px; text-underline-offset: 2px; }
+a:hover { background: var(--yellow); }
+.skip { position:absolute; left:-999px; }
+.skip:focus { left:16px; top:16px; background:var(--yellow); padding:6px 10px; border:2px solid var(--ink); z-index:2; }
+.site { display:grid; grid-template-columns: 290px minmax(0, 1fr); gap: 32px; max-width: 1240px; margin: 0 auto; padding: 32px 20px 64px; }
+.masthead { grid-column: 1 / -1; background: var(--yellow); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink);
+  padding: 14px 20px; display:flex; flex-wrap:wrap; align-items: baseline; gap: 6px 18px; }
+.masthead .name { font-size: 24px; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; text-decoration: none; }
+.masthead .name:hover { background: none; }
+.masthead .sub { color: var(--graphite); font-weight: 600; }
+.masthead nav { margin-left: auto; font-size: 15px; font-weight: 700; }
+.masthead nav a { margin-left: 14px; }
+.toc { align-self: start; position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto;
+  background: var(--surface); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); padding: 14px 16px; font-size: 15px; }
+.toc summary { font-weight: 900; letter-spacing: 1.2px; text-transform: uppercase; font-size: 14px; cursor: pointer; }
+.toc h2 { font-size: 12px; letter-spacing: 1.3px; text-transform: uppercase; color: var(--graphite); margin: 14px 0 4px; }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc li { margin: 2px 0; }
+.toc a { text-decoration: none; display:block; padding: 2px 6px; border: 2px solid transparent; }
+.toc a[aria-current="page"] { background: var(--yellow); border-color: var(--ink); font-weight: 800; }
+.toc .num { display:inline-block; min-width: 1.6em; color: var(--graphite); font-variant-numeric: tabular-nums; }
+main { min-width: 0; }
+article { background: var(--surface); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); padding: 28px 36px 36px; }
+h1 { font-size: 34px; line-height: 1.15; font-weight: 900; margin: 0 0 6px; }
+.kicker { font-size: 13px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; color: var(--graphite); margin: 0 0 4px; }
+.lede { font-size: 19px; color: var(--ink); margin: 10px 0 18px; }
+h2 { font-size: 23px; font-weight: 900; margin: 36px 0 8px; padding-top: 14px; border-top: 3px solid var(--ink); }
+h3 { font-size: 18px; font-weight: 800; margin: 24px 0 6px; }
+h2 a.anchor, h3 a.anchor { text-decoration: none; color: var(--graphite); margin-left: 6px; font-weight: 600; opacity: 0; }
+h2:hover a.anchor, h3:hover a.anchor { opacity: 1; }
+.sections { background: var(--paper); border: 2px solid var(--ink); padding: 10px 16px; margin: 16px 0 8px; font-size: 15px; }
+.sections strong { font-size: 12px; letter-spacing: 1.3px; text-transform: uppercase; }
+.sections ul { margin: 6px 0 0; padding-left: 20px; columns: 2; column-gap: 28px; }
+ol.steps { counter-reset: step; list-style: none; padding-left: 0; }
+ol.steps > li { counter-increment: step; position: relative; padding-left: 44px; margin: 10px 0; }
+ol.steps > li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px;
+  background: var(--yellow); border: 2px solid var(--ink); font-weight: 900; text-align: center; line-height: 26px; }
+.result { display: block; color: var(--graphite); font-size: 16px; margin-top: 2px; }
+b.ui { font-weight: 800; }
+.menu { font-weight: 800; white-space: nowrap; }
+kbd { font: 700 14px/1 ui-monospace, "SF Mono", Menlo, monospace; background: var(--surface); border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink); padding: 2px 6px; white-space: nowrap; }
+code { font: 600 15px ui-monospace, "SF Mono", Menlo, monospace; background: var(--paper); border: 1.5px solid var(--ink); padding: 1px 5px; }
+aside { border: 3px solid var(--ink); padding: 12px 18px; margin: 20px 0; box-shadow: 4px 4px 0 var(--ink); }
+aside h3 { margin: 0 0 6px; font-size: 15px; letter-spacing: 1px; text-transform: uppercase; }
+aside p:last-child, aside ul:last-child { margin-bottom: 0; }
+aside.plain { background: #E6F7FA; }
+aside.cpa { background: #F0EAFF; }
+aside.privacy { background: #FFE6EE; }
+aside.note { background: var(--paper); box-shadow: none; border-width: 2px; }
+dl.fields { margin: 12px 0; }
+dl.fields dt { font-weight: 800; margin-top: 12px; }
+dl.fields dd { margin: 2px 0 0 0; padding-left: 16px; border-left: 3px solid var(--yellow); }
+table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 16px; }
+th { background: var(--ink); color: #fff; text-align: left; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; padding: 8px 10px; }
+td { border-bottom: 1.5px solid var(--ink); padding: 8px 10px; vertical-align: top; }
+tr:nth-child(even) td { background: var(--paper); }
+figure.shot { margin: 22px 0; }
+figure.shot img { max-width: 100%; max-height: 640px; width: auto; height: auto; border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); background: var(--paper); display:block; }
+figure.shot .missing { border: 3px dashed var(--graphite); padding: 18px; color: var(--graphite); font-size: 14px; background: var(--paper); }
+figcaption { font-size: 15px; color: var(--graphite); margin-top: 10px; }
+.pager { display: flex; justify-content: space-between; gap: 16px; margin-top: 28px; }
+.pager a { flex: 1; background: var(--surface); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); padding: 10px 14px; text-decoration: none; font-weight: 800; }
+.pager a:hover { background: var(--yellow); }
+.pager .dir { display:block; font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--graphite); font-weight: 700; }
+.pager .next { text-align: right; }
+.contents-part { margin: 26px 0 6px; font-size: 13px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--graphite); border: 0; padding: 0; }
+.contents li { margin: 10px 0; }
+.contents a { font-weight: 800; }
+.contents .summary { display:block; color: var(--graphite); font-size: 15px; }
+.start { display:inline-block; background: var(--yellow); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink);
+  padding: 8px 16px; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; text-decoration: none; }
+footer { grid-column: 1 / -1; color: var(--graphite); font-size: 14px; }
+.chapter + .chapter { margin-top: 40px; }
+@media (max-width: 960px) {
+  .site { grid-template-columns: 1fr; gap: 20px; padding-top: 16px; }
+  /* On a narrow screen the chapter comes first and the contents after it. */
+  .masthead { order: 1; } main { order: 2; } .site > nav { order: 3; } footer { order: 4; }
+  .masthead nav { margin-left: 0; } .masthead nav a { margin: 0 14px 0 0; }
+  .toc { position: static; max-height: none; }
+  article { padding: 20px 18px 26px; }
+  .sections ul { columns: 1; }
+}
+@page { size: letter; margin: 0.6in 0.65in; }
+@media print {
+  body { background: #fff; font-size: 11pt; }
+  .print-contents { break-after: page; }
+  .site { display: block; padding: 0; max-width: none; }
+  .toc, .pager, .masthead nav, .skip, h2 a.anchor, h3 a.anchor { display: none; }
+  .masthead, article, aside, figure.shot img, .pager a, kbd { box-shadow: none; }
+  article { border: 0; padding: 0; }
+  .chapter { break-before: page; }
+  a { text-decoration: none; }
+  figure, aside, table { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the guide</a>
+<div class="site">
+<header class="masthead"><a class="name" href="index.html">Fathom Practice Guide</a><span class="sub">The user guide for Fathom Practice 1.0</span>
+<nav><a href="../index.html">Support</a><a href="../privacy.html">Privacy</a></nav></header>
+<nav aria-label="Guide contents"><details class="toc" open><summary>Contents</summary><ol><li><a href="index.html">Guide home</a></li><li><a href="all.html">The whole guide on one page</a></li></ol><h2>Start here</h2><ol><li><a href="welcome.html"><span class="num">1</span>Welcome</a></li><li><a href="getting-started.html"><span class="num">2</span>Getting Started</a></li><li><a href="working-in-fathom.html"><span class="num">3</span>Working in Fathom</a></li></ol><h2>Money</h2><ol><li><a href="income.html"><span class="num">4</span>Income</a></li><li><a href="expenses.html"><span class="num">5</span>Expenses</a></li><li><a href="mileage.html"><span class="num">6</span>Mileage</a></li><li><a href="importing.html"><span class="num">7</span>Importing from your bank</a></li></ol><h2>Taxes and planning</h2><ol><li><a href="taxes.html" aria-current="page"><span class="num">8</span>Taxes</a></li><li><a href="set-asides.html"><span class="num">9</span>Set-asides</a></li><li><a href="retirement.html"><span class="num">10</span>Retirement</a></li><li><a href="health.html"><span class="num">11</span>Health</a></li></ol><h2>Your practice</h2><ol><li><a href="supervision.html"><span class="num">12</span>Supervision</a></li><li><a href="licenses-ce.html"><span class="num">13</span>Licenses &amp; CE</a></li><li><a href="resources.html"><span class="num">14</span>Therapy Resources</a></li></ol><h2>Seeing where you stand</h2><ol><li><a href="dashboard.html"><span class="num">15</span>The Dashboard</a></li><li><a href="reports.html"><span class="num">16</span>Reports</a></li><li><a href="year-end.html"><span class="num">17</span>The year-end</a></li></ol><h2>Keeping your data safe</h2><ol><li><a href="backups.html"><span class="num">18</span>Backups, restoring, and moving to a new Mac</a></li><li><a href="privacy-app-lock.html"><span class="num">19</span>Privacy, security, and app lock</a></li><li><a href="settings.html"><span class="num">20</span>Settings reference</a></li></ol><h2>Appendices</h2><ol><li><a href="shortcuts.html"><span class="num">A</span>Keyboard shortcuts</a></li><li><a href="glossary.html"><span class="num">B</span>Glossary</a></li><li><a href="cpa-questions.html"><span class="num">C</span>Questions to bring to your CPA</a></li><li><a href="troubleshooting.html"><span class="num">D</span>Troubleshooting and known limitations</a></li><li><a href="help.html"><span class="num">E</span>Getting help</a></li></ol></details></nav>
+<main id="content"><article><p class="kicker">Chapter 8 · Taxes and planning</p><h1>Taxes</h1><p class="lede">Taxes keeps the tax side of your practice in one place: which estimated payments are due and which you've made, a running estimate of your self-employment tax, the 1099 forms you receive checked against the income you recorded, and the tax figures (rates, limits, and due dates) that every calculation in Fathom depends on. Fathom records and organizes; it doesn't tell you how much to pay. Estimate amounts come from your CPA.</p><nav class="sections" aria-label="In this chapter"><strong>In this chapter</strong><ul><li><a href="#before-you-start">Before you start</a></li><li><a href="#the-overview">The Overview</a></li><li><a href="#check-your-1099s">Check your 1099s</a></li><li><a href="#record-a-payment">Record a payment</a></li><li><a href="#tax-figures">Tax figures</a></li><li><a href="#fields">Fields</a></li><li><a href="#if-something-looks-wrong">If something looks wrong</a></li></ul></nav>
+
+<p>The screen has three views, chosen from the strip at the top: <b class="ui">Overview</b>, <b class="ui">Payments</b>, and <b class="ui">Tax Figures</b>. Everything on them follows the tax year chosen in the header (see <a href="working-in-fathom.html#the-tax-year">The tax year</a>).</p>
+
+<h2 id="before-you-start">Before you start<a class="anchor" href="#before-you-start" aria-label="Link to this section">¶</a></h2>
+<ul>
+  <li>Record your income, expenses, and mileage for the year (<a href="income.html">Income</a>, <a href="expenses.html">Expenses</a>, <a href="mileage.html">Mileage</a>). The self-employment tax estimate and the 1099 check are built from them.</li>
+  <li>Add the accounts you pay taxes from, such as Tax savings at Sample Bank (<span class="menu">Income ▸ Accounts…</span>; see <a href="working-in-fathom.html#lists-you-manage">Lists you manage</a>). An account is optional on a payment, but it helps your records.</li>
+  <li>Check that the year has its tax figures: open <span class="menu">Taxes ▸ Tax Figures</span>. Fathom brings each year's figures with app updates, so most people never enter one (see <a href="#tax-figures">Tax figures</a>).</li>
+</ul>
+
+<aside class="plain">
+  <h3 id="plain-estimated-taxes">In plain terms: Quarterly estimated taxes<a class="anchor" href="#plain-estimated-taxes" aria-label="Link to this section">¶</a></h3>
+  <p>When you work as a 1099 contractor, nobody withholds income tax, Social Security, or Medicare from your pay. Instead, you pay during the year through <strong>estimated tax payments</strong>: federal payments go with Form 1040-ES, and Mississippi payments with the state's estimated tax voucher (Form 80-106). The year is split into four payment periods, P1 through P4, each with its own due date.</p>
+  <p>The periods aren't equal quarters, and the last one's payment is due in January of the following year, because it covers income earned through December 31. So a payment you make in January can belong to last year's taxes. Fathom keeps track of that by recording each payment's <strong>tax year</strong> (the year it's for) separately from the <strong>date paid</strong>.</p>
+  <p>Fathom shows each period's due date from its tax figures (<span class="menu">Taxes ▸ Tax Figures</span>), never from a date built into the app.</p>
+</aside>
+
+<aside class="cpa">
+  <h3 id="cpa-how-much">Ask your CPA<a class="anchor" href="#cpa-how-much" aria-label="Link to this section">¶</a></h3>
+  <p>How much to pay each period, and whether a period needs a payment at all. Fathom tracks what's due and what you've paid; it never suggests an amount. Your CPA will look at your whole household's situation (other income, last year's tax, safe-harbor rules) that Fathom doesn't see.</p>
+</aside>
+
+<h2 id="the-overview">The Overview<a class="anchor" href="#the-overview" aria-label="Link to this section">¶</a></h2>
+<p>Click <b class="ui">Overview</b> to see four panels, top to bottom: <b class="ui">Estimated payments</b>, <b class="ui">Self-employment tax</b>, <b class="ui">Payments to date</b>, and <b class="ui">1099 forms</b> for the year.</p>
+
+<figure class="shot" id="fig-taxes-overview"><img src="images/taxes-overview.png" alt="The estimate grid: one card per period, federal and Mississippi side by side." loading="lazy"><figcaption>The estimate grid: one card per period, federal and Mississippi side by side.</figcaption></figure>
+
+<h3 id="the-estimate-grid">The estimate grid<a class="anchor" href="#the-estimate-grid" aria-label="Link to this section">¶</a></h3>
+<p>The grid has a row for each period (P1 to P4) and a column each for <b class="ui">Federal</b> and <b class="ui">MS</b>. Each card shows the period's due date (for example "DUE APR 15", or the full date with the year when it falls in the next year), the total of the estimate payments you've recorded for it, and a status chip.</p>
+
+<table>
+  <thead><tr><th>Chip</th><th>What it means</th></tr></thead>
+  <tbody>
+    <tr><td><b class="ui">Paid</b></td><td>At least one estimate payment is recorded for this period and jurisdiction. Fathom doesn't judge whether it was enough.</td></tr>
+    <tr><td><b class="ui">Due today</b> or <b class="ui">Due in 12 days</b></td><td>Nothing paid yet, and the due date is within 30 days.</td></tr>
+    <tr><td><b class="ui">Upcoming</b></td><td>Nothing paid yet, and the due date is more than 30 days away.</td></tr>
+    <tr><td><b class="ui">Overdue</b></td><td>Nothing paid, and the due date has passed.</td></tr>
+    <tr><td><b class="ui">Not needed</b></td><td>You marked the period No payment needed (see below). It stops counting as due or overdue anywhere in Fathom.</td></tr>
+    <tr><td><b class="ui">Not configured</b></td><td>Fathom has no due date for this period in its tax figures, so the card reads "No due date". It's never treated as due or overdue. See <a href="#if-something-looks-wrong">If something looks wrong</a>.</td></tr>
+  </tbody>
+</table>
+
+<p>Below the grid, a line reminds you how it works: "Due dates come from Tax Figures. Estimate amounts come from your CPA. Right-click a period you owe nothing for to mark it No payment needed."</p>
+<p>Periods that are overdue or due within 30 days are counted on the Taxes badge in the sidebar (red when one is overdue) and raise a reminder on the <a href="dashboard.html">Dashboard</a>.</p>
+
+<h3 id="record-from-the-grid">Record a payment from the grid<a class="anchor" href="#record-from-the-grid" aria-label="Link to this section">¶</a></h3>
+<ol class="steps">
+  <li>Click the card for the period you paid, such as <b class="ui">Federal</b> P4. <span class="result">Fathom switches to Payments and opens a new payment with the jurisdiction, tax year, and period already filled in.</span></li>
+  <li>Type the date paid and the amount, choose the account it came from, and add the confirmation number if you have one.</li>
+  <li>Press <kbd>⌘↩</kbd> to save. <span class="result">Back on the Overview, the card shows the amount and a <b class="ui">Paid</b> chip.</span></li>
+</ol>
+<p>Clicking a card that already has payments shows those payments instead: Payments opens with a yellow strip reading, for example, "Showing MS P2 estimates". Click <b class="ui">Show All</b> to see every payment again.</p>
+
+<h3 id="mark-no-payment-needed">Mark a period No payment needed<a class="anchor" href="#mark-no-payment-needed" aria-label="Link to this section">¶</a></h3>
+<p>Sometimes you owe nothing for a period: your first year with no tax the year before, a period your CPA said to skip, or payments made before you started using Fathom. Without a payment, Fathom would keep calling that period Overdue. Marking it settles it. Fathom doesn't decide whether a payment was required; the mark only records that you've dealt with it.</p>
+<ol class="steps">
+  <li>On the Overview, right-click (or Control-click) the period's card, for example MS P1.</li>
+  <li>Choose <b class="ui">No Payment Needed</b>. <span class="result">The card's chip changes to <b class="ui">Not needed</b>, and the period no longer counts on the Taxes badge, on the Dashboard's next-estimate tile, or in its due-soon reminders.</span></li>
+</ol>
+<p>To undo the mark, press <kbd>⌘Z</kbd> (the Edit menu calls it Undo No Payment Needed), or right-click the card again and choose <b class="ui">Payment Needed</b>.</p>
+<p>A recorded payment always wins: if you mark a period and later record an estimate for it, the card shows <b class="ui">Paid</b>. The mark stays underneath, so deleting that payment brings back <b class="ui">Not needed</b>, not Overdue. The year-end packet lists marked periods under each jurisdiction's payments (for example "Marked no payment needed: P1"), so your preparer can see the period wasn't forgotten (see <a href="year-end.html">The year-end</a>).</p>
+
+<figure class="shot" id="fig-taxes-not-needed-menu"><img src="images/taxes-not-needed-menu.png" alt="Right-click a period&#x27;s card to mark it, or clear the mark." loading="lazy"><figcaption>Right-click a period's card to mark it, or clear the mark.</figcaption></figure>
+
+<h3 id="the-self-employment-tax-estimate">The self-employment tax estimate<a class="anchor" href="#the-self-employment-tax-estimate" aria-label="Link to this section">¶</a></h3>
+<p>The <b class="ui">Self-employment tax</b> panel works out your Social Security and Medicare tax on your self-employment earnings so far. It's a planning figure for you and your CPA, not a return.</p>
+<p>For the current year, the first column is titled "Through" and today's date, and covers January 1 through today. For a past year it's titled <b class="ui">Full year</b>. From the 31st day of the current year, a second <b class="ui">Full year</b> column appears: a run-rate, not a forecast. It takes your net profit so far, divides by the days that have passed, and multiplies by the days in the year (hover over its title for that explanation).</p>
+<dl class="fields">
+  <dt>Income (net)</dt><dd>Everything you received in the period, after the practice's split and fees, from every source (group practice, individual practice, supervision, other).</dd>
+  <dt>Deductible expenses</dt><dd>Your expenses at their deductible percentages (see <a href="expenses.html">Expenses</a>).</dd>
+  <dt>Mileage deduction</dt><dd>Business trips at the standard mileage rate. Pending trips aren't deducted; if you have any, a note under the panel says how many miles are waiting to be classified.</dd>
+  <dt>Net profit</dt><dd>Income (net) minus deductible expenses minus the mileage deduction. Click the amount to open <span class="menu">Reports ▸ Schedule C summary</span> for the year (see <a href="reports.html">Reports</a>).</dd>
+  <dt>Net earnings (× 92.35%)</dt><dd>The part of your net profit that self-employment tax applies to. The percentage shown comes from Tax Figures.</dd>
+  <dt>Social Security</dt><dd>The Social Security part of the tax, at the rate shown in parentheses. It applies only up to the year's Social Security wage base; hover over the row to see that figure.</dd>
+  <dt>Medicare</dt><dd>The Medicare part, at the rate shown, on all of your net earnings.</dd>
+  <dt>SE tax</dt><dd>Social Security plus Medicare.</dd>
+  <dt>Half of SE tax</dt><dd>The part you can deduct on Schedule 1 of your return. Your CPA will ask for it.</dd>
+</dl>
+<p>A line at the bottom says what's left out: "Excludes W-2 wages and the Additional Medicare Tax; your CPA handles those." For a future tax year the panel says "No figures yet for a future tax year."</p>
+
+<aside class="plain">
+  <h3 id="plain-se-tax">In plain terms: Self-employment tax<a class="anchor" href="#plain-se-tax" aria-label="Link to this section">¶</a></h3>
+  <p>Employees split Social Security and Medicare with their employer: half comes out of the paycheck, and the employer pays the other half. When you're self-employed, you pay both halves yourself. That's <strong>self-employment (SE) tax</strong>, worked out on Schedule SE and paid on top of income tax.</p>
+  <p>It isn't charged on your whole net profit. First, net profit is multiplied by a factor (the "× 92.35%" line), which gives you roughly the same break an employee gets because the employer's half isn't counted as their pay. That result is your <strong>net earnings from self-employment</strong>. Social Security tax applies to net earnings up to a yearly cap (the wage base); Medicare tax applies to all of it.</p>
+  <p>Then half of the SE tax is deductible as an adjustment to income on Schedule 1, which lowers your income tax (not the SE tax itself).</p>
+  <p>Fathom's estimate covers your self-employment from this practice only. It doesn't include income tax, W-2 wages from a job (which share the Social Security cap), the Additional Medicare Tax on higher earnings, or the rule that SE tax applies only once net earnings reach a minimum amount. The rates and the wage base are in <span class="menu">Taxes ▸ Tax Figures</span>.</p>
+</aside>
+
+<aside class="cpa">
+  <h3 id="cpa-se-tax">Ask your CPA<a class="anchor" href="#cpa-se-tax" aria-label="Link to this section">¶</a></h3>
+  <ul>
+    <li>Whether the minimum-earnings threshold for SE tax matters for you. Fathom doesn't apply it.</li>
+    <li>How W-2 wages, if you or your household have them, change your Social Security picture.</li>
+    <li>Whether your taxes set-aside rate covers SE tax as well as federal and Mississippi income tax (see <a href="set-asides.html">Set-asides</a>).</li>
+  </ul>
+</aside>
+
+<h3 id="payments-to-date">Payments to date<a class="anchor" href="#payments-to-date" aria-label="Link to this section">¶</a></h3>
+<p>This panel totals the year's payments by kind (<b class="ui">Estimate</b>, <b class="ui">Extension</b>, <b class="ui">Balance due</b>, <b class="ui">Other</b>) for <b class="ui">Federal</b> and <b class="ui">MS</b>, with a <b class="ui">Total</b> row. As its note says, payments are "Counted by the tax year each payment is for, so a Q4 estimate paid in January counts here."</p>
+
+<h2 id="check-your-1099s">Check your 1099s<a class="anchor" href="#check-your-1099s" aria-label="Link to this section">¶</a></h2>
+<p>The last panel on the Overview, <b class="ui">1099 forms</b> for the year, compares each 1099 you receive with the income Fathom has recorded from that payer, and lists sources you've been paid by that haven't sent one.</p>
+
+<aside class="plain">
+  <h3 id="plain-1099s">In plain terms: Forms 1099-NEC, 1099-K, and 1099-MISC<a class="anchor" href="#plain-1099s" aria-label="Link to this section">¶</a></h3>
+  <p>Businesses that pay you report it to the IRS, and send you a copy, early in the following year:</p>
+  <ul>
+    <li><strong>1099-NEC</strong> (nonemployee compensation): from a business that paid you for your services as a contractor, such as a group practice.</li>
+    <li><strong>1099-K</strong>: from a payment app or card processor that handled payments to you. It reports the gross amount that went through the service, which can include money that isn't income, such as a friend paying you back.</li>
+    <li><strong>1099-MISC</strong>: for other kinds of payments, such as rents or prizes.</li>
+  </ul>
+  <p>The IRS matches these forms against your return, so a form that doesn't agree with what you report can lead to a letter. Checking each form against your own records before you file lets you and your preparer explain any difference. You report all of your income whether or not a form arrives; not every payer has to send one.</p>
+</aside>
+
+<h3 id="add-a-1099">Add a 1099<a class="anchor" href="#add-a-1099" aria-label="Link to this section">¶</a></h3>
+<ol class="steps">
+  <li>On <span class="menu">Taxes ▸ Overview</span>, choose the tax year the form is for in the header.</li>
+  <li>Click <b class="ui">Add 1099…</b> in the 1099 forms panel. <span class="result">The 1099 Forms popover opens with a new, blank form.</span></li>
+  <li>Choose the <b class="ui">Form</b>: 1099-NEC, 1099-K, or 1099-MISC.</li>
+  <li>Type the <b class="ui">Payer</b> as the form shows it, such as <code>Sample Counseling Group</code>.</li>
+  <li>Type the <b class="ui">Amount</b> from the form's main box: box 1 on a 1099-NEC, box 1a on a 1099-K.</li>
+  <li>Under <b class="ui">Source</b>, choose the income source this form should match, such as Group practice. If the form comes from a payment app, choose the <b class="ui">Channel</b> instead (or both, to count only that source's income through that channel).</li>
+  <li>Press <kbd>⌘↩</kbd> to save, then <kbd>⎋</kbd> or click outside to close. <span class="result">The form appears in the panel with its status.</span></li>
+</ol>
+<p>The popover is one of Fathom's managed lists (see <a href="working-in-fathom.html#lists-you-manage">Lists you manage</a>): the year's forms on the left, the selected one's fields on the right, <b class="ui">New</b> (<kbd>⌘N</kbd>) to add another. To change a form later, double-click its row in the panel. <b class="ui">Delete…</b> removes a form for good, after you confirm; forms aren't archived.</p>
+
+<figure class="shot" id="fig-taxes-1099-panel"><img src="images/taxes-1099-panel.png" alt="Each 1099 against what Fathom recorded, then the sources with no form yet." loading="lazy"><figcaption>Each 1099 against what Fathom recorded, then the sources with no form yet.</figcaption></figure>
+
+<h3 id="read-the-1099-panel">Read the 1099 panel<a class="anchor" href="#read-the-1099-panel" aria-label="Link to this section">¶</a></h3>
+<dl class="fields">
+  <dt>Form</dt><dd>NEC, K, or MISC.</dd>
+  <dt>Payer</dt><dd>As you typed it from the form.</dd>
+  <dt>Covers</dt><dd>The source, the channel, or both (for example "Supervision via PayPal") that the form is matched against.</dd>
+  <dt>Reported</dt><dd>The amount on the form.</dd>
+  <dt>Fathom gross</dt><dd>The matching income received in the tax year, counting each payout's gross where you recorded one, otherwise its net. A group practice's 1099-NEC often reports the gross, before its split. Click the amount to see those payouts in Income.</dd>
+  <dt>Fathom net</dt><dd>The same payouts' net. Click to see them.</dd>
+  <dt>Status</dt><dd><b class="ui">Matches gross</b> or <b class="ui">Matches net</b> when the form agrees to the cent with one of the totals. Otherwise a chip such as "$120.00 more reported" or "$80.00 less reported", measured from whichever total is closer.</dd>
+</dl>
+<p>When a form doesn't match, a <b class="ui">Likely</b> list under it suggests where to look. These are suggestions, never conclusions:</p>
+<ul>
+  <li>"Timing: a payment made late in December may have arrived in January." (Fathom checks the first week of the next year, or of this one.)</li>
+  <li>"Personal payments: a 1099-K can include money friends or family sent through the app."</li>
+  <li>"Income not entered in Fathom."</li>
+  <li>"Fathom has income this form doesn't include. Check that each record's source and channel are right."</li>
+</ul>
+<p>The panel's note sums up the gross question: "Gross counts each payout's gross where you recorded it, else its net. Fathom doesn't decide which one your return reports; that's a question for your CPA."</p>
+
+<h3 id="sources-with-no-1099">Sources with no 1099<a class="anchor" href="#sources-with-no-1099" aria-label="Link to this section">¶</a></h3>
+<p>Under <b class="ui">No 1099 entered</b>, Fathom lists each income source that paid you during the year and isn't named on any form, with the net recorded from it. For each one:</p>
+<ul>
+  <li>Click <b class="ui">Add 1099…</b> to enter its form, with the source already chosen.</li>
+  <li>Click <b class="ui">No 1099 Expected</b> if no form is coming. The source moves to a <b class="ui">NO 1099 EXPECTED</b> list below for that year. To take the mark back, click <b class="ui">Expect a 1099</b> beside it there.</li>
+</ul>
+<p>From January 15 through April 15, the <a href="dashboard.html">Dashboard</a> reminds you about last year's sources that are still on this list.</p>
+
+<aside class="cpa">
+  <h3 id="cpa-1099s">Ask your CPA<a class="anchor" href="#cpa-1099s" aria-label="Link to this section">¶</a></h3>
+  <p>Whether your return should report a group practice's income at its gross (with the practice's split as an expense) or at its net, and how to handle a 1099 that doesn't match your records, such as one counting a late-December payment you received in January.</p>
+</aside>
+
+<h2 id="record-a-payment">Record a payment<a class="anchor" href="#record-a-payment" aria-label="Link to this section">¶</a></h2>
+<p>Every tax payment you make, estimate or not, goes on <b class="ui">Payments</b>. The table lists the selected tax year's payments, grouped by the month you paid, newest first, with each month's total and count. Its columns are <b class="ui">Paid</b>, <b class="ui">Jurisdiction</b>, <b class="ui">Tax Year</b>, <b class="ui">Kind</b>, <b class="ui">Period</b>, <b class="ui">Amount</b>, <b class="ui">Account</b>, and <b class="ui">Confirmation</b> (the last two hide when the window is narrow). The number of payments shows at the right of the action strip.</p>
+<ol class="steps">
+  <li>Click <b class="ui">Payments</b>, then press <kbd>⌘N</kbd> (you can press it from any Taxes view). <span class="result">A New Payment form opens in the inspector, set to Estimate and the header's tax year.</span></li>
+  <li>Type the <b class="ui">Date paid</b>, such as <code>t</code> for today (see <a href="working-in-fathom.html#typing-dates">Typing dates</a>).</li>
+  <li>Choose the <b class="ui">Jurisdiction</b>: Federal or Mississippi. <span class="result">For an estimate, the tax year and period fill in from the due date nearest the date paid.</span></li>
+  <li>Check the <b class="ui">Kind</b>, <b class="ui">Tax year</b>, and <b class="ui">Period</b>, and change them if Fathom guessed wrong. Once you pick one yourself, it stays put. Under Period, Fathom shows that period's due date.</li>
+  <li>Type the <b class="ui">Amount</b>, such as <code>2400</code> (see <a href="working-in-fathom.html#typing-amounts">Typing amounts</a>).</li>
+  <li>Choose <b class="ui">Paid from</b>, such as Tax savings, and type the <b class="ui">Confirmation</b> number the IRS or the state gave you.</li>
+  <li>Press <kbd>⌘↩</kbd> to save, or <kbd>⇧⌘↩</kbd> to save and start another (for example the Mississippi payment you made the same day).</li>
+</ol>
+<p>Editing, <kbd>⌘D</kbd> (duplicate, dated today; an estimate moves to the period nearest today), <kbd>⌫</kbd> (delete), and <kbd>⌘Z</kbd> work as everywhere in Fathom (see <a href="working-in-fathom.html#the-inspector">The inspector</a> and <a href="working-in-fathom.html#undo">Undo</a>).</p>
+
+<figure class="shot" id="fig-taxes-payments"><img src="images/taxes-payments.png" alt="A federal estimate in the Payments inspector." loading="lazy"><figcaption>A federal estimate in the Payments inspector.</figcaption></figure>
+
+<h3 id="kinds-of-payment">Kinds of payment<a class="anchor" href="#kinds-of-payment" aria-label="Link to this section">¶</a></h3>
+<dl class="fields">
+  <dt>Estimate</dt><dd>A quarterly estimated payment for one period. It needs a period (P1–P4) and fills that period's card on the Overview.</dd>
+  <dt>Extension</dt><dd>A payment sent with a request for more time to file, usually around the filing deadline.</dd>
+  <dt>Balance due</dt><dd>What you paid with your return because the year's estimates didn't cover the whole tax.</dd>
+  <dt>Other</dt><dd>Anything else, such as a payment after a notice.</dd>
+</dl>
+<p>Only estimates have a period. All kinds count in <a href="#payments-to-date">Payments to date</a>.</p>
+
+<h3 id="tax-year-vs-date-paid">The tax year versus the date paid<a class="anchor" href="#tax-year-vs-date-paid" aria-label="Link to this section">¶</a></h3>
+<p>The <b class="ui">Tax year</b> is the year the payment is for; the date paid is when the money left your account. They often differ: a P4 estimate paid in January, or a balance due paid in April with last year's return. Payments lists by tax year, so a P4 estimate paid in January 2027 appears under 2026, in a January 2027 month group.</p>
+<p>When the tax year you choose isn't the one in the header, a warning says so ("This payment is for 2027, not the selected tax year (2026).") with a <b class="ui">Switch to 2027</b> button. Saving is still allowed; the payment will be listed under its own year. The tax year list starts at 2025 and runs through next year.</p>
+
+<h3 id="possible-duplicates">Possible duplicates<a class="anchor" href="#possible-duplicates" aria-label="Link to this section">¶</a></h3>
+<p>If another payment has the same jurisdiction, period, and amount within 7 days, the Amount field warns: "Possible duplicate: another payment with the same jurisdiction, period, and amount within 7 days." It's only a warning; check the other payment, then save or delete as needed.</p>
+
+<h2 id="tax-figures">Tax figures<a class="anchor" href="#tax-figures" aria-label="Link to this section">¶</a></h2>
+<p><b class="ui">Tax Figures</b> lists every figure Fathom uses for the selected year: the self-employment tax rates and wage base, the standard mileage rate, estimated-payment due dates and period ends, the filing deadline, retirement and HSA contribution limits, and Mississippi's supervision hour requirements. Each one has the dates it's in effect, its value, the source it was checked against, and whether it's been verified.</p>
+<p>Fathom never builds these numbers into the app. When a figure is missing, the screens that need it say "Unavailable" or "Limit not configured" rather than quietly using zero.</p>
+
+<h3 id="where-figures-come-from">Where figures come from<a class="anchor" href="#where-figures-come-from" aria-label="Link to this section">¶</a></h3>
+<ul>
+  <li><strong>With app updates.</strong> Each Fathom Practice update can carry the coming year's figures, researched from primary sources (the IRS, the Social Security Administration, and the Mississippi Department of Revenue) and checked before release. Fathom adds them whenever your data opens. They arrive already verified, dated when they were checked, with the note "Included with Fathom Practice" and the version. A bundled figure never replaces one you've stored or corrected yourself.</li>
+  <li><strong>From a file you import.</strong> If you or your preparer research figures yourselves, <b class="ui">Import Figures…</b> loads them (see <a href="#import-figures">Import a year's figures</a>). Imported figures always arrive unverified.</li>
+  <li><strong>By hand.</strong> You can correct a figure or add a new rate partway through a year.</li>
+</ul>
+<p>Some figures, like the next year's mileage rate or due dates, are published late in the year. From December 1, the <a href="dashboard.html">Dashboard</a> shows a banner when any of next year's expected figures are missing.</p>
+
+<figure class="shot" id="fig-taxes-tax-figures"><img src="images/taxes-tax-figures.png" alt="The year&#x27;s figures, each with its source and verified date." loading="lazy"><figcaption>The year's figures, each with its source and verified date.</figcaption></figure>
+
+<h3 id="read-the-figures-list">Read the figures list<a class="anchor" href="#read-the-figures-list" aria-label="Link to this section">¶</a></h3>
+<dl class="fields">
+  <dt>Key</dt><dd>The figure's short name, such as <code>mileage.business</code> or <code>estimate.federal.p4.due</code>, with its effective dates and filing status underneath.</dd>
+  <dt>Source</dt><dd>Where the figure was checked. Shown when the window is wide enough; always in the inspector.</dd>
+  <dt>Value</dt><dd>An amount, a percentage, cents per mile, a count, or a date.</dd>
+  <dt>Verified</dt><dd>The date someone checked it against its source, or an <b class="ui">Unverified</b> chip.</dd>
+</dl>
+<p>Above the list, a chip reads <b class="ui">All verified</b> or counts the unverified figures, and the <b class="ui">Unverified only</b> checkbox narrows the list to them. Unverified figures for the year also count on the Taxes badge in the sidebar. Use ↑ and ↓ to move through the list.</p>
+
+<h3 id="mark-a-figure-verified">Mark a figure verified<a class="anchor" href="#mark-a-figure-verified" aria-label="Link to this section">¶</a></h3>
+<p>Verifying means you (or your preparer) looked the figure up in its source and it matches.</p>
+<ol class="steps">
+  <li>Select the figure in the list.</li>
+  <li>Compare its value with the source named in the inspector, such as the IRS notice or page.</li>
+  <li>Click <b class="ui">Mark Verified…</b>. <span class="result">A small popup opens with today's date filled in.</span></li>
+  <li>Change the date if you checked it on another day, then click <b class="ui">Mark Verified</b>. <span class="result">The chip turns green and reads Verified, with the date beside it.</span></li>
+</ol>
+
+<h3 id="correct-a-figure">Correct a figure<a class="anchor" href="#correct-a-figure" aria-label="Link to this section">¶</a></h3>
+<p>Use a correction when a figure was wrong from the start: a typo, or a source that was updated.</p>
+<ol class="steps">
+  <li>Select the figure.</li>
+  <li>Change its <b class="ui">From</b> or <b class="ui">To</b> dates, its value, its <b class="ui">Source</b>, or its <b class="ui">Note</b> in the inspector. The value's label matches its kind: Amount, Rate per mile, Percentage, Count, or Date.</li>
+  <li>Click <b class="ui">SAVE CORRECTION</b> (<kbd>⌘↩</kbd>), or <b class="ui">Revert</b> (<kbd>⎋</kbd>) to drop your changes. <span class="result">The figure is changed in place, and everything that uses it updates.</span></li>
+</ol>
+<p>Changing anything but the note clears the figure's verified date, and the inspector warns you first: "Saving this correction clears its verified date." Mark it verified again once you've checked it. A source is required. <kbd>⌘Z</kbd> undoes a correction.</p>
+
+<h3 id="new-rate-from">Add a new rate from a date<a class="anchor" href="#new-rate-from" aria-label="Link to this section">¶</a></h3>
+<p>Use <b class="ui">New Rate From…</b> when a figure really changed partway through the year, as the IRS has occasionally done with the mileage rate. The old value stays in effect for the dates before the change, so earlier records keep their figure.</p>
+<ol class="steps">
+  <li>Select the figure, then click <b class="ui">New Rate From…</b>. <span class="result">A sheet explains that it ends the current row the day before the date you choose, and that the new row starts unverified.</span></li>
+  <li>Type the <b class="ui">Starting</b> date, such as <code>7/1</code>. It must fall after the current row's first day and within its dates.</li>
+  <li>Type the new value, the <b class="ui">Source</b> (required), and a <b class="ui">Note</b> if you like.</li>
+  <li>Click <b class="ui">Add Rate</b>. <span class="result">The list shows two rows for the figure, one ending and one starting.</span></li>
+</ol>
+<p><kbd>⌘Z</kbd> puts the single row back. The button is off for a figure that covers only one day.</p>
+
+<h3 id="import-figures">Import a year's figures<a class="anchor" href="#import-figures" aria-label="Link to this section">¶</a></h3>
+<p>Most people never need this, since app updates bring the figures. It's there if you'd rather research a year yourself, or your preparer gives you a file.</p>
+<ol class="steps">
+  <li>Optional: choose the year in the header and click <b class="ui">Export 2027 Template…</b> (the button names the selected year). Save the file. It lists every figure Fathom needs for that year, with last year's values as hints, ready to fill in from primary sources. It holds no personal information.</li>
+  <li>Click <b class="ui">Import Figures…</b> and choose the filled-in tax-figures file. <span class="result">A preview sheet lists every figure in the file with a chip: <b class="ui">New</b>, <b class="ui">Present</b> (already stored with the same value), <b class="ui">Conflict</b> (a stored figure with a different value covers those dates), or <b class="ui">Refused</b> (with the reason). Figures Fathom expects that the file doesn't have are listed under "Still missing for" the year.</span></li>
+  <li>Read the summary at the top, such as "From tax-figures-2027.json: 23 new."</li>
+  <li>Click the Import button, which names how many figures it will add. <span class="result">The figures arrive unverified, with the note "Imported" and the date.</span></li>
+  <li>Check each one against its source and mark it verified.</li>
+</ol>
+<p>Nothing imports while any figure is refused or in conflict ("Nothing imports until every figure is new or already present."). An import never overwrites a stored figure: fix a conflict with Save Correction or New Rate From…, then import again. One <kbd>⌘Z</kbd> removes the whole import. If you imported a year other than the one in the header, Fathom says so: "Switch the toolbar year to see them."</p>
+
+<h2 id="fields">Fields<a class="anchor" href="#fields" aria-label="Link to this section">¶</a></h2>
+<h3 id="payment-fields">Payment<a class="anchor" href="#payment-fields" aria-label="Link to this section">¶</a></h3>
+<dl class="fields">
+  <dt>Date paid</dt><dd>When the payment left your account. Required. A date in the future warns, as does a date before the tax year starts ("This is paid before the tax year it's for starts.").</dd>
+  <dt>Jurisdiction</dt><dd>Federal or Mississippi. Required.</dd>
+  <dt>Kind</dt><dd>Estimate, Extension, Balance due, or Other. Required; new payments start as Estimate.</dd>
+  <dt>Tax year</dt><dd>The year the payment is for. Required. See <a href="#tax-year-vs-date-paid">The tax year versus the date paid</a>.</dd>
+  <dt>Period</dt><dd>P1 to P4, for estimates only. Required for an estimate. Set from the nearest due date until you pick one; a payment exactly between two due dates goes to the earlier one.</dd>
+  <dt>Amount</dt><dd>Required, more than $0.00.</dd>
+  <dt>Paid from</dt><dd>The account, or None.</dd>
+  <dt>Confirmation</dt><dd>The confirmation number from the payment system, such as the IRS's EFTPS or Mississippi's TAP (Taxpayer Access Point).</dd>
+  <dt>Notes</dt><dd>Anything that helps you or your preparer later. Never client information.</dd>
+</dl>
+<h3 id="form-1099-fields">1099 form<a class="anchor" href="#form-1099-fields" aria-label="Link to this section">¶</a></h3>
+<dl class="fields">
+  <dt>Form</dt><dd>1099-NEC, 1099-K, or 1099-MISC.</dd>
+  <dt>Payer</dt><dd>As the form shows it. Required.</dd>
+  <dt>Amount</dt><dd>The total from the form's main box. Required, more than $0.</dd>
+  <dt>Source</dt><dd>The income source the form should match, or Any source.</dd>
+  <dt>Channel</dt><dd>The payment channel (such as a payment app), or Any channel. Choose a source, a channel, or both.</dd>
+  <dt>Notes</dt><dd>Optional.</dd>
+</dl>
+<h3 id="tax-figure-fields">Tax figure<a class="anchor" href="#tax-figure-fields" aria-label="Link to this section">¶</a></h3>
+<dl class="fields">
+  <dt>From and To</dt><dd>The dates the figure is in effect. A figure can't overlap another row for the same figure.</dd>
+  <dt>Value</dt><dd>Labeled by its kind. A few figures are tables, which can't be edited here.</dd>
+  <dt>Source</dt><dd>Where it was checked, such as the IRS page or notice. Required.</dd>
+  <dt>Note</dt><dd>Optional. Changing only the note keeps the verified date.</dd>
+  <dt>Verified on</dt><dd>A Verified or Unverified chip, and the date.</dd>
+</dl>
+
+<h2 id="if-something-looks-wrong">If something looks wrong<a class="anchor" href="#if-something-looks-wrong" aria-label="Link to this section">¶</a></h2>
+<dl class="fields">
+  <dt>A period says Overdue, but you didn't owe anything</dt><dd>Right-click its card and choose <b class="ui">No Payment Needed</b>. If you paid it outside Fathom, record the payment instead.</dd>
+  <dt>A payment doesn't appear in the list</dt><dd>Check its tax year: Payments shows the header's tax year. A January P4 payment belongs to the year before.</dd>
+  <dt>A card says Not configured, or "No due date"</dt><dd>That year's due date isn't in Tax Figures yet. Due dates for a coming year are published late in the year; an app update usually brings them. You can still record payments.</dd>
+  <dt>"Net profit and SE tax are unavailable."</dt><dd>A figure is missing, such as "There's no IRS mileage rate for 2027 in Fathom yet." Check <span class="menu">Taxes ▸ Tax Figures</span> for that year.</dd>
+  <dt>"This year's totals are far too large to compute."</dt><dd>Look for an amount entered or imported by mistake, such as an extra row of zeros.</dd>
+  <dt>A 1099 shows "more reported"</dt><dd>Read the Likely list. Click the Fathom gross or net total to see which payouts were counted, and check each one's source and channel.</dd>
+  <dt>A source you marked No 1099 Expected should be back</dt><dd>Find it under <b class="ui">NO 1099 EXPECTED</b> at the bottom of the panel and click <b class="ui">Expect a 1099</b>. It returns to the sources with no 1099 entered.</dd>
+  <dt>An import is refused</dt><dd>Each refused figure shows why under its row; correct the file and import again.</dd>
+</dl></article><nav class="pager" aria-label="Previous and next"><a class="prev" href="importing.html"><span class="dir">Previous</span>Importing from your bank</a><a class="next" href="set-asides.html"><span class="dir">Next</span>Set-asides</a></nav></main>
+<footer>Fathom Practice organizes your figures for you and your tax preparer. It isn't tax, legal, or financial advice. © 2026 Christopher Austin</footer>
+</div>
+</body>
+</html>

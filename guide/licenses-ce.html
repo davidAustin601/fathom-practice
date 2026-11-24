@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Licenses &amp; CE · Fathom Practice Guide</title>
+<meta name="description" content="Track each license&#x27;s renewal cycle, its checklist, and the continuing education that counts toward it.">
+<style>
+:root { --ink:#000; --paper:#FFF5E0; --surface:#FFF; --yellow:#FFD84D; --graphite:#484848;
+  --pink:#FF8FAB; --orange:#FFB35C; --green:#7ED957; --cyan:#6FD0E0; --purple:#B79CFF; --hint:#4B3BD6; }
+* { box-sizing: border-box; }
+html { scroll-padding-top: 16px; }
+body { margin:0; background:var(--paper); color:var(--ink);
+  font: 500 17px/1.6 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
+a { color: var(--ink); text-decoration-thickness: 2px; text-underline-offset: 2px; }
+a:hover { background: var(--yellow); }
+.skip { position:absolute; left:-999px; }
+.skip:focus { left:16px; top:16px; background:var(--yellow); padding:6px 10px; border:2px solid var(--ink); z-index:2; }
+.site { display:grid; grid-template-columns: 290px minmax(0, 1fr); gap: 32px; max-width: 1240px; margin: 0 auto; padding: 32px 20px 64px; }
+.masthead { grid-column: 1 / -1; background: var(--yellow); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink);
+  padding: 14px 20px; display:flex; flex-wrap:wrap; align-items: baseline; gap: 6px 18px; }
+.masthead .name { font-size: 24px; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; text-decoration: none; }
+.masthead .name:hover { background: none; }
+.masthead .sub { color: var(--graphite); font-weight: 600; }
+.masthead nav { margin-left: auto; font-size: 15px; font-weight: 700; }
+.masthead nav a { margin-left: 14px; }
+.toc { align-self: start; position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto;
+  background: var(--surface); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); padding: 14px 16px; font-size: 15px; }
+.toc summary { font-weight: 900; letter-spacing: 1.2px; text-transform: uppercase; font-size: 14px; cursor: pointer; }
+.toc h2 { font-size: 12px; letter-spacing: 1.3px; text-transform: uppercase; color: var(--graphite); margin: 14px 0 4px; }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc li { margin: 2px 0; }
+.toc a { text-decoration: none; display:block; padding: 2px 6px; border: 2px solid transparent; }
+.toc a[aria-current="page"] { background: var(--yellow); border-color: var(--ink); font-weight: 800; }
+.toc .num { display:inline-block; min-width: 1.6em; color: var(--graphite); font-variant-numeric: tabular-nums; }
+main { min-width: 0; }
+article { background: var(--surface); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); padding: 28px 36px 36px; }
+h1 { font-size: 34px; line-height: 1.15; font-weight: 900; margin: 0 0 6px; }
+.kicker { font-size: 13px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; color: var(--graphite); margin: 0 0 4px; }
+.lede { font-size: 19px; color: var(--ink); margin: 10px 0 18px; }
+h2 { font-size: 23px; font-weight: 900; margin: 36px 0 8px; padding-top: 14px; border-top: 3px solid var(--ink); }
+h3 { font-size: 18px; font-weight: 800; margin: 24px 0 6px; }
+h2 a.anchor, h3 a.anchor { text-decoration: none; color: var(--graphite); margin-left: 6px; font-weight: 600; opacity: 0; }
+h2:hover a.anchor, h3:hover a.anchor { opacity: 1; }
+.sections { background: var(--paper); border: 2px solid var(--ink); padding: 10px 16px; margin: 16px 0 8px; font-size: 15px; }
+.sections strong { font-size: 12px; letter-spacing: 1.3px; text-transform: uppercase; }
+.sections ul { margin: 6px 0 0; padding-left: 20px; columns: 2; column-gap: 28px; }
+ol.steps { counter-reset: step; list-style: none; padding-left: 0; }
+ol.steps > li { counter-increment: step; position: relative; padding-left: 44px; margin: 10px 0; }
+ol.steps > li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px;
+  background: var(--yellow); border: 2px solid var(--ink); font-weight: 900; text-align: center; line-height: 26px; }
+.result { display: block; color: var(--graphite); font-size: 16px; margin-top: 2px; }
+b.ui { font-weight: 800; }
+.menu { font-weight: 800; white-space: nowrap; }
+kbd { font: 700 14px/1 ui-monospace, "SF Mono", Menlo, monospace; background: var(--surface); border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink); padding: 2px 6px; white-space: nowrap; }
+code { font: 600 15px ui-monospace, "SF Mono", Menlo, monospace; background: var(--paper); border: 1.5px solid var(--ink); padding: 1px 5px; }
+aside { border: 3px solid var(--ink); padding: 12px 18px; margin: 20px 0; box-shadow: 4px 4px 0 var(--ink); }
+aside h3 { margin: 0 0 6px; font-size: 15px; letter-spacing: 1px; text-transform: uppercase; }
+aside p:last-child, aside ul:last-child { margin-bottom: 0; }
+aside.plain { background: #E6F7FA; }
+aside.cpa { background: #F0EAFF; }
+aside.privacy { background: #FFE6EE; }
+aside.note { background: var(--paper); box-shadow: none; border-width: 2px; }
+dl.fields { margin: 12px 0; }
+dl.fields dt { font-weight: 800; margin-top: 12px; }
+dl.fields dd { margin: 2px 0 0 0; padding-left: 16px; border-left: 3px solid var(--yellow); }
+table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 16px; }
+th { background: var(--ink); color: #fff; text-align: left; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; padding: 8px 10px; }
+td { border-bottom: 1.5px solid var(--ink); padding: 8px 10px; vertical-align: top; }
+tr:nth-child(even) td { background: var(--paper); }
+figure.shot { margin: 22px 0; }
+figure.shot img { max-width: 100%; max-height: 640px; width: auto; height: auto; border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); background: var(--paper); display:block; }
+figure.shot .missing { border: 3px dashed var(--graphite); padding: 18px; color: var(--graphite); font-size: 14px; background: var(--paper); }
+figcaption { font-size: 15px; color: var(--graphite); margin-top: 10px; }
+.pager { display: flex; justify-content: space-between; gap: 16px; margin-top: 28px; }
+.pager a { flex: 1; background: var(--surface); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); padding: 10px 14px; text-decoration: none; font-weight: 800; }
+.pager a:hover { background: var(--yellow); }
+.pager .dir { display:block; font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--graphite); font-weight: 700; }
+.pager .next { text-align: right; }
+.contents-part { margin: 26px 0 6px; font-size: 13px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--graphite); border: 0; padding: 0; }
+.contents li { margin: 10px 0; }
+.contents a { font-weight: 800; }
+.contents .summary { display:block; color: var(--graphite); font-size: 15px; }
+.start { display:inline-block; background: var(--yellow); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink);
+  padding: 8px 16px; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; text-decoration: none; }
+footer { grid-column: 1 / -1; color: var(--graphite); font-size: 14px; }
+.chapter + .chapter { margin-top: 40px; }
+@media (max-width: 960px) {
+  .site { grid-template-columns: 1fr; gap: 20px; padding-top: 16px; }
+  /* On a narrow screen the chapter comes first and the contents after it. */
+  .masthead { order: 1; } main { order: 2; } .site > nav { order: 3; } footer { order: 4; }
+  .masthead nav { margin-left: 0; } .masthead nav a { margin: 0 14px 0 0; }
+  .toc { position: static; max-height: none; }
+  article { padding: 20px 18px 26px; }
+  .sections ul { columns: 1; }
+}
+@page { size: letter; margin: 0.6in 0.65in; }
+@media print {
+  body { background: #fff; font-size: 11pt; }
+  .print-contents { break-after: page; }
+  .site { display: block; padding: 0; max-width: none; }
+  .toc, .pager, .masthead nav, .skip, h2 a.anchor, h3 a.anchor { display: none; }
+  .masthead, article, aside, figure.shot img, .pager a, kbd { box-shadow: none; }
+  article { border: 0; padding: 0; }
+  .chapter { break-before: page; }
+  a { text-decoration: none; }
+  figure, aside, table { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the guide</a>
+<div class="site">
+<header class="masthead"><a class="name" href="index.html">Fathom Practice Guide</a><span class="sub">The user guide for Fathom Practice 1.0</span>
+<nav><a href="../index.html">Support</a><a href="../privacy.html">Privacy</a></nav></header>
+<nav aria-label="Guide contents"><details class="toc" open><summary>Contents</summary><ol><li><a href="index.html">Guide home</a></li><li><a href="all.html">The whole guide on one page</a></li></ol><h2>Start here</h2><ol><li><a href="welcome.html"><span class="num">1</span>Welcome</a></li><li><a href="getting-started.html"><span class="num">2</span>Getting Started</a></li><li><a href="working-in-fathom.html"><span class="num">3</span>Working in Fathom</a></li></ol><h2>Money</h2><ol><li><a href="income.html"><span class="num">4</span>Income</a></li><li><a href="expenses.html"><span class="num">5</span>Expenses</a></li><li><a href="mileage.html"><span class="num">6</span>Mileage</a></li><li><a href="importing.html"><span class="num">7</span>Importing from your bank</a></li></ol><h2>Taxes and planning</h2><ol><li><a href="taxes.html"><span class="num">8</span>Taxes</a></li><li><a href="set-asides.html"><span class="num">9</span>Set-asides</a></li><li><a href="retirement.html"><span class="num">10</span>Retirement</a></li><li><a href="health.html"><span class="num">11</span>Health</a></li></ol><h2>Your practice</h2><ol><li><a href="supervision.html"><span class="num">12</span>Supervision</a></li><li><a href="licenses-ce.html" aria-current="page"><span class="num">13</span>Licenses &amp; CE</a></li><li><a href="resources.html"><span class="num">14</span>Therapy Resources</a></li></ol><h2>Seeing where you stand</h2><ol><li><a href="dashboard.html"><span class="num">15</span>The Dashboard</a></li><li><a href="reports.html"><span class="num">16</span>Reports</a></li><li><a href="year-end.html"><span class="num">17</span>The year-end</a></li></ol><h2>Keeping your data safe</h2><ol><li><a href="backups.html"><span class="num">18</span>Backups, restoring, and moving to a new Mac</a></li><li><a href="privacy-app-lock.html"><span class="num">19</span>Privacy, security, and app lock</a></li><li><a href="settings.html"><span class="num">20</span>Settings reference</a></li></ol><h2>Appendices</h2><ol><li><a href="shortcuts.html"><span class="num">A</span>Keyboard shortcuts</a></li><li><a href="glossary.html"><span class="num">B</span>Glossary</a></li><li><a href="cpa-questions.html"><span class="num">C</span>Questions to bring to your CPA</a></li><li><a href="troubleshooting.html"><span class="num">D</span>Troubleshooting and known limitations</a></li><li><a href="help.html"><span class="num">E</span>Getting help</a></li></ol></details></nav>
+<main id="content"><article><p class="kicker">Chapter 13 · Your practice</p><h1>Licenses &amp; CE</h1><p class="lede">Licenses &amp; CE keeps each of your licenses' renewal cycles in one place: the deadline, the CE hours the cycle needs, a checklist of the board's other requirements, and the courses you've completed with their certificates. Fathom adds up your hours for you and reminds you as a deadline nears. It tracks; your licensing board decides what counts.</p><nav class="sections" aria-label="In this chapter"><strong>In this chapter</strong><ul><li><a href="#before-you-start">Before you start</a></li><li><a href="#the-screen">The Licenses &amp;amp; CE screen at a glance</a></li><li><a href="#add-a-license">Add a license</a></li><li><a href="#start-a-cycle">Start a renewal cycle</a></li><li><a href="#edit-a-cycle">Edit or delete a cycle</a></li><li><a href="#work-through-the-checklist">Work through the checklist</a></li><li><a href="#record-a-ce-course">Record a CE course</a></li><li><a href="#renew-a-license">Mark a license renewed</a></li><li><a href="#renewal-alerts">Renewal alerts</a></li><li><a href="#edit-archive-or-delete-a-license">Edit, archive, or delete a license</a></li><li><a href="#find-a-course">Find a course</a></li><li><a href="#fields">Fields</a></li><li><a href="#if-something-looks-wrong">If something looks wrong</a></li></ul></nav>
+
+<h2 id="before-you-start">Before you start<a class="anchor" href="#before-you-start" aria-label="Link to this section">¶</a></h2>
+<ul>
+  <li>Have your license certificate or your board's portal handy: you'll want your license number and the dates of your current renewal period.</li>
+  <li>Gather your CE certificates (PDF or photos) for the current cycle if you'd like to attach them.</li>
+  <li>This screen doesn't follow the tax year in the header. Licenses and CE are shown across every year, because renewal cycles rarely line up with tax years.</li>
+  <li>The inspector, typing dates and hours, and undo work as on every screen; see <a href="working-in-fathom.html">Working in Fathom</a>.</li>
+</ul>
+
+<h2 id="the-screen">The Licenses &amp; CE screen at a glance<a class="anchor" href="#the-screen" aria-label="Link to this section">¶</a></h2>
+<p>Click <b class="ui">Licenses &amp; CE</b> in the sidebar. You'll see:</p>
+<ul>
+  <li><strong>The action strip:</strong> <b class="ui">Add License…</b>, a <b class="ui">Licenses</b> menu (once you have one) for editing them, and the number of CE records on the right.</li>
+  <li><strong>A card for each license</strong> that isn't archived, ordered by deadline. A card shows the cycle's renewal chip, a ring of CE hours earned toward the hours required, the deadline, and how many checklist items are done. Clicking a card makes it yellow and shows its cycle in the panel below.</li>
+  <li><strong>The cycle panel</strong> on the left: the selected license's current cycle, its buttons, and its checklist, with any renewed cycles underneath.</li>
+  <li><strong>The CE table</strong> beside it: every course you've recorded, newest month first. Month headings show that month's hours and number of courses.</li>
+  <li><strong>The inspector</strong> on the right, where you enter and edit a course.</li>
+</ul>
+<p>On a new database the cards are replaced by a line that reads <b class="ui">Add your licenses with Add License… above. Licenses in Mississippi and nine other Southern states start from checked templates.</b></p>
+
+<figure class="shot" id="fig-licenses-ce-screen"><img src="images/licenses-ce-screen.png" alt="A license&#x27;s cycle and checklist beside your CE records." loading="lazy"><figcaption>A license's cycle and checklist beside your CE records.</figcaption></figure>
+
+<h2 id="add-a-license">Add a license<a class="anchor" href="#add-a-license" aria-label="Link to this section">¶</a></h2>
+<p>Most people start from a template: a license whose board, portal, renewal length, usual CE hours, and checklist are already filled in from the board's rules. Ten are included: <b class="ui">AL LPC</b>, <b class="ui">AR LPC</b>, <b class="ui">FL LMHC</b>, <b class="ui">GA LPC</b>, <b class="ui">LA LPC</b>, <b class="ui">MS LPC-S</b>, <b class="ui">NC LCMHC</b>, <b class="ui">SC LPC</b>, <b class="ui">TN LPC-MHSP</b>, and <b class="ui">TX LPC</b>. For any other license, start blank.</p>
+<ol class="steps">
+  <li>Click <b class="ui">Add License…</b> in the action strip. <span class="result">A menu lists the templates, then Blank.</span></li>
+  <li>Choose a template, for example <b class="ui">MS LPC-S</b>, or <b class="ui">Blank</b>. <span class="result">The Add License sheet opens. From a template, a note at the top says when renewal is due, which rules the template comes from and the date they were checked, and "Edit anything that doesn't apply to you."</span></li>
+  <li>Type your <b class="ui">License number</b>, for example <code>S-00000</code>.</li>
+  <li>Check the other fields (see <a href="#license-fields">License fields</a>), and change anything that doesn't fit you. For a blank license, fill in at least <b class="ui">Name</b> and <b class="ui">Usual hours per cycle</b>.</li>
+  <li>Read the checklist and delete any lines that don't apply to you, such as a designation you don't hold.</li>
+  <li>Click <b class="ui">ADD LICENSE</b>. <span class="result">The license's card appears, reading No current renewal cycle, with a Start Cycle… button.</span></li>
+</ol>
+<p>Next, <a href="#start-a-cycle">start its current cycle</a>.</p>
+
+<figure class="shot" id="fig-licenses-ce-add-license"><img src="images/licenses-ce-add-license.png" alt="Adding a license from the Mississippi LPC-S template." loading="lazy"><figcaption>Adding a license from the Mississippi LPC-S template.</figcaption></figure>
+
+<aside class="note"><p>The templates were checked against each board's published rules on the date shown in the sheet (November 21–22, 2026), and the template's note names those rules. Boards change their rules, and your situation may differ, so read each item against your board's current requirements. <strong>Your licensing board has the final word</strong>; Fathom is a place to keep track, not a ruling on what you need.</p></aside>
+
+<h3 id="license-fields">License fields<a class="anchor" href="#license-fields" aria-label="Link to this section">¶</a></h3>
+<dl class="fields">
+  <dt>Name</dt>
+  <dd>A short name for the license, shown on its card and in the <b class="ui">Counts for</b> list, for example <code>MS LPC-S</code>. Required, and each license needs its own: <b class="ui">Another license already has this name.</b></dd>
+  <dt>License number</dt>
+  <dd>Optional. Your number as the board issued it.</dd>
+  <dt>Board</dt>
+  <dd>Optional. The licensing board's name. Templates fill it in.</dd>
+  <dt>Board portal</dt>
+  <dd>Optional. The web address of the board's site or renewal portal, for your reference.</dd>
+  <dt>Designations</dt>
+  <dd>Optional free text, such as "Board Qualified Supervisor" or a telehealth designation.</dd>
+  <dt>Months between renewals</dt>
+  <dd>How long a cycle lasts: <code>24</code> for every two years. From 1 to 120: <b class="ui">Enter the months between renewals, from 1 to 120 (24 for every two years).</b> Used when <b class="ui">Renewed…</b> starts the next cycle.</dd>
+  <dt>Usual hours per cycle</dt>
+  <dd>The CE hours a cycle normally needs. Required, and can be <code>0</code>. Each cycle keeps its own copy, so you can set a different number for one cycle (such as a first renewal that needs no CE) without changing the rest. The footer says so: "Each cycle keeps its own required hours, so a first renewal with no CE can be 0."</dd>
+  <dt>Checklist for each new cycle</dt>
+  <dd>One requirement per line: topic hours, a background check, an exam, record-keeping. These lines are copied into each new cycle as items to tick. Editing them here changes cycles you start from now on, not the current one: "One item per line. Changes apply to cycles started from now on."</dd>
+  <dt>Notes</dt>
+  <dd>Optional, for anything else about the license.</dd>
+</dl>
+
+<h2 id="start-a-cycle">Start a renewal cycle<a class="anchor" href="#start-a-cycle" aria-label="Link to this section">¶</a></h2>
+<p>A cycle is one renewal period: the dates between renewals, and the CE hours due by its deadline. Fathom counts a course toward a cycle when the course counts for that license and was completed between the cycle's start and its deadline.</p>
+<ol class="steps">
+  <li>Click <b class="ui">Start Cycle…</b> on the license's card, or in the panel where it says <b class="ui">No current cycle</b>.</li>
+  <li>Type the date your current renewal period began in <b class="ui">Starts</b>, for example <code>2026-07-01</code>.</li>
+  <li>Type the date your renewal is due in <b class="ui">Deadline</b>, for example <code>2028-06-30</code>.</li>
+  <li>Check <b class="ui">Hours required</b>. It starts at the license's usual hours. For a first renewal that needs no CE, enter <code>0</code>.</li>
+  <li>Click <b class="ui">START CYCLE</b>. <span class="result">The card shows the ring, the deadline, and the checklist count; the panel shows the cycle and its checklist, copied from the license.</span></li>
+</ol>
+<p>Cycles of the same license can't overlap. If the dates you type do, Fathom says <b class="ui">This overlaps the cycle from … to …. Edit or delete that one first (click it under Renewed cycles).</b> The deadline must be on or after the start: <b class="ui">The deadline must be on or after the start.</b></p>
+
+<h2 id="edit-a-cycle">Edit or delete a cycle<a class="anchor" href="#edit-a-cycle" aria-label="Link to this section">¶</a></h2>
+<ol class="steps">
+  <li>Select the license's card.</li>
+  <li>Click <b class="ui">Edit Cycle…</b> in the panel (or, for an older cycle, click its dates under <b class="ui">RENEWED CYCLES</b>).</li>
+  <li>Change <b class="ui">Starts</b>, <b class="ui">Deadline</b>, <b class="ui">Hours required</b>, or <b class="ui">Renewed on</b>. Changing the dates changes which CE counts toward the cycle.</li>
+  <li>Click <b class="ui">SAVE</b>.</li>
+</ol>
+<p><b class="ui">Delete Cycle…</b> in the same sheet removes the cycle and its checklist right away; <kbd>⌘Z</kbd> brings it back. Your CE records aren't affected.</p>
+
+<h2 id="work-through-the-checklist">Work through the checklist<a class="anchor" href="#work-through-the-checklist" aria-label="Link to this section">¶</a></h2>
+<p>The checklist holds the requirements Fathom can't count for you: topic hours (such as ethics), exams, background checks, and paperwork.</p>
+<ul>
+  <li><strong>Tick an item</strong> when you've met it: click its box. <span class="result">Today's date appears beside it.</span> Click again to untick it.</li>
+  <li><strong>Add an item</strong> to this cycle: type it in the <b class="ui">Add an item</b> field under the list and press Return.</li>
+  <li><strong>Rename an item:</strong> Control-click (or right-click) it, choose <b class="ui">Rename…</b>, edit the text, and press Return. <kbd>⎋</kbd> cancels.</li>
+  <li><strong>Delete an item:</strong> Control-click it and choose <b class="ui">Delete Item</b>.</li>
+</ul>
+<p>Every change undoes with <kbd>⌘Z</kbd>. These changes apply to this cycle only; to change the list future cycles start with, edit the license (see <a href="#edit-archive-or-delete-a-license">Edit, archive, or delete a license</a>).</p>
+<p>The hint under the checklist explains the split: <b class="ui">Tick items as you meet them. Topic hours are tracked here by hand; the hours meter counts every approved course in the cycle.</b> In the sample data, Morgan ticked "6 hours ethics or legal issues in counseling (part of the 24)" on August 26, 2026, after the Ethics for Counselors course.</p>
+
+<h2 id="record-a-ce-course">Record a CE course<a class="anchor" href="#record-a-ce-course" aria-label="Link to this section">¶</a></h2>
+<ol class="steps">
+  <li>Press <kbd>⌘N</kbd> on the Licenses &amp; CE screen. <span class="result">The inspector reads New CE Record, with every active license ticked under Counts for.</span></li>
+  <li>Type the date you finished in <b class="ui">Completed</b>, for example <code>10/21</code>.</li>
+  <li>Type the <b class="ui">Course</b> title, for example <code>Working with Grief and Loss</code>.</li>
+  <li>Type the <b class="ui">Provider</b>, for example <code>Online CE Provider</code>.</li>
+  <li>Type the <b class="ui">Hours</b>, for example <code>4</code> or <code>1.5</code>.</li>
+  <li>Under <b class="ui">Counts for</b>, untick any license this course wasn't approved for.</li>
+  <li>Click <b class="ui">Attach…</b> and choose the certificate, or drop it on the inspector (see <a href="#attach-certificates">Attach certificates</a>).</li>
+  <li>Click <b class="ui">SAVE</b>, or press <kbd>⌘↩</kbd>. <span class="result">The course appears in the table, and the license's card adds its hours if it falls inside the current cycle.</span></li>
+</ol>
+<p><kbd>⌘D</kbd> copies the selected course with today's date, ready to edit; certificates aren't copied. To delete a course, select it and press <kbd>⌫</kbd> or click <b class="ui">Delete</b>; <kbd>⌘Z</kbd> brings it back with its certificates.</p>
+
+<aside class="note"><p>On this screen a short date such as <code>10/21</code> means that day in the current calendar year, not the tax year in the header, since CE isn't tied to a tax year. For a course from an earlier year, type the year too: <code>10/21/25</code>.</p></aside>
+
+<aside class="plain">
+  <h3 id="plain-approved-vs-counted">In plain terms: "Approved by a board" and "counts for a license"<a class="anchor" href="#plain-approved-vs-counted" aria-label="Link to this section">¶</a></h3>
+  <p>Boards don't accept every course. Each has its own rules about which providers and topics qualify; one board may accept a course another won't. In Fathom, <b class="ui">Counts for</b> is where you record which of your licenses a course qualifies for, based on what the provider and your board say. Fathom doesn't check this; it trusts your ticks.</p>
+  <p>A course can count for several licenses at once. If you hold licenses in two states and a course is approved by both boards, tick both, and its hours appear on both cards. A course that counts for none warns <b class="ui">This course counts for no license. Tick the boards that approved it.</b> and adds hours to no card.</p>
+  <p>The hours ring counts every hour from courses that count for the license and fall within the cycle's dates. Topic requirements, such as a set number of ethics hours, are checklist items you tick yourself. If you're unsure whether a course qualifies, ask your board before you rely on it.</p>
+</aside>
+
+<h3 id="attach-certificates">Attach certificates<a class="anchor" href="#attach-certificates" aria-label="Link to this section">¶</a></h3>
+<p>Keep each certificate with its course, so it's at hand if the board audits you.</p>
+<ul>
+  <li>Click <b class="ui">Attach…</b> under <b class="ui">Certificates</b> and choose one or more files, or drag files onto the inspector (a dashed outline shows where to drop).</li>
+  <li>PDF, JPEG, PNG, or HEIC, up to 25 MB each. They're stored encrypted inside Fathom.</li>
+  <li>On a new course, attached files show <b class="ui">SAVED WITH THE RECORD</b> until you save. On a saved course, they're attached at once.</li>
+  <li>Click a certificate's name to view it in Fathom.</li>
+  <li>Click <b class="ui">−</b> beside a certificate to remove it. On a saved course, <kbd>⌘Z</kbd> puts it back.</li>
+</ul>
+<p>The table's <b class="ui">Certificate</b> column shows <b class="ui">Yes</b> for each course with at least one attached. The same file can't be attached to a course twice.</p>
+
+<h2 id="renew-a-license">Mark a license renewed<a class="anchor" href="#renew-a-license" aria-label="Link to this section">¶</a></h2>
+<p>When you've renewed with your board, tell Fathom so it can close the cycle and start the next one.</p>
+<ol class="steps">
+  <li>Select the license's card.</li>
+  <li>Click <b class="ui">Renewed…</b> in the panel. <span class="result">The Mark Renewed sheet explains: "Fathom marks this cycle renewed and starts the next one with the license's usual hours and checklist. ⌘Z undoes it."</span></li>
+  <li>Check <b class="ui">Renewed on</b>. It starts at today; type the date you actually renewed if it was earlier.</li>
+  <li>Click <b class="ui">MARK RENEWED</b>.</li>
+</ol>
+<p>Fathom then:</p>
+<ul>
+  <li>Moves the finished cycle under <b class="ui">RENEWED CYCLES</b> with its renewal date.</li>
+  <li>Starts the next cycle the day after the old deadline, running the license's <b class="ui">Months between renewals</b> to the same day of the month. For the sample MS LPC-S cycle ending June 30, 2028, the next runs July 1, 2028, to June 30, 2030.</li>
+  <li>Gives it the license's <b class="ui">Usual hours per cycle</b> and a fresh copy of its checklist.</li>
+</ul>
+<p>Check the new cycle's dates against your board's notice and use <b class="ui">Edit Cycle…</b> if anything differs. If the next cycle would overlap one you already entered, Fathom says <b class="ui">The next cycle would overlap one that already exists. Edit or delete that cycle first.</b></p>
+<p>Marked a cycle renewed by mistake? Press <kbd>⌘Z</kbd>, or open it under <b class="ui">RENEWED CYCLES</b>, clear <b class="ui">Renewed on</b>, and save to make it current again.</p>
+
+<h2 id="renewal-alerts">Renewal alerts<a class="anchor" href="#renewal-alerts" aria-label="Link to this section">¶</a></h2>
+<p>Fathom watches each license's current cycle and speaks up in three places.</p>
+<dl class="fields">
+  <dt>The card's chip</dt>
+  <dd><b class="ui">… days left</b> normally; <b class="ui">Due in … days</b> (or <b class="ui">Due today</b>) once the deadline is 90 days away or less; <b class="ui">Overdue … days</b> once the deadline passes without the cycle being marked renewed. The ring turns orange when the cycle is behind (below) and green once its hours are complete.</dd>
+  <dt>The Dashboard banner</dt>
+  <dd>Within 90 days of the deadline, the Dashboard shows a banner such as "MS LPC-S renewal is due Jun 30, 2028, in 30 days. 11 CE hours short. 5 checklist items unticked." After the deadline it turns red: "… renewal was due …, … days ago, and isn't marked renewed." <b class="ui">Open Licenses &amp; CE</b> takes you to the license. The banner goes away when you mark the cycle renewed.</dd>
+  <dt>Data hygiene and the sidebar badge</dt>
+  <dd>In the last six months before a deadline, a cycle with hours short or items unticked counts as behind. The Dashboard's Data hygiene lists "license cycles behind on CE", and the sidebar's Licenses &amp; CE badge counts cycles that are due soon, overdue, or behind (red when one is overdue).</dd>
+</dl>
+<p>See <a href="dashboard.html">The Dashboard</a> for banners and Data hygiene.</p>
+
+<h2 id="edit-archive-or-delete-a-license">Edit, archive, or delete a license<a class="anchor" href="#edit-archive-or-delete-a-license" aria-label="Link to this section">¶</a></h2>
+<ol class="steps">
+  <li>Click the <b class="ui">Licenses</b> menu in the action strip and choose the license. <span class="result">The Edit License sheet opens.</span></li>
+  <li>Change any field and click <b class="ui">SAVE</b>, or use the buttons at the bottom left:</li>
+</ol>
+<ul>
+  <li><b class="ui">Archive</b> hides the license: its card goes away, it no longer raises alerts, and new courses don't count for it by default. Its cycles and CE stay. Archived licenses show "(archived)" in the <b class="ui">Licenses</b> menu; open one and click <b class="ui">Unarchive</b> to bring it back. Archive a license you've let go or moved away from.</li>
+  <li><b class="ui">Delete…</b> removes a license, but only one with no cycles and no CE counted for it, such as one added by mistake. It doesn't ask first; <kbd>⌘Z</kbd> brings it back. A license in use can't be deleted: Fathom says <b class="ui">This license has renewal cycles or CE counted toward it, so it can't be deleted. Archive it instead.</b></li>
+</ul>
+
+<h2 id="find-a-course">Find a course<a class="anchor" href="#find-a-course" aria-label="Link to this section">¶</a></h2>
+<p>Press <kbd>⌘F</kbd> and type part of a course title, provider, or note. Search covers every year's courses. See <a href="working-in-fathom.html#search">Search</a>.</p>
+
+<h2 id="fields">Fields<a class="anchor" href="#fields" aria-label="Link to this section">¶</a></h2>
+<p>The CE inspector:</p>
+<dl class="fields">
+  <dt>Completed</dt>
+  <dd>The date you finished the course. Required. A date after today warns <b class="ui">This date is in the future.</b> See <a href="working-in-fathom.html#typing-dates">Typing dates</a>.</dd>
+  <dt>Course</dt>
+  <dd>The course title as it appears on the certificate. Required: <b class="ui">Enter the course title.</b></dd>
+  <dt>Provider</dt>
+  <dd>Optional. Who offered the course, for example <code>CE Provider</code>. Worth including if your board approves by provider.</dd>
+  <dt>Hours</dt>
+  <dd>The CE hours on the certificate, such as <code>6</code>, <code>1.5</code>, or <code>1.25</code>; "hours" or "h" after the number is fine. At most two decimal places, and more than 0. See <a href="working-in-fathom.html#typing-hours">Typing hours</a>.</dd>
+  <dt>Counts for</dt>
+  <dd>A box for each active license (and any archived one this course already counts for). Tick each license whose board accepts the course. If you have no licenses yet, it reads <b class="ui">Add a license first.</b></dd>
+  <dt>Certificates</dt>
+  <dd>The certificate files. See <a href="#attach-certificates">Attach certificates</a>.</dd>
+  <dt>Notes</dt>
+  <dd>Optional, such as an approval number or the format of the course.</dd>
+</dl>
+<p>The CE table's columns are <b class="ui">Date</b>, <b class="ui">Course</b> (with the provider underneath), <b class="ui">Counts For</b>, <b class="ui">Certificate</b>, and <b class="ui">Hours</b>. On a narrow window, Counts For and then Certificate hide to make room.</p>
+
+<h2 id="if-something-looks-wrong">If something looks wrong<a class="anchor" href="#if-something-looks-wrong" aria-label="Link to this section">¶</a></h2>
+<dl class="fields">
+  <dt>A course isn't adding to a license's hours</dt>
+  <dd>Check that its <b class="ui">Counts for</b> box for that license is ticked, and that its <b class="ui">Completed</b> date falls between the cycle's start and deadline (both included). A course from before the cycle began counts toward the earlier cycle, not this one.</dd>
+  <dt>A license has no card</dt>
+  <dd>It's archived. Open it from the <b class="ui">Licenses</b> menu and click <b class="ui">Unarchive</b>.</dd>
+  <dt>The panel says no current cycle</dt>
+  <dd>Either no cycle has been started (click <b class="ui">Start Cycle…</b>) or every cycle is marked renewed. The panel then says "Every cycle is marked renewed. Start the next one, or open a renewed cycle below and clear Renewed on to make it current again."</dd>
+  <dt>The checklist is missing an item I added to the license</dt>
+  <dd>Changes to a license's checklist apply to cycles started afterward. Add the item to the current cycle with <b class="ui">Add an item</b>.</dd>
+  <dt>The renewal banner won't go away</dt>
+  <dd>It stays until the cycle is marked renewed with <b class="ui">Renewed…</b>, even if your hours and checklist are complete.</dd>
+  <dt>A date such as 3/15 landed in the wrong year</dt>
+  <dd>Short dates on this screen use the current calendar year. Type the full date, such as <code>3/15/26</code>.</dd>
+</dl></article><nav class="pager" aria-label="Previous and next"><a class="prev" href="supervision.html"><span class="dir">Previous</span>Supervision</a><a class="next" href="resources.html"><span class="dir">Next</span>Therapy Resources</a></nav></main>
+<footer>Fathom Practice organizes your figures for you and your tax preparer. It isn't tax, legal, or financial advice. © 2026 Christopher Austin</footer>
+</div>
+</body>
+</html>

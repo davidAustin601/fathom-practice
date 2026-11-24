@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The year-end · Fathom Practice Guide</title>
+<meta name="description" content="What Fathom reminds you of through the year, how to close out a year, and how to hand your preparer the packet and receipts.">
+<style>
+:root { --ink:#000; --paper:#FFF5E0; --surface:#FFF; --yellow:#FFD84D; --graphite:#484848;
+  --pink:#FF8FAB; --orange:#FFB35C; --green:#7ED957; --cyan:#6FD0E0; --purple:#B79CFF; --hint:#4B3BD6; }
+* { box-sizing: border-box; }
+html { scroll-padding-top: 16px; }
+body { margin:0; background:var(--paper); color:var(--ink);
+  font: 500 17px/1.6 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
+a { color: var(--ink); text-decoration-thickness: 2px; text-underline-offset: 2px; }
+a:hover { background: var(--yellow); }
+.skip { position:absolute; left:-999px; }
+.skip:focus { left:16px; top:16px; background:var(--yellow); padding:6px 10px; border:2px solid var(--ink); z-index:2; }
+.site { display:grid; grid-template-columns: 290px minmax(0, 1fr); gap: 32px; max-width: 1240px; margin: 0 auto; padding: 32px 20px 64px; }
+.masthead { grid-column: 1 / -1; background: var(--yellow); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink);
+  padding: 14px 20px; display:flex; flex-wrap:wrap; align-items: baseline; gap: 6px 18px; }
+.masthead .name { font-size: 24px; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; text-decoration: none; }
+.masthead .name:hover { background: none; }
+.masthead .sub { color: var(--graphite); font-weight: 600; }
+.masthead nav { margin-left: auto; font-size: 15px; font-weight: 700; }
+.masthead nav a { margin-left: 14px; }
+.toc { align-self: start; position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto;
+  background: var(--surface); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); padding: 14px 16px; font-size: 15px; }
+.toc summary { font-weight: 900; letter-spacing: 1.2px; text-transform: uppercase; font-size: 14px; cursor: pointer; }
+.toc h2 { font-size: 12px; letter-spacing: 1.3px; text-transform: uppercase; color: var(--graphite); margin: 14px 0 4px; }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc li { margin: 2px 0; }
+.toc a { text-decoration: none; display:block; padding: 2px 6px; border: 2px solid transparent; }
+.toc a[aria-current="page"] { background: var(--yellow); border-color: var(--ink); font-weight: 800; }
+.toc .num { display:inline-block; min-width: 1.6em; color: var(--graphite); font-variant-numeric: tabular-nums; }
+main { min-width: 0; }
+article { background: var(--surface); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); padding: 28px 36px 36px; }
+h1 { font-size: 34px; line-height: 1.15; font-weight: 900; margin: 0 0 6px; }
+.kicker { font-size: 13px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; color: var(--graphite); margin: 0 0 4px; }
+.lede { font-size: 19px; color: var(--ink); margin: 10px 0 18px; }
+h2 { font-size: 23px; font-weight: 900; margin: 36px 0 8px; padding-top: 14px; border-top: 3px solid var(--ink); }
+h3 { font-size: 18px; font-weight: 800; margin: 24px 0 6px; }
+h2 a.anchor, h3 a.anchor { text-decoration: none; color: var(--graphite); margin-left: 6px; font-weight: 600; opacity: 0; }
+h2:hover a.anchor, h3:hover a.anchor { opacity: 1; }
+.sections { background: var(--paper); border: 2px solid var(--ink); padding: 10px 16px; margin: 16px 0 8px; font-size: 15px; }
+.sections strong { font-size: 12px; letter-spacing: 1.3px; text-transform: uppercase; }
+.sections ul { margin: 6px 0 0; padding-left: 20px; columns: 2; column-gap: 28px; }
+ol.steps { counter-reset: step; list-style: none; padding-left: 0; }
+ol.steps > li { counter-increment: step; position: relative; padding-left: 44px; margin: 10px 0; }
+ol.steps > li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px;
+  background: var(--yellow); border: 2px solid var(--ink); font-weight: 900; text-align: center; line-height: 26px; }
+.result { display: block; color: var(--graphite); font-size: 16px; margin-top: 2px; }
+b.ui { font-weight: 800; }
+.menu { font-weight: 800; white-space: nowrap; }
+kbd { font: 700 14px/1 ui-monospace, "SF Mono", Menlo, monospace; background: var(--surface); border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink); padding: 2px 6px; white-space: nowrap; }
+code { font: 600 15px ui-monospace, "SF Mono", Menlo, monospace; background: var(--paper); border: 1.5px solid var(--ink); padding: 1px 5px; }
+aside { border: 3px solid var(--ink); padding: 12px 18px; margin: 20px 0; box-shadow: 4px 4px 0 var(--ink); }
+aside h3 { margin: 0 0 6px; font-size: 15px; letter-spacing: 1px; text-transform: uppercase; }
+aside p:last-child, aside ul:last-child { margin-bottom: 0; }
+aside.plain { background: #E6F7FA; }
+aside.cpa { background: #F0EAFF; }
+aside.privacy { background: #FFE6EE; }
+aside.note { background: var(--paper); box-shadow: none; border-width: 2px; }
+dl.fields { margin: 12px 0; }
+dl.fields dt { font-weight: 800; margin-top: 12px; }
+dl.fields dd { margin: 2px 0 0 0; padding-left: 16px; border-left: 3px solid var(--yellow); }
+table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 16px; }
+th { background: var(--ink); color: #fff; text-align: left; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; padding: 8px 10px; }
+td { border-bottom: 1.5px solid var(--ink); padding: 8px 10px; vertical-align: top; }
+tr:nth-child(even) td { background: var(--paper); }
+figure.shot { margin: 22px 0; }
+figure.shot img { max-width: 100%; max-height: 640px; width: auto; height: auto; border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); background: var(--paper); display:block; }
+figure.shot .missing { border: 3px dashed var(--graphite); padding: 18px; color: var(--graphite); font-size: 14px; background: var(--paper); }
+figcaption { font-size: 15px; color: var(--graphite); margin-top: 10px; }
+.pager { display: flex; justify-content: space-between; gap: 16px; margin-top: 28px; }
+.pager a { flex: 1; background: var(--surface); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); padding: 10px 14px; text-decoration: none; font-weight: 800; }
+.pager a:hover { background: var(--yellow); }
+.pager .dir { display:block; font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--graphite); font-weight: 700; }
+.pager .next { text-align: right; }
+.contents-part { margin: 26px 0 6px; font-size: 13px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--graphite); border: 0; padding: 0; }
+.contents li { margin: 10px 0; }
+.contents a { font-weight: 800; }
+.contents .summary { display:block; color: var(--graphite); font-size: 15px; }
+.start { display:inline-block; background: var(--yellow); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink);
+  padding: 8px 16px; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; text-decoration: none; }
+footer { grid-column: 1 / -1; color: var(--graphite); font-size: 14px; }
+.chapter + .chapter { margin-top: 40px; }
+@media (max-width: 960px) {
+  .site { grid-template-columns: 1fr; gap: 20px; padding-top: 16px; }
+  /* On a narrow screen the chapter comes first and the contents after it. */
+  .masthead { order: 1; } main { order: 2; } .site > nav { order: 3; } footer { order: 4; }
+  .masthead nav { margin-left: 0; } .masthead nav a { margin: 0 14px 0 0; }
+  .toc { position: static; max-height: none; }
+  article { padding: 20px 18px 26px; }
+  .sections ul { columns: 1; }
+}
+@page { size: letter; margin: 0.6in 0.65in; }
+@media print {
+  body { background: #fff; font-size: 11pt; }
+  .print-contents { break-after: page; }
+  .site { display: block; padding: 0; max-width: none; }
+  .toc, .pager, .masthead nav, .skip, h2 a.anchor, h3 a.anchor { display: none; }
+  .masthead, article, aside, figure.shot img, .pager a, kbd { box-shadow: none; }
+  article { border: 0; padding: 0; }
+  .chapter { break-before: page; }
+  a { text-decoration: none; }
+  figure, aside, table { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the guide</a>
+<div class="site">
+<header class="masthead"><a class="name" href="index.html">Fathom Practice Guide</a><span class="sub">The user guide for Fathom Practice 1.0</span>
+<nav><a href="../index.html">Support</a><a href="../privacy.html">Privacy</a></nav></header>
+<nav aria-label="Guide contents"><details class="toc" open><summary>Contents</summary><ol><li><a href="index.html">Guide home</a></li><li><a href="all.html">The whole guide on one page</a></li></ol><h2>Start here</h2><ol><li><a href="welcome.html"><span class="num">1</span>Welcome</a></li><li><a href="getting-started.html"><span class="num">2</span>Getting Started</a></li><li><a href="working-in-fathom.html"><span class="num">3</span>Working in Fathom</a></li></ol><h2>Money</h2><ol><li><a href="income.html"><span class="num">4</span>Income</a></li><li><a href="expenses.html"><span class="num">5</span>Expenses</a></li><li><a href="mileage.html"><span class="num">6</span>Mileage</a></li><li><a href="importing.html"><span class="num">7</span>Importing from your bank</a></li></ol><h2>Taxes and planning</h2><ol><li><a href="taxes.html"><span class="num">8</span>Taxes</a></li><li><a href="set-asides.html"><span class="num">9</span>Set-asides</a></li><li><a href="retirement.html"><span class="num">10</span>Retirement</a></li><li><a href="health.html"><span class="num">11</span>Health</a></li></ol><h2>Your practice</h2><ol><li><a href="supervision.html"><span class="num">12</span>Supervision</a></li><li><a href="licenses-ce.html"><span class="num">13</span>Licenses &amp; CE</a></li><li><a href="resources.html"><span class="num">14</span>Therapy Resources</a></li></ol><h2>Seeing where you stand</h2><ol><li><a href="dashboard.html"><span class="num">15</span>The Dashboard</a></li><li><a href="reports.html"><span class="num">16</span>Reports</a></li><li><a href="year-end.html" aria-current="page"><span class="num">17</span>The year-end</a></li></ol><h2>Keeping your data safe</h2><ol><li><a href="backups.html"><span class="num">18</span>Backups, restoring, and moving to a new Mac</a></li><li><a href="privacy-app-lock.html"><span class="num">19</span>Privacy, security, and app lock</a></li><li><a href="settings.html"><span class="num">20</span>Settings reference</a></li></ol><h2>Appendices</h2><ol><li><a href="shortcuts.html"><span class="num">A</span>Keyboard shortcuts</a></li><li><a href="glossary.html"><span class="num">B</span>Glossary</a></li><li><a href="cpa-questions.html"><span class="num">C</span>Questions to bring to your CPA</a></li><li><a href="troubleshooting.html"><span class="num">D</span>Troubleshooting and known limitations</a></li><li><a href="help.html"><span class="num">E</span>Getting help</a></li></ol></details></nav>
+<main id="content"><article><p class="kicker">Chapter 17 · Seeing where you stand</p><h1>The year-end</h1><p class="lede">Closing out a year means making sure your records are complete, checking them against the forms that arrive in the mail, and handing your tax preparer a clean set of figures. Fathom reminds you of each step as it comes up, and puts the whole year into one PDF, the Year-End Packet, plus a folder of receipts. This chapter walks through the calendar, then each step in order.</p><nav class="sections" aria-label="In this chapter"><strong>In this chapter</strong><ul><li><a href="#before-you-start">Before you start</a></li><li><a href="#the-year-at-a-glance">The year at a glance</a></li><li><a href="#check-data-hygiene">Check data hygiene</a></li><li><a href="#record-odometer-readings">Record odometer readings</a></li><li><a href="#make-sure-tax-figures-are-in">Make sure the tax figures are in</a></li><li><a href="#reconcile-your-1099s">Reconcile your 1099s</a></li><li><a href="#create-the-year-end-packet">Create the Year-End Packet</a></li><li><a href="#export-the-receipts-folder">Export the receipts folder</a></li><li><a href="#hand-everything-to-your-preparer">Hand everything to your preparer</a></li><li><a href="#year-end-checklist">Year-end checklist</a></li><li><a href="#if-something-looks-wrong">If something looks wrong</a></li></ul></nav>
+
+<h2 id="before-you-start">Before you start<a class="anchor" href="#before-you-start" aria-label="Link to this section">¶</a></h2>
+<ul>
+  <li><b>Pick the right year.</b> Fathom opens on the current calendar year, so in January the header shows the new year. For year-end work, pick last year in the header's year picker (<a href="working-in-fathom.html#the-tax-year">The tax year</a>). Reports, Taxes ▸ Overview, and the Dashboard's tiles all follow it.</li>
+  <li><b>Have the year's records in.</b> Payouts, expenses with their receipts, trips, estimate payments, retirement contributions, and health premiums. The steps below find what's missing.</li>
+  <li><b>Make a backup first</b> (Settings ▸ Backups ▸ Back Up Now), so the year as you hand it over is saved. See <a href="backups.html">Backups, restoring, and moving to a new Mac</a>.</li>
+</ul>
+
+<h2 id="the-year-at-a-glance">The year at a glance<a class="anchor" href="#the-year-at-a-glance" aria-label="Link to this section">¶</a></h2>
+<p>Fathom raises each reminder as a Dashboard banner when it's due, and takes it down once it's handled (<a href="dashboard.html#the-banners">The banners</a>). Dates for estimates and filing aren't built into Fathom: they come from each year's tax figures, which you can see on Taxes ▸ Tax Figures and Taxes ▸ Overview. So this calendar names periods, not dates.</p>
+<table>
+  <thead><tr><th>When</th><th>What Fathom shows</th><th>What to do</th></tr></thead>
+  <tbody>
+    <tr><td>All year</td><td>An orange banner from 30 days before each estimated tax period's due date (P1 to P3 during the year), until you record the payment or mark the period No payment needed. Overdue periods show on the Next estimate tile and the Taxes badge.</td><td>Pay the amount your CPA gave you, then <b class="ui">Record Payment</b>.</td></tr>
+    <tr><td>All year</td><td>Data hygiene items and sidebar badges: missing receipts, Pending trips, payouts without a set-aside rate, premium gaps, recurring expenses due.</td><td>Clear them as they come up; the year-end is then quick.</td></tr>
+    <tr><td>Six months before a license deadline</td><td><b class="ui">license cycle behind on CE</b> in Data hygiene, if hours are short or checklist items unticked.</td><td>Plan your remaining CE. See <a href="licenses-ce.html">Licenses &amp; CE</a>.</td></tr>
+    <tr><td>90 days before a license deadline</td><td>A renewal banner (pink once the deadline passes).</td><td>Renew, then mark the cycle renewed.</td></tr>
+    <tr><td>December 1</td><td>If any of next year's tax figures are missing, an orange banner: <b class="ui">2027 tax figures: … not entered. They come in a Fathom update before January 1; keep Fathom up to date.</b> From this date, this year's late-published figures (the P4 due dates and the filing deadline) also count; if they're missing, a pink banner names this year.</td><td>Update Fathom from the Mac App Store; new figures arrive with updates.</td></tr>
+    <tr><td>December 15</td><td>Odometer banner for each vehicle driven this year: <b class="ui">Record odometer readings: Sedan (2026 end, 2027 start).</b> It runs through January 31.</td><td><a href="#record-odometer-readings">Record odometer readings</a> on December 31 or January 1.</td></tr>
+    <tr><td>December 31</td><td>The tax year ends. A Year-End Packet made on or before this day is marked <b class="ui">Year in progress</b>.</td><td>Finish entering the year's records.</td></tr>
+    <tr><td>January 1</td><td>Fathom opens on the new year. If the new year's figures are still missing, the banner turns pink: mileage, the SE tax estimate, and estimates show <b class="ui">Unavailable</b> until they're in.</td><td>Pick last year in the header for year-end work.</td></tr>
+    <tr><td>January</td><td>The banner for last year's P4 estimates (federal and Mississippi), from 30 days before their due date, whichever year is selected.</td><td>Record the payment with last year as its tax year. <b class="ui">Record Payment</b> fills that in.</td></tr>
+    <tr><td>January 15 to April 15</td><td>The 1099 banner, for each of last year's income sources with no 1099 entered and no “No 1099 expected” mark.</td><td><a href="#reconcile-your-1099s">Reconcile your 1099s</a> as the forms arrive.</td></tr>
+    <tr><td>Once the forms are in</td><td>Nothing new: this is your step.</td><td><a href="#create-the-year-end-packet">Create the packet</a>, <a href="#export-the-receipts-folder">export the receipts</a>, and <a href="#hand-everything-to-your-preparer">hand them over</a>.</td></tr>
+  </tbody>
+</table>
+<aside class="note"><p>The calendar above is what Fathom shows. Your own deadlines (the federal and state filing deadlines, any extension) are set by the IRS and your state; the current year's are in Taxes ▸ Tax Figures, and your preparer will tell you theirs.</p></aside>
+
+<h2 id="check-data-hygiene">Check data hygiene<a class="anchor" href="#check-data-hygiene" aria-label="Link to this section">¶</a></h2>
+<p>Start by clearing the year's loose ends, so the packet's cover can say <b class="ui">All clear</b>.</p>
+<ol class="steps">
+  <li>Pick the year in the header, then click <b class="ui">Dashboard</b>.</li>
+  <li>Look at the <b class="ui">Data hygiene</b> tile. For Morgan's 2026 it shows <b class="ui">1 expense needs a receipt</b> and <b class="ui">1 Pending trip</b>.</li>
+  <li>Click <b class="ui">1 expense needs a receipt</b>. <span class="result">Expenses shows only the November 17 Office Supply Store purchase.</span></li>
+  <li>Attach its receipt (<b class="ui">Attach…</b> in the inspector, or drop the file there). If an expense truly has no receipt, like a bank fee, turn on <b class="ui">No receipt needed</b> instead.</li>
+  <li>Press <kbd>⌘[</kbd> to go back to the Dashboard.</li>
+  <li>Click <b class="ui">1 Pending trip</b>. <span class="result">Mileage shows only the November 16 trip from Home to the Practice office.</span></li>
+  <li>Set its class to Business or Commuting once you know which it is, and save. Until then it's left out of the deduction.</li>
+  <li>Work through any other items the same way. <span class="result">When nothing is left, the tile shows <b class="ui">All clear</b>.</span></li>
+</ol>
+<p><a href="dashboard.html#data-hygiene-tile">The Data hygiene tile</a> lists every item and what clears it.</p>
+
+<aside class="cpa"><h3 id="cpa-pending-trips">Ask your CPA<a class="anchor" href="#cpa-pending-trips" aria-label="Link to this section">¶</a></h3><p>Whether trips from home to your practice office count as commuting (generally not deductible) or business. It depends on your situation, such as whether you have a home office that's your principal place of business. Log such trips as Pending until you know, then class them all at once.</p></aside>
+
+<h2 id="record-odometer-readings">Record odometer readings<a class="anchor" href="#record-odometer-readings" aria-label="Link to this section">¶</a></h2>
+<p>Schedule C asks for each vehicle's total miles for the year, which Fathom works out from the odometer at the start and end of the year. A reading can't be taken later, so Fathom reminds you from December 15.</p>
+<ol class="steps">
+  <li>On December 31 or January 1, note the car's odometer reading.</li>
+  <li>On the odometer banner, click <b class="ui">Open Vehicles…</b>. <span class="result">Mileage opens with Vehicles… showing, on the year that needs a reading.</span></li>
+  <li>Select the vehicle (the Sedan, for Morgan). Under <b class="ui">Odometer, 2026</b>, type the reading in <b class="ui">End of 2026</b>, in whole miles, and press <kbd>⌘↩</kbd> to save.</li>
+  <li>Close the list (<kbd>⎋</kbd>), pick 2027 in the header, and open <b class="ui">Vehicles…</b> again.</li>
+  <li>Select the vehicle, type the same reading in <b class="ui">Start of 2027</b>, and press <kbd>⌘↩</kbd>. <span class="result">The banner goes away once both readings are in.</span></li>
+</ol>
+<p>With both of the year's readings, the Mileage log's vehicle table fills in <b>Total</b> and <b>Other</b> (personal) miles. <a href="mileage.html">Mileage</a> explains Vehicles… in full.</p>
+
+<h2 id="make-sure-tax-figures-are-in">Make sure the tax figures are in<a class="anchor" href="#make-sure-tax-figures-are-in" aria-label="Link to this section">¶</a></h2>
+<p>The packet's mileage deduction and self-employment tax use the year's tax figures, such as the IRS mileage rate. New figures arrive with Fathom updates from the Mac App Store, and they're added the next time Fathom opens; they arrive already checked against their sources.</p>
+<ol class="steps">
+  <li>Make sure Fathom is up to date (App Store ▸ Updates).</li>
+  <li>If the Dashboard shows a tax figures banner, click <b class="ui">Open Tax Figures</b> to see which are missing.</li>
+  <li>If Data hygiene shows <b class="ui">unverified tax figures</b> (ones you entered or imported yourself), click it, check each against its source, and click <b class="ui">Mark Verified…</b>.</li>
+</ol>
+<p><a href="taxes.html">Taxes</a> explains the Tax Figures tab, including correcting a figure.</p>
+
+<h2 id="reconcile-your-1099s">Reconcile your 1099s<a class="anchor" href="#reconcile-your-1099s" aria-label="Link to this section">¶</a></h2>
+<p>Early in the year, the businesses that paid you send 1099 forms, and the IRS gets a copy. Comparing each form with what you recorded catches income you missed, or a form that's wrong, before your return is filed.</p>
+
+<aside class="plain"><h3 id="plain-1099s">In plain terms: Forms 1099-NEC, 1099-K, and 1099-MISC<a class="anchor" href="#plain-1099s" aria-label="Link to this section">¶</a></h3><p>A <b>1099-NEC</b> reports nonemployee compensation: what a business paid you as a contractor, such as a group practice paying your share of session fees. A <b>1099-K</b> reports payments that went through a payment app or card processor, such as Venmo or PayPal, and can include personal payments from friends or family. A <b>1099-MISC</b> reports some other kinds of income. Not every payer has to send one, and you owe tax on business income whether or not a 1099 arrives. The IRS matches the forms it receives against your return, so the totals should be explainable.</p></aside>
+
+<h3 id="enter-a-1099">Enter a 1099<a class="anchor" href="#enter-a-1099" aria-label="Link to this section">¶</a></h3>
+<ol class="steps">
+  <li>Pick the year the form is for in the header (2026 for a form that arrives in January 2027).</li>
+  <li>Click <b class="ui">Taxes</b>, then <b class="ui">Overview</b>. <span class="result">The <b class="ui">1099 forms · 2026</b> panel lists the forms entered so far.</span></li>
+  <li>Click <b class="ui">Add 1099…</b>. <span class="result">The <b class="ui">1099 Forms</b> list opens with a new form.</span></li>
+  <li>Choose the <b>Form</b>: 1099-NEC, 1099-K, or 1099-MISC.</li>
+  <li>Type the <b>Payer</b> as the form shows it, such as Sample Counseling Group.</li>
+  <li>Type the <b>Amount</b> from the form's main box: box 1 on a 1099-NEC, box 1a on a 1099-K.</li>
+  <li>Choose what it covers: a <b>Source</b> (such as Group practice), a <b>Channel</b> (such as Venmo, for a 1099-K), or both. With both, only income from that source through that channel counts.</li>
+  <li>Add <b>Notes</b> if they'll help your preparer, then press <kbd>⌘↩</kbd>. <span class="result">The form appears in the panel with its status.</span></li>
+</ol>
+
+<h3 id="read-the-status">Read the status<a class="anchor" href="#read-the-status" aria-label="Link to this section">¶</a></h3>
+<p>Each form's row shows what it reports, Fathom's totals for the income it covers (<b>Fathom gross</b> and <b>Fathom net</b>), and a status:</p>
+<table>
+  <thead><tr><th>Status</th><th>What it means</th></tr></thead>
+  <tbody>
+    <tr><td><b class="ui">Matches gross</b></td><td>The form equals the gross of your payouts (before the practice's split and fees, where you recorded a gross). Morgan's 1099-NEC from Sample Counseling Group shows this.</td></tr>
+    <tr><td><b class="ui">Matches net</b></td><td>The form equals what you received.</td></tr>
+    <tr><td><b class="ui"><i>amount</i> more reported</b></td><td>The form reports more than Fathom has. Under <b class="ui">LIKELY</b>, Fathom suggests reasons: a payment made in late December that reached you in January, personal payments on a 1099-K, or income not entered in Fathom.</td></tr>
+    <tr><td><b class="ui"><i>amount</i> less reported</b></td><td>Fathom has more than the form. Some records may belong to another form or source; check each record's source and channel.</td></tr>
+  </tbody>
+</table>
+<p>Click a <b>Fathom gross</b> or <b>Fathom net</b> amount to see the income records behind it; <kbd>⌘[</kbd> brings you back to Taxes. Double-click a form's row to edit it.</p>
+
+<h3 id="sources-with-no-1099">Sources with no 1099<a class="anchor" href="#sources-with-no-1099" aria-label="Link to this section">¶</a></h3>
+<p>Under <b class="ui">NO 1099 ENTERED</b>, the panel lists each source with income that year and no form, with what you recorded. For Morgan's 2026 that's Individual practice and Supervision. For each:</p>
+<ul>
+  <li>When the form arrives, click <b class="ui">Add 1099…</b> on its row (the source is filled in for you).</li>
+  <li>If you don't expect one (individual clients and supervisees paying you directly usually don't send 1099s), click <b class="ui">No 1099 Expected</b>. To take it back later, click <b class="ui">Expect a 1099</b> beside the source under <b class="ui">NO 1099 EXPECTED</b>.</li>
+</ul>
+<p>Once every source has a form or a mark, the Dashboard's 1099 banner goes away. <a href="taxes.html">Taxes</a> covers the 1099 panel in full.</p>
+
+<figure class="shot" id="fig-year-end-1099-panel"><img src="images/year-end-1099-panel.png" alt="Morgan&#x27;s 2026 1099s: the group practice&#x27;s form matches, and two sources have none." loading="lazy"><figcaption>Morgan's 2026 1099s: the group practice's form matches, and two sources have none.</figcaption></figure>
+
+<aside class="cpa"><h3 id="cpa-1099-gross-net">Ask your CPA<a class="anchor" href="#cpa-1099-gross-net" aria-label="Link to this section">¶</a></h3><p>Fathom doesn't decide whether a payer had to send a 1099, or whether your return should report a form's gross amount or what you received. If a group practice's 1099-NEC matches gross, ask how the practice's split and fees should appear on Schedule C. Bring any form that differs, with Fathom's likely reasons.</p></aside>
+
+<h2 id="create-the-year-end-packet">Create the Year-End Packet<a class="anchor" href="#create-the-year-end-packet" aria-label="Link to this section">¶</a></h2>
+<p>The Year-End Packet is one PDF with everything your preparer needs from Fathom for the year.</p>
+
+<aside class="plain"><h3 id="plain-year-end-packet">In plain terms: What a year-end packet is for<a class="anchor" href="#plain-year-end-packet" aria-label="Link to this section">¶</a></h3><p>Tax preparers ask for the same things every year: income, expenses by category, mileage, estimated payments, retirement contributions, health insurance, and the 1099s. Handing them one organized document, with totals that tie back to your records, saves them time (and you their time on the bill), and makes it easy to answer their questions. The packet holds planning figures from your records; your preparer turns them into the return.</p></aside>
+
+<ol class="steps">
+  <li>Pick the year in the header (for example, 2026).</li>
+  <li>Click <b class="ui">Reports</b>, then <b class="ui">Year-End Packet</b>. <span class="result">The packet appears, titled <b class="ui">2026 Year-End Packet</b>. The range bar is dimmed: the packet always covers the whole year.</span></li>
+  <li>Read the cover. If it says <b class="ui">Year in progress: figures through …</b>, the year isn't over yet; make the final packet after December 31.</li>
+  <li>Check the cover's Data hygiene list. Anything listed there will be visible to your preparer; clear it first if you can.</li>
+  <li>Scroll through each section. Click any linked total to check the records behind it.</li>
+  <li>Click <b class="ui">Export</b>, then <b class="ui">Export PDF…</b>. Read the warning and click <b class="ui">Export PDF…</b>.</li>
+  <li>Choose a private place to save it. The name is filled in: <b>Year-End Packet 2026</b>. <span class="result">The <b class="ui">Exporting PDF</b> sheet shows its progress, then the PDF is saved.</span></li>
+</ol>
+
+<figure class="shot" id="fig-year-end-packet-cover"><img src="images/year-end-packet-cover.png" alt="The packet&#x27;s cover, made before the year was over." loading="lazy"><figcaption>The packet's cover, made before the year was over.</figcaption></figure>
+
+<h3 id="packet-cover">The cover<a class="anchor" href="#packet-cover" aria-label="Link to this section">¶</a></h3>
+<p>The title and tax year; <b class="ui">Year in progress: figures through <i>date</i>.</b> when made on or before December 31; the note <b class="ui">Planning figures for your CPA, not a return. Income is net received; the practice split and fees are already out of it. W-2 wages and household items aren't included.</b>; a <b>Data hygiene</b> list (or <b class="ui">All clear</b>), with lines such as <b class="ui">• 1 expenses need a receipt</b> and <b class="ui">• 1 trips are still Pending</b>; and the contents. Each section below starts on a new page.</p>
+
+<h3 id="packet-schedule-c">1. Schedule C Summary<a class="anchor" href="#packet-schedule-c" aria-label="Link to this section">¶</a></h3>
+<p>The full year's <a href="reports.html#schedule-c-summary">Schedule C summary</a>: gross receipts, each expense line, total expenses, net profit, and its notes, including that where the practice split goes is a question for your CPA.</p>
+
+<h3 id="packet-mileage-log">2. Mileage Log<a class="anchor" href="#packet-mileage-log" aria-label="Link to this section">¶</a></h3>
+<p>The full year's <a href="reports.html#mileage-log">Mileage log</a>: every trip with its rate and amount, the deduction, and the vehicle table for Schedule C Part IV.</p>
+
+<h3 id="packet-tax-payments">3. Tax Payments<a class="anchor" href="#packet-tax-payments" aria-label="Link to this section">¶</a></h3>
+<p>Every payment counted toward the year, whenever it was paid (so January's P4 payment is here, as are any extension or balance-due payments), under <b>Federal</b> and <b>Mississippi</b>. Each row has the date <b>Paid</b>, <b>Kind</b> (Estimate, Extension, Balance due, or Other), <b>Period</b>, <b>Confirmation</b>, and <b>Amount</b>, then each jurisdiction's total and <b class="ui">Total paid for the year</b>. A jurisdiction with periods marked No payment needed adds a line such as <b class="ui">Marked no payment needed: P1</b> (Morgan's Mississippi P1), so your preparer sees it was settled, not forgotten.</p>
+
+<h3 id="packet-se-tax">4. Self-Employment Tax<a class="anchor" href="#packet-se-tax" aria-label="Link to this section">¶</a></h3>
+<p>The year's net profit (income, deductible expenses, mileage deduction) and the self-employment tax estimate worked from it: net earnings, the Social Security and Medicare parts, the total, and the half that's deductible (Schedule 1). The rates and the Social Security wage base shown come from Taxes ▸ Tax Figures. The note reads <b class="ui">Excludes W-2 wages and the Additional Medicare Tax; your CPA handles those.</b></p>
+
+<aside class="plain"><h3 id="plain-se-tax">In plain terms: Self-employment tax<a class="anchor" href="#plain-se-tax" aria-label="Link to this section">¶</a></h3><p>An employer withholds Social Security and Medicare from an employee's pay and pays a matching share. When you're self-employed, you pay both shares yourself, as self-employment tax, figured on Schedule SE from your net profit. Half of it is deductible on Schedule 1. Fathom's figure is an estimate for planning; your preparer figures the real one with the rest of your return.</p></aside>
+
+<h3 id="packet-retirement">5. Retirement<a class="anchor" href="#packet-retirement" aria-label="Link to this section">¶</a></h3>
+<p><b>Limits</b>: each limit that applies, with how much you've used (and <b>over by</b> an amount if you've gone past it). Then each account (such as Morgan's SEP-IRA and Traditional IRA at Sample Investments) with its contributions (<b>Date</b>, <b>Type</b>, <b>Roth</b>, <b>Amount</b>), totals by type, and <b>All accounts</b>. Contributions count toward the tax year you gave them, which can differ from the date paid. See <a href="retirement.html">Retirement</a>.</p>
+
+<h3 id="packet-health">6. Health<a class="anchor" href="#packet-health" aria-label="Link to this section">¶</a></h3>
+<p><b>Premiums by coverage month</b>, January to December, each with its total, <b>–</b> for a month outside your coverage, or <b>no premium (gap)</b> for a missing month between premiums; then <b>Total premiums</b>, with the note that the self-employed health insurance deduction is your CPA's. While you're marked HSA-eligible, an <b>HSA</b> part follows: coverage tier, contributions by source, the total, the full-year limit, and the note <b class="ui">Partial-year eligibility and proration are your CPA's call.</b> See <a href="health.html">Health</a>.</p>
+
+<h3 id="packet-1099">7. 1099 Reconciliation<a class="anchor" href="#packet-1099" aria-label="Link to this section">¶</a></h3>
+<p>Each 1099 entered for the year, as on Taxes ▸ Overview: <b>Form</b>, <b>Payer</b>, <b>Covers</b>, <b>Reported</b>, <b>Fathom gross</b>, <b>Fathom net</b>, and <b>Status</b>, with any likely reasons and your notes. Then <b>Income with no 1099 entered</b> for sources without a form or a “No 1099 expected” mark, and a reminder that which figure a 1099 reports, and how the return should show it, is for the CPA.</p>
+
+<h2 id="export-the-receipts-folder">Export the receipts folder<a class="anchor" href="#export-the-receipts-folder" aria-label="Link to this section">¶</a></h2>
+<p>Your preparer may want the receipts behind your expenses. Fathom can copy every receipt for the year into one folder, named so they sort by date, with a spreadsheet listing every expense.</p>
+<ol class="steps">
+  <li>With the year picked, click <b class="ui">Reports</b>, then <b class="ui">Year-End Packet</b>.</li>
+  <li>Click <b class="ui">Export</b>, then <b class="ui">Export Receipts Folder…</b> (or choose <span class="menu">File ▸ Export Receipts Folder…</span>). <span class="result">The warning <b class="ui">Exported reports aren't encrypted</b> explains that the folder will hold ordinary copies of every receipt.</span></li>
+  <li>Click <b class="ui">Export Receipts Folder…</b>.</li>
+  <li>Choose where the folder should go (<b class="ui">Choose where to create the “Fathom Receipts 2026” folder.</b>), then click <b class="ui">Export Here</b>. <span class="result">The <b class="ui">Exporting Receipts</b> sheet counts through them (<b class="ui">Exporting 3 of 24…</b>).</span></li>
+  <li>Wait for it to finish. <span class="result">Finder opens with the new folder selected.</span></li>
+</ol>
+<p><b class="ui">Cancel</b> stops the export and removes the partly written folder. If any receipt fails to copy, Fathom also removes the folder and names the receipt that failed, so you never hand over a half-finished folder.</p>
+
+<h3 id="whats-in-the-folder">What's in the folder<a class="anchor" href="#whats-in-the-folder" aria-label="Link to this section">¶</a></h3>
+<dl class="fields">
+  <dt>The folder</dt>
+  <dd><b>Fathom Receipts 2026</b>. If a folder with that name is already there, the new one is <b>Fathom Receipts 2026 2</b>, and so on; Fathom never writes into or over an existing folder.</dd>
+  <dt>Each receipt</dt>
+  <dd>Every receipt attached to an expense dated in the year, including expenses that are only partly business, named by date, vendor, and amount: <b>2026-01-14 Office Supply Store $57.84.pdf</b>. An expense's second receipt gets <b>-2</b>, and so on. Characters that can't go in a file name are replaced.</dd>
+  <dt>Receipt List.csv</dt>
+  <dd>A spreadsheet of every expense in the year, with or without a receipt: <b>Date</b>, <b>Vendor</b>, <b>Category</b>, <b>Schedule C line</b>, <b>Amount</b>, <b>Deductible amount</b>, and <b>Receipts</b>. The Receipts column names the expense's files, or says <b>None needed</b> (like Morgan's Sample Bank fee) or <b>Missing</b> (like her November 17 Office Supply Store purchase). The Mobile Phone Carrier bills show their full amount and their 50% deductible amount.</dd>
+</dl>
+
+<aside class="privacy"><h3 id="privacy-receipts-folder">Privacy<a class="anchor" href="#privacy-receipts-folder" aria-label="Link to this section">¶</a></h3><p>Inside Fathom, receipts are encrypted. The receipts folder holds ordinary copies that anyone who can open the folder can see, and Receipt List.csv lists every expense with its vendor and amount. Create it somewhere private, not in a shared or public folder. Send it to your preparer the way they recommend (many use a secure upload portal), and delete your copy once they have it. Receipts should never show client information; if one does, cover it before you attach it to an expense.</p></aside>
+
+<h2 id="hand-everything-to-your-preparer">Hand everything to your preparer<a class="anchor" href="#hand-everything-to-your-preparer" aria-label="Link to this section">¶</a></h2>
+<ol class="steps">
+  <li>Clear Data hygiene, record odometer readings, and reconcile your 1099s (the sections above).</li>
+  <li>Export the Year-End Packet PDF.</li>
+  <li>If your preparer wants them, export the receipts folder, and the Mileage log or Schedule C summary as CSV files for their spreadsheets (<a href="reports.html#export-a-report">Export a report</a>).</li>
+  <li>Gather what Fathom doesn't hold: the 1099 forms themselves, any W-2s, your health insurance forms, retirement account statements, and anything your preparer asked for.</li>
+  <li>Send everything by the secure method your preparer recommends.</li>
+  <li>Once your preparer has it, delete the exported copies from your Mac (empty the Trash too). Your records stay safe, encrypted, in Fathom.</li>
+</ol>
+
+<aside class="cpa"><h3 id="cpa-hand-off">Ask your CPA<a class="anchor" href="#cpa-hand-off" aria-label="Link to this section">¶</a></h3><p>Everything the packet marks as theirs: how to report gross versus net income and the practice's split, the self-employed health insurance deduction, retirement contributions and their limits, partial-year HSA eligibility, and any Pending trips you couldn't classify. Fathom's figures are a well-organized starting point, not the answers.</p></aside>
+
+<h2 id="year-end-checklist">Year-end checklist<a class="anchor" href="#year-end-checklist" aria-label="Link to this section">¶</a></h2>
+<ul>
+  <li>All of the year's payouts, expenses, and trips are entered.</li>
+  <li>Data hygiene says <b class="ui">All clear</b> for the year (or you know why it doesn't).</li>
+  <li>Every expense has a receipt, or <b class="ui">No receipt needed</b> is on.</li>
+  <li>Every trip is Business or Commuting; none Pending.</li>
+  <li>The year's end odometer reading and the new year's start reading are in for each vehicle.</li>
+  <li>Every estimate payment for the year is recorded, including January's P4, with the right tax year.</li>
+  <li>Every 1099 you received is entered, and every other source with income is marked “No 1099 expected” or explained.</li>
+  <li>Retirement contributions and health premiums for the year are recorded.</li>
+  <li>Fathom is up to date, and there's no tax figures banner.</li>
+  <li>A backup was made after the last change.</li>
+  <li>The Year-End Packet was exported after December 31 (no <b class="ui">Year in progress</b> note).</li>
+  <li>The receipts folder was exported, if your preparer wants it.</li>
+  <li>Everything was sent securely, and your exported copies deleted.</li>
+</ul>
+
+<h2 id="if-something-looks-wrong">If something looks wrong<a class="anchor" href="#if-something-looks-wrong" aria-label="Link to this section">¶</a></h2>
+<dl class="fields">
+  <dt>The packet shows the wrong year</dt>
+  <dd>It follows the year in the header. Pick last year in the year picker.</dd>
+  <dt>The packet says <b class="ui">Year in progress</b></dt>
+  <dd>It was made on or before December 31. Export it again in the new year for the final version.</dd>
+  <dt>A section says <b class="ui">Not available yet.</b>, or shows a warning instead of figures</dt>
+  <dd>A tax figure it needs is missing, usually the mileage rate. Update Fathom, then check Taxes ▸ Tax Figures.</dd>
+  <dt>January's P4 payment isn't in the packet</dt>
+  <dd>Open it on Taxes ▸ Payments and check its tax year is last year, not the year it was paid.</dd>
+  <dt>The vehicle table shows — for Total and Other</dt>
+  <dd>The year's start or end odometer reading is missing. See <a href="#record-odometer-readings">Record odometer readings</a>.</dd>
+  <dt><b class="ui">Export Receipts Folder…</b> is dimmed</dt>
+  <dd>It's only offered with the Year-End Packet selected, once the packet has loaded, and while no other receipts export is running.</dd>
+  <dt><b class="ui">Couldn't create the receipts folder</b>, or <b class="ui">Couldn't export “…”</b></dt>
+  <dd>Fathom couldn't write to the place you chose, often a disconnected drive or a folder you can't write to. Nothing was left behind; try again somewhere else, such as Documents.</dd>
+  <dt>A 1099 shows an amount more or less reported</dt>
+  <dd>Read the <b class="ui">LIKELY</b> reasons under it, click the Fathom totals to check the records, and bring anything you can't explain to your CPA. Don't change correct records just to make a form match.</dd>
+</dl></article><nav class="pager" aria-label="Previous and next"><a class="prev" href="reports.html"><span class="dir">Previous</span>Reports</a><a class="next" href="backups.html"><span class="dir">Next</span>Backups, restoring, and moving to a new Mac</a></nav></main>
+<footer>Fathom Practice organizes your figures for you and your tax preparer. It isn't tax, legal, or financial advice. © 2026 Christopher Austin</footer>
+</div>
+</body>
+</html>

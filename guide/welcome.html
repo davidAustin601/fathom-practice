@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome · Fathom Practice Guide</title>
+<meta name="description" content="What Fathom Practice is, who it&#x27;s for, how it keeps your data private, and how to use this guide.">
+<style>
+:root { --ink:#000; --paper:#FFF5E0; --surface:#FFF; --yellow:#FFD84D; --graphite:#484848;
+  --pink:#FF8FAB; --orange:#FFB35C; --green:#7ED957; --cyan:#6FD0E0; --purple:#B79CFF; --hint:#4B3BD6; }
+* { box-sizing: border-box; }
+html { scroll-padding-top: 16px; }
+body { margin:0; background:var(--paper); color:var(--ink);
+  font: 500 17px/1.6 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
+a { color: var(--ink); text-decoration-thickness: 2px; text-underline-offset: 2px; }
+a:hover { background: var(--yellow); }
+.skip { position:absolute; left:-999px; }
+.skip:focus { left:16px; top:16px; background:var(--yellow); padding:6px 10px; border:2px solid var(--ink); z-index:2; }
+.site { display:grid; grid-template-columns: 290px minmax(0, 1fr); gap: 32px; max-width: 1240px; margin: 0 auto; padding: 32px 20px 64px; }
+.masthead { grid-column: 1 / -1; background: var(--yellow); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink);
+  padding: 14px 20px; display:flex; flex-wrap:wrap; align-items: baseline; gap: 6px 18px; }
+.masthead .name { font-size: 24px; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; text-decoration: none; }
+.masthead .name:hover { background: none; }
+.masthead .sub { color: var(--graphite); font-weight: 600; }
+.masthead nav { margin-left: auto; font-size: 15px; font-weight: 700; }
+.masthead nav a { margin-left: 14px; }
+.toc { align-self: start; position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto;
+  background: var(--surface); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); padding: 14px 16px; font-size: 15px; }
+.toc summary { font-weight: 900; letter-spacing: 1.2px; text-transform: uppercase; font-size: 14px; cursor: pointer; }
+.toc h2 { font-size: 12px; letter-spacing: 1.3px; text-transform: uppercase; color: var(--graphite); margin: 14px 0 4px; }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc li { margin: 2px 0; }
+.toc a { text-decoration: none; display:block; padding: 2px 6px; border: 2px solid transparent; }
+.toc a[aria-current="page"] { background: var(--yellow); border-color: var(--ink); font-weight: 800; }
+.toc .num { display:inline-block; min-width: 1.6em; color: var(--graphite); font-variant-numeric: tabular-nums; }
+main { min-width: 0; }
+article { background: var(--surface); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); padding: 28px 36px 36px; }
+h1 { font-size: 34px; line-height: 1.15; font-weight: 900; margin: 0 0 6px; }
+.kicker { font-size: 13px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; color: var(--graphite); margin: 0 0 4px; }
+.lede { font-size: 19px; color: var(--ink); margin: 10px 0 18px; }
+h2 { font-size: 23px; font-weight: 900; margin: 36px 0 8px; padding-top: 14px; border-top: 3px solid var(--ink); }
+h3 { font-size: 18px; font-weight: 800; margin: 24px 0 6px; }
+h2 a.anchor, h3 a.anchor { text-decoration: none; color: var(--graphite); margin-left: 6px; font-weight: 600; opacity: 0; }
+h2:hover a.anchor, h3:hover a.anchor { opacity: 1; }
+.sections { background: var(--paper); border: 2px solid var(--ink); padding: 10px 16px; margin: 16px 0 8px; font-size: 15px; }
+.sections strong { font-size: 12px; letter-spacing: 1.3px; text-transform: uppercase; }
+.sections ul { margin: 6px 0 0; padding-left: 20px; columns: 2; column-gap: 28px; }
+ol.steps { counter-reset: step; list-style: none; padding-left: 0; }
+ol.steps > li { counter-increment: step; position: relative; padding-left: 44px; margin: 10px 0; }
+ol.steps > li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px;
+  background: var(--yellow); border: 2px solid var(--ink); font-weight: 900; text-align: center; line-height: 26px; }
+.result { display: block; color: var(--graphite); font-size: 16px; margin-top: 2px; }
+b.ui { font-weight: 800; }
+.menu { font-weight: 800; white-space: nowrap; }
+kbd { font: 700 14px/1 ui-monospace, "SF Mono", Menlo, monospace; background: var(--surface); border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink); padding: 2px 6px; white-space: nowrap; }
+code { font: 600 15px ui-monospace, "SF Mono", Menlo, monospace; background: var(--paper); border: 1.5px solid var(--ink); padding: 1px 5px; }
+aside { border: 3px solid var(--ink); padding: 12px 18px; margin: 20px 0; box-shadow: 4px 4px 0 var(--ink); }
+aside h3 { margin: 0 0 6px; font-size: 15px; letter-spacing: 1px; text-transform: uppercase; }
+aside p:last-child, aside ul:last-child { margin-bottom: 0; }
+aside.plain { background: #E6F7FA; }
+aside.cpa { background: #F0EAFF; }
+aside.privacy { background: #FFE6EE; }
+aside.note { background: var(--paper); box-shadow: none; border-width: 2px; }
+dl.fields { margin: 12px 0; }
+dl.fields dt { font-weight: 800; margin-top: 12px; }
+dl.fields dd { margin: 2px 0 0 0; padding-left: 16px; border-left: 3px solid var(--yellow); }
+table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 16px; }
+th { background: var(--ink); color: #fff; text-align: left; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; padding: 8px 10px; }
+td { border-bottom: 1.5px solid var(--ink); padding: 8px 10px; vertical-align: top; }
+tr:nth-child(even) td { background: var(--paper); }
+figure.shot { margin: 22px 0; }
+figure.shot img { max-width: 100%; max-height: 640px; width: auto; height: auto; border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); background: var(--paper); display:block; }
+figure.shot .missing { border: 3px dashed var(--graphite); padding: 18px; color: var(--graphite); font-size: 14px; background: var(--paper); }
+figcaption { font-size: 15px; color: var(--graphite); margin-top: 10px; }
+.pager { display: flex; justify-content: space-between; gap: 16px; margin-top: 28px; }
+.pager a { flex: 1; background: var(--surface); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); padding: 10px 14px; text-decoration: none; font-weight: 800; }
+.pager a:hover { background: var(--yellow); }
+.pager .dir { display:block; font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--graphite); font-weight: 700; }
+.pager .next { text-align: right; }
+.contents-part { margin: 26px 0 6px; font-size: 13px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--graphite); border: 0; padding: 0; }
+.contents li { margin: 10px 0; }
+.contents a { font-weight: 800; }
+.contents .summary { display:block; color: var(--graphite); font-size: 15px; }
+.start { display:inline-block; background: var(--yellow); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink);
+  padding: 8px 16px; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; text-decoration: none; }
+footer { grid-column: 1 / -1; color: var(--graphite); font-size: 14px; }
+.chapter + .chapter { margin-top: 40px; }
+@media (max-width: 960px) {
+  .site { grid-template-columns: 1fr; gap: 20px; padding-top: 16px; }
+  /* On a narrow screen the chapter comes first and the contents after it. */
+  .masthead { order: 1; } main { order: 2; } .site > nav { order: 3; } footer { order: 4; }
+  .masthead nav { margin-left: 0; } .masthead nav a { margin: 0 14px 0 0; }
+  .toc { position: static; max-height: none; }
+  article { padding: 20px 18px 26px; }
+  .sections ul { columns: 1; }
+}
+@page { size: letter; margin: 0.6in 0.65in; }
+@media print {
+  body { background: #fff; font-size: 11pt; }
+  .print-contents { break-after: page; }
+  .site { display: block; padding: 0; max-width: none; }
+  .toc, .pager, .masthead nav, .skip, h2 a.anchor, h3 a.anchor { display: none; }
+  .masthead, article, aside, figure.shot img, .pager a, kbd { box-shadow: none; }
+  article { border: 0; padding: 0; }
+  .chapter { break-before: page; }
+  a { text-decoration: none; }
+  figure, aside, table { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the guide</a>
+<div class="site">
+<header class="masthead"><a class="name" href="index.html">Fathom Practice Guide</a><span class="sub">The user guide for Fathom Practice 1.0</span>
+<nav><a href="../index.html">Support</a><a href="../privacy.html">Privacy</a></nav></header>
+<nav aria-label="Guide contents"><details class="toc" open><summary>Contents</summary><ol><li><a href="index.html">Guide home</a></li><li><a href="all.html">The whole guide on one page</a></li></ol><h2>Start here</h2><ol><li><a href="welcome.html" aria-current="page"><span class="num">1</span>Welcome</a></li><li><a href="getting-started.html"><span class="num">2</span>Getting Started</a></li><li><a href="working-in-fathom.html"><span class="num">3</span>Working in Fathom</a></li></ol><h2>Money</h2><ol><li><a href="income.html"><span class="num">4</span>Income</a></li><li><a href="expenses.html"><span class="num">5</span>Expenses</a></li><li><a href="mileage.html"><span class="num">6</span>Mileage</a></li><li><a href="importing.html"><span class="num">7</span>Importing from your bank</a></li></ol><h2>Taxes and planning</h2><ol><li><a href="taxes.html"><span class="num">8</span>Taxes</a></li><li><a href="set-asides.html"><span class="num">9</span>Set-asides</a></li><li><a href="retirement.html"><span class="num">10</span>Retirement</a></li><li><a href="health.html"><span class="num">11</span>Health</a></li></ol><h2>Your practice</h2><ol><li><a href="supervision.html"><span class="num">12</span>Supervision</a></li><li><a href="licenses-ce.html"><span class="num">13</span>Licenses &amp; CE</a></li><li><a href="resources.html"><span class="num">14</span>Therapy Resources</a></li></ol><h2>Seeing where you stand</h2><ol><li><a href="dashboard.html"><span class="num">15</span>The Dashboard</a></li><li><a href="reports.html"><span class="num">16</span>Reports</a></li><li><a href="year-end.html"><span class="num">17</span>The year-end</a></li></ol><h2>Keeping your data safe</h2><ol><li><a href="backups.html"><span class="num">18</span>Backups, restoring, and moving to a new Mac</a></li><li><a href="privacy-app-lock.html"><span class="num">19</span>Privacy, security, and app lock</a></li><li><a href="settings.html"><span class="num">20</span>Settings reference</a></li></ol><h2>Appendices</h2><ol><li><a href="shortcuts.html"><span class="num">A</span>Keyboard shortcuts</a></li><li><a href="glossary.html"><span class="num">B</span>Glossary</a></li><li><a href="cpa-questions.html"><span class="num">C</span>Questions to bring to your CPA</a></li><li><a href="troubleshooting.html"><span class="num">D</span>Troubleshooting and known limitations</a></li><li><a href="help.html"><span class="num">E</span>Getting help</a></li></ol></details></nav>
+<main id="content"><article><p class="kicker">Chapter 1 · Start here</p><h1>Welcome</h1><p class="lede">Fathom Practice keeps the business side of a counseling practice in one place: what you earned, what you spent, what you drove, what you owe in estimated taxes, what you've set aside, where your license hours stand, your supervision, and the handouts you share. This guide walks through every screen and setting, one step at a time.</p><nav class="sections" aria-label="In this chapter"><strong>In this chapter</strong><ul><li><a href="#who-its-for">Who it&#x27;s for</a></li><li><a href="#what-it-is-not">What Fathom is, and what it isn&#x27;t</a></li><li><a href="#private-by-design">Private by design</a></li><li><a href="#never-client-information">Never client information</a></li><li><a href="#tax-years">How tax years work in Fathom</a></li><li><a href="#how-to-read-this-guide">How to read this guide</a></li><li><a href="#requirements">What you need</a></li></ul></nav>
+
+<h2 id="who-its-for">Who it's for<a class="anchor" href="#who-its-for" aria-label="Link to this section">¶</a></h2>
+<p>Fathom is built for licensed counselors who handle their own business records:</p>
+<ul>
+  <li>counselors paid as <b>1099 contractors</b> by a group practice, who receive payouts after the practice takes its share;</li>
+  <li>counselors who see clients in <b>their own practice</b>;</li>
+  <li>supervisors who earn <b>supervision fees</b> and track supervisees' hours toward a board's requirement.</li>
+</ul>
+<p>Many people are all three at once. Fathom keeps each kind of income separate so you can see where your money comes from.</p>
+<p>The federal features (income, expenses, mileage, self-employment tax, retirement and health limits, reports) work wherever you live. Mississippi estimated taxes are built in alongside the federal ones, and support for other states' estimates is planned. License templates cover Mississippi and nine other Southern states.</p>
+
+<h2 id="what-it-is-not">What Fathom is, and what it isn't<a class="anchor" href="#what-it-is-not" aria-label="Link to this section">¶</a></h2>
+<p>Fathom <b>organizes your figures</b> for you and your tax preparer. It records what happened, adds it up the way tax forms ask for it, and reminds you when something is due or missing.</p>
+<p>It is <b>not</b>:</p>
+<ul>
+  <li><b>tax software.</b> It doesn't prepare or file a return. Its Schedule C summary is a planning summary your preparer can work from.</li>
+  <li><b>tax, legal, or financial advice.</b> Fathom never tells you how much to pay or which plan to choose. Where a question needs judgment, this guide says so in an <b>Ask your CPA</b> box.</li>
+  <li><b>an electronic health record.</b> Fathom never holds client information. See <a href="#never-client-information">below</a>.</li>
+</ul>
+
+<aside class="cpa"><h3 id="ask-your-cpa-boxes">Ask your CPA<a class="anchor" href="#ask-your-cpa-boxes" aria-label="Link to this section">¶</a></h3><p>Boxes like this one mark decisions that depend on your situation: how much to pay each quarter, which retirement plan fits, whether a trip is commuting or business. Bring them to your CPA or tax preparer. <a href="cpa-questions.html">Questions to bring to your CPA</a> collects them in one place.</p></aside>
+
+<h2 id="private-by-design">Private by design<a class="anchor" href="#private-by-design" aria-label="Link to this section">¶</a></h2>
+<ul>
+  <li><b>Everything stays on your Mac.</b> There's no account to create and no cloud service. Fathom has no network access at all.</li>
+  <li><b>Everything is encrypted.</b> Your records, receipts, certificates, and handouts are stored in one encrypted database. Its key lives in your Mac's Keychain, and a <b>recovery key</b> you save in your password manager can unlock it anywhere.</li>
+  <li><b>Backups stay encrypted too.</b> Fathom backs up to a folder you choose, such as a network drive, and each backup is encrypted with the same key.</li>
+  <li><b>Optional app lock.</b> Fathom can ask for Touch ID or your Mac password before it shows anything. See <a href="privacy-app-lock.html">Privacy, security, and app lock</a>.</li>
+</ul>
+
+<h2 id="never-client-information">Never client information<a class="anchor" href="#never-client-information" aria-label="Link to this section">¶</a></h2>
+<p>Fathom is for the business of your practice, not your clinical work. Never enter a client's name, date of birth, diagnosis, or anything from a session note, anywhere in Fathom. Where a free-text field could invite it, Fathom reminds you with a hint such as <b class="ui">No client names or details.</b></p>
+<ul>
+  <li>A payout's <b>Reference</b> is something like <code>Payout 11/16</code> or <code>Month-end deposit</code>, never a client.</li>
+  <li><b>Supervision</b> notes are logistics only. Supervisees aren't clients, so their names are fine.</li>
+  <li><b>Therapy Resources</b> are blank handouts, worksheets, and public links, never a client's completed work.</li>
+</ul>
+<aside class="privacy"><h3 id="privacy-boxes">Privacy<a class="anchor" href="#privacy-boxes" aria-label="Link to this section">¶</a></h3><p>Boxes like this one appear wherever information could leave Fathom's encryption, such as a PDF or CSV export, or wherever a field could invite client details.</p></aside>
+
+<h2 id="tax-years">How tax years work in Fathom<a class="anchor" href="#tax-years" aria-label="Link to this section">¶</a></h2>
+<p>The <b>year picker</b> at the top right of the window chooses one tax year for every screen at once. Income, expenses, and trips show by the date they happened. Some records belong to a tax year that differs from their date, and Fathom asks for that year separately:</p>
+<ul>
+  <li>a fourth-quarter estimate paid in January belongs to the year before;</li>
+  <li>a retirement or HSA contribution made before the filing deadline can count for the year before;</li>
+  <li>health premiums count by the month of coverage, not the day you paid.</li>
+</ul>
+<p>The badge beside each screen's title, such as <b class="ui">TAX YEAR 2026</b>, always shows which year you're looking at. <a href="working-in-fathom.html#the-tax-year">Working in Fathom</a> has the details.</p>
+
+<h2 id="how-to-read-this-guide">How to read this guide<a class="anchor" href="#how-to-read-this-guide" aria-label="Link to this section">¶</a></h2>
+<p>If you're new, start with <a href="getting-started.html">Getting Started</a>: it takes you from the first launch to your first payout in about fifteen minutes. Then read <a href="working-in-fathom.html">Working in Fathom</a>, which explains the habits every screen shares. After that, read the chapters for the parts of Fathom you use, in any order.</p>
+<p>The guide writes things the same way throughout:</p>
+<table>
+  <thead><tr><th>You'll see</th><th>It means</th></tr></thead>
+  <tbody>
+    <tr><td><b class="ui">Save and New</b></td><td>A button, field, or message, spelled exactly as Fathom shows it.</td></tr>
+    <tr><td><span class="menu">Settings ▸ Backups</span></td><td>Open Settings, then the Backups tab (or a menu, then a command in it).</td></tr>
+    <tr><td><kbd>⌘N</kbd></td><td>A keyboard shortcut: hold Command and press N. ⇧ is Shift, ⌥ is Option, ⌃ is Control, ↩ is Return, ⎋ is Escape, ⌫ is Delete.</td></tr>
+    <tr><td><code>t-1</code></td><td>Something you type, exactly as shown.</td></tr>
+  </tbody>
+</table>
+<p>The examples follow one made-up counselor, <b>Morgan Hale, LPC-S</b>, through a sample 2026: payouts from a group practice, an individual practice, and supervision; banks and plans named "Sample"; and invented supervisees. None of it is real.</p>
+<aside class="note"><p>Fathom shows tax figures such as rates, limits, and due dates from its own list, <span class="menu">Taxes ▸ Tax Figures</span>, where each one cites its source. This guide doesn't repeat them, because they change every year.</p></aside>
+
+<h2 id="requirements">What you need<a class="anchor" href="#requirements" aria-label="Link to this section">¶</a></h2>
+<ul>
+  <li>A Mac with macOS 14 (Sonoma) or later.</li>
+  <li>A password manager (or another safe place) for your recovery key.</li>
+  <li>Somewhere for backups: a network drive, an external disk, or another folder that isn't on the same Mac's internal disk is best.</li>
+</ul>
+<p>Fathom Practice is free on the Mac App Store.</p></article><nav class="pager" aria-label="Previous and next"><span></span><a class="next" href="getting-started.html"><span class="dir">Next</span>Getting Started</a></nav></main>
+<footer>Fathom Practice organizes your figures for you and your tax preparer. It isn't tax, legal, or financial advice. © 2026 Christopher Austin</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Therapy Resources · Fathom Practice Guide</title>
+<meta name="description" content="Keep your blank handouts, worksheets, and useful links in one searchable, tagged library, and export a set to share or print.">
+<style>
+:root { --ink:#000; --paper:#FFF5E0; --surface:#FFF; --yellow:#FFD84D; --graphite:#484848;
+  --pink:#FF8FAB; --orange:#FFB35C; --green:#7ED957; --cyan:#6FD0E0; --purple:#B79CFF; --hint:#4B3BD6; }
+* { box-sizing: border-box; }
+html { scroll-padding-top: 16px; }
+body { margin:0; background:var(--paper); color:var(--ink);
+  font: 500 17px/1.6 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
+a { color: var(--ink); text-decoration-thickness: 2px; text-underline-offset: 2px; }
+a:hover { background: var(--yellow); }
+.skip { position:absolute; left:-999px; }
+.skip:focus { left:16px; top:16px; background:var(--yellow); padding:6px 10px; border:2px solid var(--ink); z-index:2; }
+.site { display:grid; grid-template-columns: 290px minmax(0, 1fr); gap: 32px; max-width: 1240px; margin: 0 auto; padding: 32px 20px 64px; }
+.masthead { grid-column: 1 / -1; background: var(--yellow); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink);
+  padding: 14px 20px; display:flex; flex-wrap:wrap; align-items: baseline; gap: 6px 18px; }
+.masthead .name { font-size: 24px; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; text-decoration: none; }
+.masthead .name:hover { background: none; }
+.masthead .sub { color: var(--graphite); font-weight: 600; }
+.masthead nav { margin-left: auto; font-size: 15px; font-weight: 700; }
+.masthead nav a { margin-left: 14px; }
+.toc { align-self: start; position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto;
+  background: var(--surface); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); padding: 14px 16px; font-size: 15px; }
+.toc summary { font-weight: 900; letter-spacing: 1.2px; text-transform: uppercase; font-size: 14px; cursor: pointer; }
+.toc h2 { font-size: 12px; letter-spacing: 1.3px; text-transform: uppercase; color: var(--graphite); margin: 14px 0 4px; }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc li { margin: 2px 0; }
+.toc a { text-decoration: none; display:block; padding: 2px 6px; border: 2px solid transparent; }
+.toc a[aria-current="page"] { background: var(--yellow); border-color: var(--ink); font-weight: 800; }
+.toc .num { display:inline-block; min-width: 1.6em; color: var(--graphite); font-variant-numeric: tabular-nums; }
+main { min-width: 0; }
+article { background: var(--surface); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); padding: 28px 36px 36px; }
+h1 { font-size: 34px; line-height: 1.15; font-weight: 900; margin: 0 0 6px; }
+.kicker { font-size: 13px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; color: var(--graphite); margin: 0 0 4px; }
+.lede { font-size: 19px; color: var(--ink); margin: 10px 0 18px; }
+h2 { font-size: 23px; font-weight: 900; margin: 36px 0 8px; padding-top: 14px; border-top: 3px solid var(--ink); }
+h3 { font-size: 18px; font-weight: 800; margin: 24px 0 6px; }
+h2 a.anchor, h3 a.anchor { text-decoration: none; color: var(--graphite); margin-left: 6px; font-weight: 600; opacity: 0; }
+h2:hover a.anchor, h3:hover a.anchor { opacity: 1; }
+.sections { background: var(--paper); border: 2px solid var(--ink); padding: 10px 16px; margin: 16px 0 8px; font-size: 15px; }
+.sections strong { font-size: 12px; letter-spacing: 1.3px; text-transform: uppercase; }
+.sections ul { margin: 6px 0 0; padding-left: 20px; columns: 2; column-gap: 28px; }
+ol.steps { counter-reset: step; list-style: none; padding-left: 0; }
+ol.steps > li { counter-increment: step; position: relative; padding-left: 44px; margin: 10px 0; }
+ol.steps > li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px;
+  background: var(--yellow); border: 2px solid var(--ink); font-weight: 900; text-align: center; line-height: 26px; }
+.result { display: block; color: var(--graphite); font-size: 16px; margin-top: 2px; }
+b.ui { font-weight: 800; }
+.menu { font-weight: 800; white-space: nowrap; }
+kbd { font: 700 14px/1 ui-monospace, "SF Mono", Menlo, monospace; background: var(--surface); border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink); padding: 2px 6px; white-space: nowrap; }
+code { font: 600 15px ui-monospace, "SF Mono", Menlo, monospace; background: var(--paper); border: 1.5px solid var(--ink); padding: 1px 5px; }
+aside { border: 3px solid var(--ink); padding: 12px 18px; margin: 20px 0; box-shadow: 4px 4px 0 var(--ink); }
+aside h3 { margin: 0 0 6px; font-size: 15px; letter-spacing: 1px; text-transform: uppercase; }
+aside p:last-child, aside ul:last-child { margin-bottom: 0; }
+aside.plain { background: #E6F7FA; }
+aside.cpa { background: #F0EAFF; }
+aside.privacy { background: #FFE6EE; }
+aside.note { background: var(--paper); box-shadow: none; border-width: 2px; }
+dl.fields { margin: 12px 0; }
+dl.fields dt { font-weight: 800; margin-top: 12px; }
+dl.fields dd { margin: 2px 0 0 0; padding-left: 16px; border-left: 3px solid var(--yellow); }
+table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 16px; }
+th { background: var(--ink); color: #fff; text-align: left; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; padding: 8px 10px; }
+td { border-bottom: 1.5px solid var(--ink); padding: 8px 10px; vertical-align: top; }
+tr:nth-child(even) td { background: var(--paper); }
+figure.shot { margin: 22px 0; }
+figure.shot img { max-width: 100%; max-height: 640px; width: auto; height: auto; border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); background: var(--paper); display:block; }
+figure.shot .missing { border: 3px dashed var(--graphite); padding: 18px; color: var(--graphite); font-size: 14px; background: var(--paper); }
+figcaption { font-size: 15px; color: var(--graphite); margin-top: 10px; }
+.pager { display: flex; justify-content: space-between; gap: 16px; margin-top: 28px; }
+.pager a { flex: 1; background: var(--surface); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); padding: 10px 14px; text-decoration: none; font-weight: 800; }
+.pager a:hover { background: var(--yellow); }
+.pager .dir { display:block; font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--graphite); font-weight: 700; }
+.pager .next { text-align: right; }
+.contents-part { margin: 26px 0 6px; font-size: 13px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--graphite); border: 0; padding: 0; }
+.contents li { margin: 10px 0; }
+.contents a { font-weight: 800; }
+.contents .summary { display:block; color: var(--graphite); font-size: 15px; }
+.start { display:inline-block; background: var(--yellow); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink);
+  padding: 8px 16px; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; text-decoration: none; }
+footer { grid-column: 1 / -1; color: var(--graphite); font-size: 14px; }
+.chapter + .chapter { margin-top: 40px; }
+@media (max-width: 960px) {
+  .site { grid-template-columns: 1fr; gap: 20px; padding-top: 16px; }
+  /* On a narrow screen the chapter comes first and the contents after it. */
+  .masthead { order: 1; } main { order: 2; } .site > nav { order: 3; } footer { order: 4; }
+  .masthead nav { margin-left: 0; } .masthead nav a { margin: 0 14px 0 0; }
+  .toc { position: static; max-height: none; }
+  article { padding: 20px 18px 26px; }
+  .sections ul { columns: 1; }
+}
+@page { size: letter; margin: 0.6in 0.65in; }
+@media print {
+  body { background: #fff; font-size: 11pt; }
+  .print-contents { break-after: page; }
+  .site { display: block; padding: 0; max-width: none; }
+  .toc, .pager, .masthead nav, .skip, h2 a.anchor, h3 a.anchor { display: none; }
+  .masthead, article, aside, figure.shot img, .pager a, kbd { box-shadow: none; }
+  article { border: 0; padding: 0; }
+  .chapter { break-before: page; }
+  a { text-decoration: none; }
+  figure, aside, table { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the guide</a>
+<div class="site">
+<header class="masthead"><a class="name" href="index.html">Fathom Practice Guide</a><span class="sub">The user guide for Fathom Practice 1.0</span>
+<nav><a href="../index.html">Support</a><a href="../privacy.html">Privacy</a></nav></header>
+<nav aria-label="Guide contents"><details class="toc" open><summary>Contents</summary><ol><li><a href="index.html">Guide home</a></li><li><a href="all.html">The whole guide on one page</a></li></ol><h2>Start here</h2><ol><li><a href="welcome.html"><span class="num">1</span>Welcome</a></li><li><a href="getting-started.html"><span class="num">2</span>Getting Started</a></li><li><a href="working-in-fathom.html"><span class="num">3</span>Working in Fathom</a></li></ol><h2>Money</h2><ol><li><a href="income.html"><span class="num">4</span>Income</a></li><li><a href="expenses.html"><span class="num">5</span>Expenses</a></li><li><a href="mileage.html"><span class="num">6</span>Mileage</a></li><li><a href="importing.html"><span class="num">7</span>Importing from your bank</a></li></ol><h2>Taxes and planning</h2><ol><li><a href="taxes.html"><span class="num">8</span>Taxes</a></li><li><a href="set-asides.html"><span class="num">9</span>Set-asides</a></li><li><a href="retirement.html"><span class="num">10</span>Retirement</a></li><li><a href="health.html"><span class="num">11</span>Health</a></li></ol><h2>Your practice</h2><ol><li><a href="supervision.html"><span class="num">12</span>Supervision</a></li><li><a href="licenses-ce.html"><span class="num">13</span>Licenses &amp; CE</a></li><li><a href="resources.html" aria-current="page"><span class="num">14</span>Therapy Resources</a></li></ol><h2>Seeing where you stand</h2><ol><li><a href="dashboard.html"><span class="num">15</span>The Dashboard</a></li><li><a href="reports.html"><span class="num">16</span>Reports</a></li><li><a href="year-end.html"><span class="num">17</span>The year-end</a></li></ol><h2>Keeping your data safe</h2><ol><li><a href="backups.html"><span class="num">18</span>Backups, restoring, and moving to a new Mac</a></li><li><a href="privacy-app-lock.html"><span class="num">19</span>Privacy, security, and app lock</a></li><li><a href="settings.html"><span class="num">20</span>Settings reference</a></li></ol><h2>Appendices</h2><ol><li><a href="shortcuts.html"><span class="num">A</span>Keyboard shortcuts</a></li><li><a href="glossary.html"><span class="num">B</span>Glossary</a></li><li><a href="cpa-questions.html"><span class="num">C</span>Questions to bring to your CPA</a></li><li><a href="troubleshooting.html"><span class="num">D</span>Troubleshooting and known limitations</a></li><li><a href="help.html"><span class="num">E</span>Getting help</a></li></ol></details></nav>
+<main id="content"><article><p class="kicker">Chapter 14 · Your practice</p><h1>Therapy Resources</h1><p class="lede">Resources is a library for the materials you reach for in your work: blank handouts and worksheets, forms, articles, and links to useful web pages. Tag them, star your favorites, find one in seconds, and export a set to a folder when you want to print, share, or hand them to a colleague. Files are stored encrypted inside Fathom with the rest of your data.</p><nav class="sections" aria-label="In this chapter"><strong>In this chapter</strong><ul><li><a href="#before-you-start">Before you start</a></li><li><a href="#the-screen">The Resources screen at a glance</a></li><li><a href="#add-files">Add files</a></li><li><a href="#add-a-link">Add a link</a></li><li><a href="#tag-a-resource">Tag a resource</a></li><li><a href="#favorites">Star your favorites</a></li><li><a href="#find-a-resource">Find a resource</a></li><li><a href="#open-a-resource">Open a resource</a></li><li><a href="#replace-a-file">Replace a file with a newer version</a></li><li><a href="#edit-or-delete">Edit or delete a resource</a></li><li><a href="#export-resources">Export a set to share or print</a></li><li><a href="#fields">Fields</a></li><li><a href="#if-something-looks-wrong">If something looks wrong</a></li></ul></nav>
+
+<aside class="privacy">
+  <h3 id="privacy-resources">Privacy: general materials only<a class="anchor" href="#privacy-resources" aria-label="Link to this section">¶</a></h3>
+  <p>Resources is for blank, general materials and public links: a breathing exercise handout, an empty activity planner, a crisis line card. Never add a client's completed worksheet, a filled-in form, or anything with a client's name or details, and keep titles, tags, and notes general too. The inspector says so under Notes: <b class="ui">General materials only: no client names or details.</b> A client's completed work belongs in your clinical records, not in Fathom.</p>
+</aside>
+
+<h2 id="before-you-start">Before you start<a class="anchor" href="#before-you-start" aria-label="Link to this section">¶</a></h2>
+<ul>
+  <li>Gather the handouts you use most. Fathom accepts PDF, JPEG, PNG, HEIC, and Word (.docx) files, up to 50 MB each.</li>
+  <li>Resources aren't tied to a tax year; the screen always shows your whole library.</li>
+  <li>The inspector, undo, and search work as on every screen; see <a href="working-in-fathom.html">Working in Fathom</a>.</li>
+</ul>
+
+<h2 id="the-screen">The Resources screen at a glance<a class="anchor" href="#the-screen" aria-label="Link to this section">¶</a></h2>
+<p>Click <b class="ui">Resources</b> in the sidebar. You'll see:</p>
+<ul>
+  <li><strong>The action strip:</strong> <b class="ui">New Link</b>, <b class="ui">Add File…</b>, <b class="ui">Tags…</b>, and <b class="ui">Export</b>, with the number of resources shown on the right.</li>
+  <li><strong>The filter bar:</strong> <b class="ui">Favorites</b>, <b class="ui">All</b> / <b class="ui">Files</b> / <b class="ui">Links</b>, the <b class="ui">Sort</b> menu, and a chip for each tag with how many resources carry it.</li>
+  <li><strong>The list:</strong> one row per resource, with a ★ for favorites, its <b class="ui">Title</b> (with the file name and size, or the link's site, underneath), its <b class="ui">Kind</b> (PDF, JPEG, PNG, HEIC, DOCX, or Link), its <b class="ui">Tags</b>, and the date it was <b class="ui">Added</b>. Unlike other screens, it isn't grouped by month.</li>
+  <li><strong>The inspector</strong> on the right, showing the selected resource.</li>
+</ul>
+<p>An empty library reads <b class="ui">No resources yet</b>, with the hint "Press ⌘N to add a link, or Add File… (or drop files here) for a handout."</p>
+
+<figure class="shot" id="fig-resources-screen"><img src="images/resources-screen.png" alt="Your library, with favorites first and tags to filter by." loading="lazy"><figcaption>Your library, with favorites first and tags to filter by.</figcaption></figure>
+
+<h2 id="add-files">Add files<a class="anchor" href="#add-files" aria-label="Link to this section">¶</a></h2>
+<ol class="steps">
+  <li>Click <b class="ui">Add File…</b> in the action strip.</li>
+  <li>Choose one or more files, for example <code>Box Breathing.pdf</code>, and click Open. <span class="result">Each file is saved as a resource right away, titled from its file name (dashes and underscores become spaces), and the last one is selected in the inspector.</span></li>
+  <li>Edit the <b class="ui">Title</b> if you'd like a clearer name, add tags, and click <b class="ui">SAVE</b>.</li>
+</ol>
+<p>You can also drag files from the Finder onto the list. A dashed outline shows where they'll land. While Fathom reads and encrypts the files, a small loader in the action strip says "Adding".</p>
+<p>One <kbd>⌘Z</kbd> removes everything you just added. If a file can't be added, Fathom lists why, for example:</p>
+<ul>
+  <li><b class="ui">“notes.txt” isn't a PDF, JPEG, PNG, HEIC, or Word (.docx) file.</b></li>
+  <li><b class="ui">“Workbook.pdf” is 62.4 MB. Resource files can be at most 50 MB.</b></li>
+  <li><b class="ui">“blank.pdf” is empty.</b></li>
+</ul>
+<p>If you add a file that's already in your library, the inspector warns <b class="ui">This file is already in Resources as “Box Breathing”.</b> It's only a warning; delete the copy you don't need.</p>
+
+<h2 id="add-a-link">Add a link<a class="anchor" href="#add-a-link" aria-label="Link to this section">¶</a></h2>
+<ol class="steps">
+  <li>Click <b class="ui">New Link</b>, or press <kbd>⌘N</kbd>. <span class="result">The inspector reads New Link, with the cursor in Web address.</span></li>
+  <li>Type or paste the <b class="ui">Web address</b>, for example <code>example.org/handouts</code>. <span class="result">Press Return and Fathom adds https:// for you; the hint underneath reads "Opens example.org in your browser".</span></li>
+  <li>Type a <b class="ui">Title</b>, for example <code>Sample Handout Library</code>.</li>
+  <li>Add tags and notes if you like, and click <b class="ui">Star</b> to make it a favorite.</li>
+  <li>Click <b class="ui">SAVE</b>, or press <kbd>⌘↩</kbd>. <b class="ui">Save and New</b> (<kbd>⇧⌘↩</kbd>) starts another link.</li>
+</ol>
+<p>Fathom only stores the address; it never visits the page, so it doesn't need an internet connection. Addresses must be ordinary web addresses (http or https) with no spaces: <b class="ui">Not a web address. Try counseling.org or https://…</b></p>
+
+<h2 id="tag-a-resource">Tag a resource<a class="anchor" href="#tag-a-resource" aria-label="Link to this section">¶</a></h2>
+<p>Tags are short labels, such as <code>Handout</code>, <code>Worksheet</code>, or <code>Anxiety</code>, that let you group resources any way you like. A resource can have as many as you want.</p>
+<ol class="steps">
+  <li>Select the resource.</li>
+  <li>Click in the <b class="ui">Tags</b> field (it reads "Add tag…"), type a tag, and press Return. To add several at once, separate them with commas: <code>Worksheet, Mood</code>. <span class="result">Each tag appears as a chip above the field.</span></li>
+  <li>To reuse a tag you already have, click the tag button beside the field and choose it.</li>
+  <li>To remove a tag, click the × on its chip.</li>
+  <li>Click <b class="ui">SAVE</b>.</li>
+</ol>
+<p>Tags match regardless of capital letters: typing <code>handout</code> uses your existing <code>Handout</code> tag. A tag can be at most 40 characters.</p>
+
+<h3 id="manage-tags">Rename, merge, or delete tags<a class="anchor" href="#manage-tags" aria-label="Link to this section">¶</a></h3>
+<p>Click <b class="ui">Tags…</b> in the action strip to see every tag with the number of resources that carry it.</p>
+<ul>
+  <li><strong>Rename:</strong> click <b class="ui">Rename</b>, type the new name, and press Return or click <b class="ui">Save</b>. <kbd>⎋</kbd> cancels. Every resource with the tag shows the new name.</li>
+  <li><strong>Merge:</strong> rename a tag to the name of another tag. The two become one, and every resource that had either now has the merged tag. The panel reminds you: "Rename a tag to another tag's name to merge them."</li>
+  <li><strong>Delete:</strong> click the trash button. An unused tag goes at once. For a tag in use, Fathom asks first, for example <b class="ui">Delete “Handout”?</b> "It's on 2 resources. Deleting removes it from them. Edit ▸ Undo puts it back." The resources themselves stay.</li>
+</ul>
+<p>Renames, merges, and deletes all undo with <kbd>⌘Z</kbd>.</p>
+
+<h2 id="favorites">Star your favorites<a class="anchor" href="#favorites" aria-label="Link to this section">¶</a></h2>
+<p>Select a resource and click <b class="ui">Star</b> in the inspector. <span class="result">The button turns yellow and reads Starred, and a ★ appears in the list.</span> Click <b class="ui">Starred</b> to unstar it. On a saved resource the star saves at once, and <kbd>⌘Z</kbd> takes it back. With the usual sort, starred resources come first.</p>
+
+<h2 id="find-a-resource">Find a resource<a class="anchor" href="#find-a-resource" aria-label="Link to this section">¶</a></h2>
+<p>The filter bar and the search box work together; a resource shows only if it matches everything you've chosen.</p>
+<dl class="fields">
+  <dt>Search</dt>
+  <dd>Press <kbd>⌘F</kbd> and type. Search looks in titles, tags, notes, file names, and a link's site name (such as <code>example.org</code>). See <a href="working-in-fathom.html#search">Search</a>.</dd>
+  <dt>Favorites</dt>
+  <dd>Click <b class="ui">Favorites</b> to show only starred resources. It stays pushed in while it's on.</dd>
+  <dt>All, Files, Links</dt>
+  <dd>Show everything, only files, or only links.</dd>
+  <dt>Sort</dt>
+  <dd>The <b class="ui">Sort</b> menu offers <b class="ui">Favorites first</b> (starred, then by title; the usual order), <b class="ui">Title A–Z</b>, and <b class="ui">Recently added</b> (newest first). The menu's label shows the current choice, such as "Sort: Favorites first". You can also click a column title to sort the list.</dd>
+  <dt>Tag chips</dt>
+  <dd>Click a tag chip to show only resources with that tag; it fills with color while it's on. Choose two chips and you'll see only resources that carry both, for example <b class="ui">WORKSHEET</b> and <b class="ui">MOOD</b> shows the Weekly Activity Planner. Before you've added any tags, the row reads "Tags you add show here".</dd>
+  <dt>Clear</dt>
+  <dd>Appears whenever a search or filter is on. Click it to see your whole library again; the sort stays as it is.</dd>
+</dl>
+<p>When nothing matches, the list reads <b class="ui">No matching resources</b> with a <b class="ui">Clear Filters</b> button.</p>
+
+<h2 id="open-a-resource">Open a resource<a class="anchor" href="#open-a-resource" aria-label="Link to this section">¶</a></h2>
+<ul>
+  <li><strong>Double-click</strong> a resource in the list, or select it and press Return.</li>
+  <li>A <strong>PDF or image</strong> opens in Fathom's viewer, straight from the encrypted library.</li>
+  <li>A <strong>Word file</strong> opens in Word or Pages from a temporary copy. Fathom removes these copies the next time it starts, so save any edits you want to keep somewhere else (and remember the copy isn't encrypted while it's open). If no app on your Mac opens it, Fathom says <b class="ui">No app on this Mac opens “…”.</b></li>
+  <li>A <strong>link</strong> opens in your web browser. The inspector also has <b class="ui">Open in Browser</b>.</li>
+</ul>
+<p>For a file, the inspector shows the file's type, name, and size, with <b class="ui">Open</b>, <b class="ui">Replace…</b>, and <b class="ui">Export…</b> buttons.</p>
+
+<h2 id="replace-a-file">Replace a file with a newer version<a class="anchor" href="#replace-a-file" aria-label="Link to this section">¶</a></h2>
+<ol class="steps">
+  <li>Select the resource.</li>
+  <li>Click <b class="ui">Replace…</b> in the inspector.</li>
+  <li>Choose the new file. <span class="result">The resource keeps its title, tags, star, and notes, with the new file in place of the old one.</span></li>
+</ol>
+<p><kbd>⌘Z</kbd> brings back the previous file.</p>
+
+<h2 id="edit-or-delete">Edit or delete a resource<a class="anchor" href="#edit-or-delete" aria-label="Link to this section">¶</a></h2>
+<ul>
+  <li>Select a resource, change its title, address, tags, or notes in the inspector, and click <b class="ui">SAVE</b>. Moving to another row saves valid edits, and <b class="ui">Revert</b> (<kbd>⎋</kbd>) throws them away. See <a href="working-in-fathom.html#the-inspector">The inspector</a>.</li>
+  <li>To delete a resource, select it and press <kbd>⌫</kbd>, click <b class="ui">Delete</b> in the inspector, or choose <span class="menu">Edit ▸ Delete Resource</span>. <kbd>⌘Z</kbd> brings it back, file and all.</li>
+</ul>
+<p>Resources can't be duplicated; <span class="menu">Edit ▸ Duplicate</span> isn't available on this screen.</p>
+
+<h2 id="export-resources">Export a set to share or print<a class="anchor" href="#export-resources" aria-label="Link to this section">¶</a></h2>
+<p>Export copies resources out of Fathom into a new folder: each file under its title, plus a spreadsheet listing them all and a page of your links.</p>
+<ol class="steps">
+  <li>Choose what to export. Select one resource, or several (<a href="#select-several">below</a>), or filter the list to the set you want, for example the <b class="ui">WORKSHEET</b> tag.</li>
+  <li>Click <b class="ui">Export</b> in the action strip and choose:
+    <ul>
+      <li><b class="ui">Export Selected…</b> (or <b class="ui">Export Selected (3)…</b> for several): the resources you selected.</li>
+      <li><b class="ui">Export Shown (2)…</b>: every resource the list shows right now, with your filters applied.</li>
+      <li><b class="ui">Export All (6)…</b>: your whole library.</li>
+    </ul>
+  </li>
+  <li>Choose where to put the folder, such as your Desktop, and click <b class="ui">Export Here</b>. <span class="result">Fathom creates a folder named Fathom Resources (or Fathom Resources 2, and so on, if one exists) and shows it in the Finder.</span></li>
+</ol>
+<p>The folder holds:</p>
+<ul>
+  <li><strong>Each file</strong>, named by its title, such as <code>Box Breathing.pdf</code>.</li>
+  <li><strong><code>Resource List.csv</code></strong>, a spreadsheet with a row for every exported resource, files and links: Title, Kind, Tags, Favorite, File, URL, and Notes. It opens in Numbers or Excel.</li>
+  <li><strong><code>Links.html</code></strong>, when you exported any links: a simple page titled "Links from Fathom" that opens in any web browser, with each link clickable and its address and tags underneath.</li>
+</ul>
+<p>An export is all or nothing: if something goes wrong partway, Fathom removes the half-made folder and tells you which file it couldn't write.</p>
+
+<aside class="privacy">
+  <h3 id="privacy-export">Privacy: exported copies aren't encrypted<a class="anchor" href="#privacy-export" aria-label="Link to this section">¶</a></h3>
+  <p>The exported folder holds ordinary files, outside Fathom's encryption, that anyone with access to that folder can open. Because resources are blank, general materials, that's usually fine, which is exactly why client work never belongs here. Delete the folder when you no longer need it.</p>
+</aside>
+
+<h3 id="select-several">Select several resources<a class="anchor" href="#select-several" aria-label="Link to this section">¶</a></h3>
+<p>⌘-click rows to pick them one by one, or ⇧-click to pick a run of rows. With two or more selected, the inspector changes to a panel headed, for example, <b class="ui">3 Selected</b> with a count of files and links, a list of what's chosen, and an <b class="ui">Export 3 Resources…</b> button. Click one row on its own to go back to editing a single resource.</p>
+
+<figure class="shot" id="fig-resources-several-selected"><img src="images/resources-several-selected.png" alt="Two resources selected together, ready to export." loading="lazy"><figcaption>Two resources selected together, ready to export.</figcaption></figure>
+
+<h2 id="fields">Fields<a class="anchor" href="#fields" aria-label="Link to this section">¶</a></h2>
+<dl class="fields">
+  <dt>Title</dt>
+  <dd>The name shown in the list and given to the exported file. Required, at most 200 characters: <b class="ui">Enter a title.</b></dd>
+  <dt>Favorite</dt>
+  <dd>The <b class="ui">Star</b> / <b class="ui">Starred</b> button. See <a href="#favorites">Star your favorites</a>.</dd>
+  <dt>Web address</dt>
+  <dd>Links only. The page's address; <code>https://</code> is added if you leave it off. Required: <b class="ui">Enter the link's web address.</b></dd>
+  <dt>File</dt>
+  <dd>Files only. The stored file's type, name, and size, with <b class="ui">Open</b>, <b class="ui">Replace…</b>, and <b class="ui">Export…</b>. The footer reads "PDF, JPEG, PNG, HEIC, or Word (.docx), up to 50 MB. Stored encrypted in Fathom's database."</dd>
+  <dt>Tags</dt>
+  <dd>The resource's tags as chips, and the "Add tag…" field. See <a href="#tag-a-resource">Tag a resource</a>.</dd>
+  <dt>Notes</dt>
+  <dd>Optional, such as when you use a handout or where it came from. General materials only.</dd>
+</dl>
+
+<h2 id="if-something-looks-wrong">If something looks wrong<a class="anchor" href="#if-something-looks-wrong" aria-label="Link to this section">¶</a></h2>
+<dl class="fields">
+  <dt>A resource I know I added isn't in the list</dt>
+  <dd>A search, the <b class="ui">Favorites</b> filter, <b class="ui">Files</b> or <b class="ui">Links</b>, or a tag chip is narrowing the list. Click <b class="ui">Clear</b>.</dd>
+  <dt>A link won't open</dt>
+  <dd>Check its <b class="ui">Web address</b> in the inspector. If Fathom says <b class="ui">This link's address isn't a web address.</b>, retype the address and save. Your browser needs an internet connection to load the page, even though Fathom doesn't.</dd>
+  <dt>My edits to a Word file are gone</dt>
+  <dd>Word files open from a temporary copy that Fathom removes the next time it starts. Save the edited file somewhere else, then use <b class="ui">Replace…</b> to put the new version in your library.</dd>
+  <dt>A file won't add</dt>
+  <dd>It's too large (over 50 MB), empty, or not one of the accepted types. Save it as a PDF and try again.</dd>
+  <dt>Two tags mean the same thing</dt>
+  <dd>Merge them: in <b class="ui">Tags…</b>, rename one to the other's name.</dd>
+</dl></article><nav class="pager" aria-label="Previous and next"><a class="prev" href="licenses-ce.html"><span class="dir">Previous</span>Licenses &amp; CE</a><a class="next" href="dashboard.html"><span class="dir">Next</span>The Dashboard</a></nav></main>
+<footer>Fathom Practice organizes your figures for you and your tax preparer. It isn't tax, legal, or financial advice. © 2026 Christopher Austin</footer>
+</div>
+</body>
+</html>

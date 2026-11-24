@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy, security, and app lock · Fathom Practice Guide</title>
+<meta name="description" content="What Fathom encrypts and where it lives, your recovery key, what leaves encryption, and app lock.">
+<style>
+:root { --ink:#000; --paper:#FFF5E0; --surface:#FFF; --yellow:#FFD84D; --graphite:#484848;
+  --pink:#FF8FAB; --orange:#FFB35C; --green:#7ED957; --cyan:#6FD0E0; --purple:#B79CFF; --hint:#4B3BD6; }
+* { box-sizing: border-box; }
+html { scroll-padding-top: 16px; }
+body { margin:0; background:var(--paper); color:var(--ink);
+  font: 500 17px/1.6 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
+a { color: var(--ink); text-decoration-thickness: 2px; text-underline-offset: 2px; }
+a:hover { background: var(--yellow); }
+.skip { position:absolute; left:-999px; }
+.skip:focus { left:16px; top:16px; background:var(--yellow); padding:6px 10px; border:2px solid var(--ink); z-index:2; }
+.site { display:grid; grid-template-columns: 290px minmax(0, 1fr); gap: 32px; max-width: 1240px; margin: 0 auto; padding: 32px 20px 64px; }
+.masthead { grid-column: 1 / -1; background: var(--yellow); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink);
+  padding: 14px 20px; display:flex; flex-wrap:wrap; align-items: baseline; gap: 6px 18px; }
+.masthead .name { font-size: 24px; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; text-decoration: none; }
+.masthead .name:hover { background: none; }
+.masthead .sub { color: var(--graphite); font-weight: 600; }
+.masthead nav { margin-left: auto; font-size: 15px; font-weight: 700; }
+.masthead nav a { margin-left: 14px; }
+.toc { align-self: start; position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto;
+  background: var(--surface); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); padding: 14px 16px; font-size: 15px; }
+.toc summary { font-weight: 900; letter-spacing: 1.2px; text-transform: uppercase; font-size: 14px; cursor: pointer; }
+.toc h2 { font-size: 12px; letter-spacing: 1.3px; text-transform: uppercase; color: var(--graphite); margin: 14px 0 4px; }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc li { margin: 2px 0; }
+.toc a { text-decoration: none; display:block; padding: 2px 6px; border: 2px solid transparent; }
+.toc a[aria-current="page"] { background: var(--yellow); border-color: var(--ink); font-weight: 800; }
+.toc .num { display:inline-block; min-width: 1.6em; color: var(--graphite); font-variant-numeric: tabular-nums; }
+main { min-width: 0; }
+article { background: var(--surface); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); padding: 28px 36px 36px; }
+h1 { font-size: 34px; line-height: 1.15; font-weight: 900; margin: 0 0 6px; }
+.kicker { font-size: 13px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; color: var(--graphite); margin: 0 0 4px; }
+.lede { font-size: 19px; color: var(--ink); margin: 10px 0 18px; }
+h2 { font-size: 23px; font-weight: 900; margin: 36px 0 8px; padding-top: 14px; border-top: 3px solid var(--ink); }
+h3 { font-size: 18px; font-weight: 800; margin: 24px 0 6px; }
+h2 a.anchor, h3 a.anchor { text-decoration: none; color: var(--graphite); margin-left: 6px; font-weight: 600; opacity: 0; }
+h2:hover a.anchor, h3:hover a.anchor { opacity: 1; }
+.sections { background: var(--paper); border: 2px solid var(--ink); padding: 10px 16px; margin: 16px 0 8px; font-size: 15px; }
+.sections strong { font-size: 12px; letter-spacing: 1.3px; text-transform: uppercase; }
+.sections ul { margin: 6px 0 0; padding-left: 20px; columns: 2; column-gap: 28px; }
+ol.steps { counter-reset: step; list-style: none; padding-left: 0; }
+ol.steps > li { counter-increment: step; position: relative; padding-left: 44px; margin: 10px 0; }
+ol.steps > li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px;
+  background: var(--yellow); border: 2px solid var(--ink); font-weight: 900; text-align: center; line-height: 26px; }
+.result { display: block; color: var(--graphite); font-size: 16px; margin-top: 2px; }
+b.ui { font-weight: 800; }
+.menu { font-weight: 800; white-space: nowrap; }
+kbd { font: 700 14px/1 ui-monospace, "SF Mono", Menlo, monospace; background: var(--surface); border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink); padding: 2px 6px; white-space: nowrap; }
+code { font: 600 15px ui-monospace, "SF Mono", Menlo, monospace; background: var(--paper); border: 1.5px solid var(--ink); padding: 1px 5px; }
+aside { border: 3px solid var(--ink); padding: 12px 18px; margin: 20px 0; box-shadow: 4px 4px 0 var(--ink); }
+aside h3 { margin: 0 0 6px; font-size: 15px; letter-spacing: 1px; text-transform: uppercase; }
+aside p:last-child, aside ul:last-child { margin-bottom: 0; }
+aside.plain { background: #E6F7FA; }
+aside.cpa { background: #F0EAFF; }
+aside.privacy { background: #FFE6EE; }
+aside.note { background: var(--paper); box-shadow: none; border-width: 2px; }
+dl.fields { margin: 12px 0; }
+dl.fields dt { font-weight: 800; margin-top: 12px; }
+dl.fields dd { margin: 2px 0 0 0; padding-left: 16px; border-left: 3px solid var(--yellow); }
+table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 16px; }
+th { background: var(--ink); color: #fff; text-align: left; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; padding: 8px 10px; }
+td { border-bottom: 1.5px solid var(--ink); padding: 8px 10px; vertical-align: top; }
+tr:nth-child(even) td { background: var(--paper); }
+figure.shot { margin: 22px 0; }
+figure.shot img { max-width: 100%; max-height: 640px; width: auto; height: auto; border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); background: var(--paper); display:block; }
+figure.shot .missing { border: 3px dashed var(--graphite); padding: 18px; color: var(--graphite); font-size: 14px; background: var(--paper); }
+figcaption { font-size: 15px; color: var(--graphite); margin-top: 10px; }
+.pager { display: flex; justify-content: space-between; gap: 16px; margin-top: 28px; }
+.pager a { flex: 1; background: var(--surface); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); padding: 10px 14px; text-decoration: none; font-weight: 800; }
+.pager a:hover { background: var(--yellow); }
+.pager .dir { display:block; font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--graphite); font-weight: 700; }
+.pager .next { text-align: right; }
+.contents-part { margin: 26px 0 6px; font-size: 13px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--graphite); border: 0; padding: 0; }
+.contents li { margin: 10px 0; }
+.contents a { font-weight: 800; }
+.contents .summary { display:block; color: var(--graphite); font-size: 15px; }
+.start { display:inline-block; background: var(--yellow); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink);
+  padding: 8px 16px; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; text-decoration: none; }
+footer { grid-column: 1 / -1; color: var(--graphite); font-size: 14px; }
+.chapter + .chapter { margin-top: 40px; }
+@media (max-width: 960px) {
+  .site { grid-template-columns: 1fr; gap: 20px; padding-top: 16px; }
+  /* On a narrow screen the chapter comes first and the contents after it. */
+  .masthead { order: 1; } main { order: 2; } .site > nav { order: 3; } footer { order: 4; }
+  .masthead nav { margin-left: 0; } .masthead nav a { margin: 0 14px 0 0; }
+  .toc { position: static; max-height: none; }
+  article { padding: 20px 18px 26px; }
+  .sections ul { columns: 1; }
+}
+@page { size: letter; margin: 0.6in 0.65in; }
+@media print {
+  body { background: #fff; font-size: 11pt; }
+  .print-contents { break-after: page; }
+  .site { display: block; padding: 0; max-width: none; }
+  .toc, .pager, .masthead nav, .skip, h2 a.anchor, h3 a.anchor { display: none; }
+  .masthead, article, aside, figure.shot img, .pager a, kbd { box-shadow: none; }
+  article { border: 0; padding: 0; }
+  .chapter { break-before: page; }
+  a { text-decoration: none; }
+  figure, aside, table { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the guide</a>
+<div class="site">
+<header class="masthead"><a class="name" href="index.html">Fathom Practice Guide</a><span class="sub">The user guide for Fathom Practice 1.0</span>
+<nav><a href="../index.html">Support</a><a href="../privacy.html">Privacy</a></nav></header>
+<nav aria-label="Guide contents"><details class="toc" open><summary>Contents</summary><ol><li><a href="index.html">Guide home</a></li><li><a href="all.html">The whole guide on one page</a></li></ol><h2>Start here</h2><ol><li><a href="welcome.html"><span class="num">1</span>Welcome</a></li><li><a href="getting-started.html"><span class="num">2</span>Getting Started</a></li><li><a href="working-in-fathom.html"><span class="num">3</span>Working in Fathom</a></li></ol><h2>Money</h2><ol><li><a href="income.html"><span class="num">4</span>Income</a></li><li><a href="expenses.html"><span class="num">5</span>Expenses</a></li><li><a href="mileage.html"><span class="num">6</span>Mileage</a></li><li><a href="importing.html"><span class="num">7</span>Importing from your bank</a></li></ol><h2>Taxes and planning</h2><ol><li><a href="taxes.html"><span class="num">8</span>Taxes</a></li><li><a href="set-asides.html"><span class="num">9</span>Set-asides</a></li><li><a href="retirement.html"><span class="num">10</span>Retirement</a></li><li><a href="health.html"><span class="num">11</span>Health</a></li></ol><h2>Your practice</h2><ol><li><a href="supervision.html"><span class="num">12</span>Supervision</a></li><li><a href="licenses-ce.html"><span class="num">13</span>Licenses &amp; CE</a></li><li><a href="resources.html"><span class="num">14</span>Therapy Resources</a></li></ol><h2>Seeing where you stand</h2><ol><li><a href="dashboard.html"><span class="num">15</span>The Dashboard</a></li><li><a href="reports.html"><span class="num">16</span>Reports</a></li><li><a href="year-end.html"><span class="num">17</span>The year-end</a></li></ol><h2>Keeping your data safe</h2><ol><li><a href="backups.html"><span class="num">18</span>Backups, restoring, and moving to a new Mac</a></li><li><a href="privacy-app-lock.html" aria-current="page"><span class="num">19</span>Privacy, security, and app lock</a></li><li><a href="settings.html"><span class="num">20</span>Settings reference</a></li></ol><h2>Appendices</h2><ol><li><a href="shortcuts.html"><span class="num">A</span>Keyboard shortcuts</a></li><li><a href="glossary.html"><span class="num">B</span>Glossary</a></li><li><a href="cpa-questions.html"><span class="num">C</span>Questions to bring to your CPA</a></li><li><a href="troubleshooting.html"><span class="num">D</span>Troubleshooting and known limitations</a></li><li><a href="help.html"><span class="num">E</span>Getting help</a></li></ol></details></nav>
+<main id="content"><article><p class="kicker">Chapter 19 · Keeping your data safe</p><h1>Privacy, security, and app lock</h1><p class="lede">Fathom keeps your practice's finances on your Mac, encrypted, with no account and no internet connection. This chapter explains what that protects and what it doesn't, which files leave Fathom's encryption when you export them, how app lock keeps others at your Mac from seeing Fathom, and why Fathom is never a place for client information.</p><nav class="sections" aria-label="In this chapter"><strong>In this chapter</strong><ul><li><a href="#before-you-start">Before you start</a></li><li><a href="#whats-encrypted">What&#x27;s encrypted</a></li><li><a href="#your-recovery-key">Your recovery key</a></li><li><a href="#no-network-no-account">No network, no account</a></li><li><a href="#what-leaves-encryption">What leaves encryption</a></li><li><a href="#turn-on-app-lock">Turn on app lock</a></li><li><a href="#how-app-lock-works">How app lock works</a></li><li><a href="#turn-off-app-lock">Turn off app lock</a></li><li><a href="#never-client-information">Never client information</a></li><li><a href="#fields">Fields</a></li><li><a href="#if-something-looks-wrong">If something looks wrong</a></li></ul></nav>
+
+<h2 id="before-you-start">Before you start<a class="anchor" href="#before-you-start" aria-label="Link to this section">¶</a></h2>
+<ul>
+  <li>Save your recovery key in a password manager (<a href="getting-started.html#save-your-recovery-key">Getting Started ▸ Save your recovery key</a>).</li>
+  <li>For app lock, your Mac needs a login password. Touch ID or an Apple Watch is optional.</li>
+</ul>
+
+<h2 id="whats-encrypted">What's encrypted<a class="anchor" href="#whats-encrypted" aria-label="Link to this section">¶</a></h2>
+<p>Everything you enter in Fathom lives in one database file, and that whole file is encrypted: every record, every receipt and license certificate you attach, every resource file, your set-aside rates, tax figures, and your settings on <span class="menu">Settings ▸ General</span>. Fathom uses SQLCipher, a widely used encrypted database, with a 256-bit key made at random on your Mac the first time Fathom opened. Nothing in the file is ever written unencrypted, and every backup is an encrypted copy of it (<a href="backups.html#what-a-backup-is">Backups ▸ What a backup is</a>).</p>
+
+<aside class="plain">
+  <h3 id="plain-encryption-at-rest">In plain terms: Encryption at rest<a class="anchor" href="#plain-encryption-at-rest" aria-label="Link to this section">¶</a></h3>
+  <p>"At rest" means while the file sits on a disk. Without the key, the file is unreadable: if someone copied it from your Mac, found a backup on your network drive, or got hold of an old disk, they'd see scrambled data. Encryption doesn't hide what's on your screen while Fathom is open; that's what your Mac's login password, locking your screen, and Fathom's <a href="#turn-on-app-lock">app lock</a> are for.</p>
+</aside>
+
+<h3 id="where-your-data-lives">Where your data lives<a class="anchor" href="#where-your-data-lives" aria-label="Link to this section">¶</a></h3>
+<ul>
+  <li><strong>The database</strong> is in Fathom's own folder inside your user Library, which macOS keeps for Fathom alone (the App Sandbox). The full path, for the curious, is <code>~/Library/Containers/io.github.davidaustin601.fathom/Data/Library/Application Support/Fathom/</code>, and the file is <code>Fathom.sqlite</code>. Leave it to Fathom: moving or renaming it makes Fathom show the <a href="backups.html#no-database-found">No database found</a> screen.</li>
+  <li><strong>The key</strong> is in your login keychain, as an item called "Fathom database key". It's kept to this Mac and not synced through iCloud Keychain. Fathom reads it when it opens, so you don't type anything day to day.</li>
+  <li><strong>Also in Fathom's folder:</strong> the backup history shown in Recent backups (times, file names, sizes, and error messages, nothing from your records), any database a restore set aside (<code>Fathom-replaced-….sqlite</code>, encrypted), and a working folder for backups in progress (encrypted, tidied up automatically).</li>
+  <li><strong>In this Mac's preferences, not the database:</strong> where your backup folders are, the second-copy switch, app lock, and window and table layouts. These are per-Mac and don't travel with a backup.</li>
+</ul>
+
+<aside class="note"><p>Because the key sits in your login keychain, which macOS opens when you log in, your Mac's login password is what really guards Fathom on this Mac. Use a strong one, and lock your screen when you step away (<kbd>⌃⌘Q</kbd>).</p></aside>
+
+<h2 id="your-recovery-key">Your recovery key<a class="anchor" href="#your-recovery-key" aria-label="Link to this section">¶</a></h2>
+<p>Your recovery key is the same key that encrypts your data, written as 52 letters and digits in 13 groups of 4. It never contains I, L, O, or U, so it's hard to misread; if you type O, Fathom reads it as zero, and I or L as one. You need it to:</p>
+<ul>
+  <li>open your data on a new Mac (<a href="backups.html#move-to-a-new-mac">Move to a new Mac</a>);</li>
+  <li>open your data if this Mac's Keychain loses the key (<a href="backups.html#enter-your-recovery-key">Enter your recovery key</a>);</li>
+  <li>restore a backup on a Mac that doesn't have the key yet.</li>
+</ul>
+
+<h3 id="why-it-cant-be-recovered">Why nobody can recover it for you<a class="anchor" href="#why-it-cant-be-recovered" aria-label="Link to this section">¶</a></h3>
+<p>Fathom has no account and no server, and the key was made on your Mac and never left it. Nobody else has a copy: not Apple, not the app's developer, not support. That's what makes the encryption real, and it means a lost key can't be reset. If no Mac can open your data any more and the key is gone, the data and every backup stay locked for good. Keep the key in a password manager, and <a href="backups.html#test-your-recovery-key">test it</a> once in a while.</p>
+
+<h3 id="the-key-on-screen">The key on screen and on the clipboard<a class="anchor" href="#the-key-on-screen" aria-label="Link to this section">¶</a></h3>
+<ul>
+  <li>The key appears only on the first-launch page and in <span class="menu">Settings ▸ Backups ▸ Show…</span>, which asks for Touch ID or your Mac's password first (<a href="backups.html#show-your-recovery-key">Show your recovery key</a>).</li>
+  <li>While the key is showing, Fathom keeps that window out of screenshots, screen recordings, and screen sharing (a video call that's sharing your screen sees a blank space). This guide has no picture of it for that reason. A phone camera pointed at the screen can still see it, so show it only when you're alone.</li>
+  <li><b class="ui">Copy</b> puts the key on this Mac's clipboard only: it doesn't travel to your iPhone or iPad through Universal Clipboard. It's marked so clipboard-history apps that respect the marker don't record it, and Fathom clears it after 60 seconds, or when you quit, if nothing else was copied since.</li>
+  <li><b class="ui">Test…</b> shows nothing secret, so it doesn't ask for Touch ID.</li>
+</ul>
+
+<h2 id="no-network-no-account">No network, no account<a class="anchor" href="#no-network-no-account" aria-label="Link to this section">¶</a></h2>
+<ul>
+  <li><strong>No network access.</strong> Fathom has no permission to use the internet, and macOS enforces that: Fathom can't send your data anywhere even by mistake. Tax figures for a new year arrive inside app updates from the App Store, not by download (<a href="taxes.html">Taxes</a>).</li>
+  <li><strong>No account, no sign-in, no tracking.</strong> Fathom collects nothing; its App Store listing says "Data Not Collected".</li>
+  <li><strong>Links open in your browser.</strong> When you open a link saved in <a href="resources.html">Therapy Resources</a>, or this guide from the Help menu, your web browser fetches it, not Fathom.</li>
+  <li><strong>Files only where you point.</strong> Fathom reads and writes files outside its own folder only where you choose them: a file you attach or import, a folder you export to, and your backup folders.</li>
+</ul>
+
+<h2 id="what-leaves-encryption">What leaves encryption<a class="anchor" href="#what-leaves-encryption" aria-label="Link to this section">¶</a></h2>
+<p>Some things you make from Fathom are ordinary files, readable by anyone who can open the folder they're in.</p>
+<ul>
+  <li><strong>Report exports (PDF and CSV)</strong> from <a href="reports.html">Reports</a>, including the year-end packet and supervisee statements. Before each export, Fathom asks <b class="ui">Exported reports aren't encrypted</b> and explains that the file <b class="ui">will be an ordinary file that anyone who can open the folder can read. Save it somewhere private, and delete it once it's no longer needed.</b></li>
+  <li><strong>The receipts folder</strong> (<span class="menu">File ▸ Export Receipts Folder…</span> or Export on the year-end packet in Reports; see <a href="year-end.html">The year-end</a>): ordinary copies of every receipt for the year. Fathom warns before this one too. If you stop an export partway, or quit during it, Fathom removes the unfinished folder so no partial copy is left behind.</li>
+  <li><strong>Resource exports</strong> from <a href="resources.html">Therapy Resources</a>: the files, a Resource List spreadsheet, and a Links page, as ordinary files. Fathom doesn't warn here, because resources are blank, general materials.</li>
+  <li><strong>Word resources you open.</strong> A Word file opens in Word or Pages from a temporary copy inside Fathom's own folder. Fathom deletes these copies the next time you visit Therapy Resources after restarting Fathom. PDFs and images open inside Fathom, with no copy.</li>
+</ul>
+<p>What stays encrypted: <strong>backups</strong>, including the second copy in iCloud Drive or anywhere else. They open only with your recovery key.</p>
+
+<aside class="privacy">
+  <h3 id="privacy-exports">Privacy<a class="anchor" href="#privacy-exports" aria-label="Link to this section">¶</a></h3>
+  <p>Treat every export as you would a paper copy of your finances. Save it to a private folder, not a shared or synced one unless you mean to share it, send it to your tax preparer by a secure route they recommend, and delete it when you're done. Emptying the Trash afterwards finishes the job.</p>
+</aside>
+<figure class="shot" id="fig-privacy-app-lock-export-warning"><img src="images/privacy-app-lock-export-warning.png" alt="Fathom&#x27;s warning before an export." loading="lazy"><figcaption>Fathom's warning before an export.</figcaption></figure>
+
+<h2 id="turn-on-app-lock">Turn on app lock<a class="anchor" href="#turn-on-app-lock" aria-label="Link to this section">¶</a></h2>
+<p>App lock puts a lock screen in front of Fathom, so someone using your Mac while you're away from it can't see your practice's finances. It's off until you turn it on, and it uses your Mac's own Touch ID, Apple Watch, or login password: there's no separate Fathom password to remember.</p>
+<ol class="steps">
+  <li>Choose <span class="menu">Fathom ▸ Settings…</span> (<kbd>⌘,</kbd>) and click <b class="ui">General</b>.</li>
+  <li>In the <b class="ui">App lock</b> panel, tick <b class="ui">Require Touch ID or your Mac password</b>. <span class="result">macOS asks you to confirm with Touch ID or your password.</span></li>
+  <li>Confirm. <span class="result">The box stays ticked and <b class="ui">Lock after</b> becomes available.</span></li>
+  <li>Choose how long your Mac can sit idle before Fathom locks: <b class="ui">1 minute</b>, <b class="ui">5 minutes</b>, <b class="ui">15 minutes</b> (the starting choice), <b class="ui">30 minutes</b>, or <b class="ui">Never</b>.</li>
+</ol>
+<p>If you cancel the confirmation, app lock stays off. If your Mac has no login password, the box is dimmed and the panel says <b class="ui">This Mac has no login password, so there's nothing to unlock Fathom with. Set one in System Settings ▸ Users &amp; Groups.</b></p>
+<figure class="shot" id="fig-privacy-app-lock-settings"><img src="images/privacy-app-lock-settings.png" alt="App lock in Settings ▸ General." loading="lazy"><figcaption>App lock in Settings ▸ General.</figcaption></figure>
+
+<h2 id="how-app-lock-works">How app lock works<a class="anchor" href="#how-app-lock-works" aria-label="Link to this section">¶</a></h2>
+
+<h3 id="what-locks-fathom">What locks Fathom<a class="anchor" href="#what-locks-fathom" aria-label="Link to this section">¶</a></h3>
+<p>With app lock on, Fathom locks:</p>
+<ul>
+  <li>when it opens (and after a restore), asking you to unlock right away;</li>
+  <li>when your Mac goes to sleep or its display sleeps;</li>
+  <li>when your screen locks;</li>
+  <li>when you switch to another user account on the Mac;</li>
+  <li>after the <b class="ui">Lock after</b> time with no keyboard or mouse use anywhere on the Mac (not just in Fathom). Fathom checks about every 20 seconds, so it may lock a little after the exact time.</li>
+</ul>
+<p><b class="ui">Never</b> turns off only the idle timer: Fathom still locks when it opens, when the Mac sleeps, and when the screen locks. Switching to another app doesn't lock Fathom.</p>
+
+<h3 id="unlock-fathom">Unlock Fathom<a class="anchor" href="#unlock-fathom" aria-label="Link to this section">¶</a></h3>
+<ol class="steps">
+  <li>In the lock window (<b class="ui">FATHOM PRACTICE IS LOCKED</b>, <b class="ui">Unlock with Touch ID or your Mac password.</b>), click <b class="ui">UNLOCK</b> or press <kbd>↩</kbd>.</li>
+  <li>Use Touch ID, your Apple Watch (if your Mac is set up to unlock with it), or your Mac's login password. <span class="result">Fathom's windows come back as you left them.</span></li>
+</ol>
+<p>If the lock window is hidden behind other apps, click Fathom's icon in the Dock to bring it forward. If unlocking fails for a reason other than cancelling, the window shows <b class="ui">Couldn't unlock:</b> and the reason; click <b class="ui">UNLOCK</b> to try again.</p>
+<figure class="shot" id="fig-privacy-app-lock-lock-window"><img src="images/privacy-app-lock-lock-window.png" alt="Fathom while locked." loading="lazy"><figcaption>Fathom while locked.</figcaption></figure>
+
+<h3 id="while-locked">While Fathom is locked<a class="anchor" href="#while-locked" aria-label="Link to this section">¶</a></h3>
+<ul>
+  <li>Every Fathom window is hidden, not closed: anything you were typing stays exactly as it was. A window that tries to open while locked, such as Settings, is hidden too.</li>
+  <li>Backups keep running: the day's backup still happens when Fathom opens locked or a new day begins.</li>
+  <li>You can quit. If a backup is due, the "Backing up before quitting" panel stays visible.</li>
+</ul>
+
+<h3 id="what-app-lock-doesnt-do">What app lock doesn't do<a class="anchor" href="#what-app-lock-doesnt-do" aria-label="Link to this section">¶</a></h3>
+<p>App lock is a privacy screen. It doesn't change the encryption, which protects your data on disk whether or not app lock is on, and it isn't a substitute for your Mac's login password or screen lock: anyone who can log in to your Mac account can do anything you can there. Use it for the moments your Mac is unlocked and someone else could glance at it or sit down at it.</p>
+
+<h2 id="turn-off-app-lock">Turn off app lock<a class="anchor" href="#turn-off-app-lock" aria-label="Link to this section">¶</a></h2>
+<ol class="steps">
+  <li>Open <span class="menu">Settings ▸ General</span>.</li>
+  <li>Untick <b class="ui">Require Touch ID or your Mac password</b>.</li>
+  <li>Confirm with Touch ID or your password. <span class="result">App lock is off. Fathom asks first so that someone else at your Mac can't simply switch it off.</span></li>
+</ol>
+<p>App lock is a setting for this Mac. It isn't stored in your data, so restoring a backup doesn't change it, and on a new Mac you turn it on again.</p>
+
+<h2 id="never-client-information">Never client information<a class="anchor" href="#never-client-information" aria-label="Link to this section">¶</a></h2>
+<p>Fathom is for the business side of your practice: payouts, expenses, mileage, taxes, licenses, and supervision. It isn't a clinical record and isn't built to hold anything about the people you see in therapy. Keep client names, initials, dates of birth, diagnoses, session content, and anything else that could identify a client out of Fathom entirely, including in free-text fields, file names, and attachments. Your supervisees aren't clients, so their names belong in <a href="supervision.html">Supervision</a>.</p>
+<p>The app reminds you where it matters:</p>
+<table>
+  <thead>
+    <tr><th>Where</th><th>What Fathom says</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Income ▸ Reference and Notes</td><td><b class="ui">No client names or details.</b></td></tr>
+    <tr><td>Expenses ▸ Reference and Notes</td><td><b class="ui">No client names or details.</b></td></tr>
+    <tr><td>Mileage ▸ From, To, and Purpose</td><td><b class="ui">Places, not people: no client names or home addresses. For a home visit, write a general place, such as “Home visit, Madison”.</b></td></tr>
+    <tr><td>Mileage ▸ Notes</td><td><b class="ui">No client names or details.</b></td></tr>
+    <tr><td>Supervision ▸ a session's Notes</td><td><b class="ui">No client information. Supervision content notes stay in your clinical records.</b> (the field suggests <b class="ui">Logistics only</b>)</td></tr>
+    <tr><td>Therapy Resources ▸ Notes</td><td><b class="ui">General materials only: no client names or details.</b></td></tr>
+    <tr><td>Importing income from a bank file</td><td><b class="ui">Imported income keeps no bank description, since a payer's name could be a client's.</b></td></tr>
+  </tbody>
+</table>
+<p>A few habits keep it that way:</p>
+<ul>
+  <li><strong>Income:</strong> describe a payout or deposit by period, such as <code>Payout 3/16</code> or <code>Month-end deposit</code>, never by who paid.</li>
+  <li><strong>Expenses and receipts:</strong> name the vendor, not a client. Before attaching a receipt, check it doesn't show a client's name.</li>
+  <li><strong>Mileage:</strong> write a purpose like <code>Group room</code> or <code>CE workshop</code>, never a client's name or home address.</li>
+  <li><strong>Supervision:</strong> notes hold logistics (rescheduled, met by video), never case discussion.</li>
+  <li><strong>Therapy Resources:</strong> blank handouts and links only, never a client's completed worksheet.</li>
+  <li><strong>Support:</strong> never include client information when you write for help (<a href="help.html">Getting help</a>).</li>
+</ul>
+
+<h2 id="fields">Fields<a class="anchor" href="#fields" aria-label="Link to this section">¶</a></h2>
+<dl class="fields">
+  <dt>Require Touch ID or your Mac password</dt>
+  <dd>Turns app lock on or off for this Mac. Off at first. Changing it asks you to confirm with Touch ID or your password. Dimmed if the Mac has no login password.</dd>
+  <dt>Lock after</dt>
+  <dd>How long the Mac can be idle before Fathom locks: 1, 5, 15, or 30 minutes, or Never. Starts at 15 minutes. Dimmed while app lock is off.</dd>
+</dl>
+
+<h2 id="if-something-looks-wrong">If something looks wrong<a class="anchor" href="#if-something-looks-wrong" aria-label="Link to this section">¶</a></h2>
+<ul>
+  <li><strong>The app lock box is dimmed.</strong> Your Mac has no login password. Set one in <span class="menu">System Settings ▸ Users &amp; Groups</span>, then come back.</li>
+  <li><strong>Touch ID isn't offered.</strong> Click <b class="ui">UNLOCK</b> and use your Mac's password instead; Touch ID depends on your Mac and its settings in <span class="menu">System Settings ▸ Touch ID &amp; Password</span>.</li>
+  <li><strong>Fathom locked while you were reading.</strong> Reading without touching the keyboard or mouse counts as idle. Choose a longer <b class="ui">Lock after</b> time.</li>
+  <li><strong>Fathom's windows vanished.</strong> Fathom is probably locked. Click its Dock icon to bring up the lock window.</li>
+  <li><strong>The recovery key is blank in a screen share or screenshot.</strong> That's deliberate (<a href="#the-key-on-screen">The key on screen</a>).</li>
+  <li><strong>An exported file is somewhere you don't want it.</strong> Move it to the Trash and empty the Trash. Fathom keeps no copy of exports.</li>
+</ul></article><nav class="pager" aria-label="Previous and next"><a class="prev" href="backups.html"><span class="dir">Previous</span>Backups, restoring, and moving to a new Mac</a><a class="next" href="settings.html"><span class="dir">Next</span>Settings reference</a></nav></main>
+<footer>Fathom Practice organizes your figures for you and your tax preparer. It isn't tax, legal, or financial advice. © 2026 Christopher Austin</footer>
+</div>
+</body>
+</html>

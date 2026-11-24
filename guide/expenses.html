@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expenses · Fathom Practice Guide</title>
+<meta name="description" content="Record business costs with their Schedule C category, business-use share, and receipts, and let repeating bills come due on their own.">
+<style>
+:root { --ink:#000; --paper:#FFF5E0; --surface:#FFF; --yellow:#FFD84D; --graphite:#484848;
+  --pink:#FF8FAB; --orange:#FFB35C; --green:#7ED957; --cyan:#6FD0E0; --purple:#B79CFF; --hint:#4B3BD6; }
+* { box-sizing: border-box; }
+html { scroll-padding-top: 16px; }
+body { margin:0; background:var(--paper); color:var(--ink);
+  font: 500 17px/1.6 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
+a { color: var(--ink); text-decoration-thickness: 2px; text-underline-offset: 2px; }
+a:hover { background: var(--yellow); }
+.skip { position:absolute; left:-999px; }
+.skip:focus { left:16px; top:16px; background:var(--yellow); padding:6px 10px; border:2px solid var(--ink); z-index:2; }
+.site { display:grid; grid-template-columns: 290px minmax(0, 1fr); gap: 32px; max-width: 1240px; margin: 0 auto; padding: 32px 20px 64px; }
+.masthead { grid-column: 1 / -1; background: var(--yellow); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink);
+  padding: 14px 20px; display:flex; flex-wrap:wrap; align-items: baseline; gap: 6px 18px; }
+.masthead .name { font-size: 24px; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; text-decoration: none; }
+.masthead .name:hover { background: none; }
+.masthead .sub { color: var(--graphite); font-weight: 600; }
+.masthead nav { margin-left: auto; font-size: 15px; font-weight: 700; }
+.masthead nav a { margin-left: 14px; }
+.toc { align-self: start; position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto;
+  background: var(--surface); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); padding: 14px 16px; font-size: 15px; }
+.toc summary { font-weight: 900; letter-spacing: 1.2px; text-transform: uppercase; font-size: 14px; cursor: pointer; }
+.toc h2 { font-size: 12px; letter-spacing: 1.3px; text-transform: uppercase; color: var(--graphite); margin: 14px 0 4px; }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc li { margin: 2px 0; }
+.toc a { text-decoration: none; display:block; padding: 2px 6px; border: 2px solid transparent; }
+.toc a[aria-current="page"] { background: var(--yellow); border-color: var(--ink); font-weight: 800; }
+.toc .num { display:inline-block; min-width: 1.6em; color: var(--graphite); font-variant-numeric: tabular-nums; }
+main { min-width: 0; }
+article { background: var(--surface); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); padding: 28px 36px 36px; }
+h1 { font-size: 34px; line-height: 1.15; font-weight: 900; margin: 0 0 6px; }
+.kicker { font-size: 13px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; color: var(--graphite); margin: 0 0 4px; }
+.lede { font-size: 19px; color: var(--ink); margin: 10px 0 18px; }
+h2 { font-size: 23px; font-weight: 900; margin: 36px 0 8px; padding-top: 14px; border-top: 3px solid var(--ink); }
+h3 { font-size: 18px; font-weight: 800; margin: 24px 0 6px; }
+h2 a.anchor, h3 a.anchor { text-decoration: none; color: var(--graphite); margin-left: 6px; font-weight: 600; opacity: 0; }
+h2:hover a.anchor, h3:hover a.anchor { opacity: 1; }
+.sections { background: var(--paper); border: 2px solid var(--ink); padding: 10px 16px; margin: 16px 0 8px; font-size: 15px; }
+.sections strong { font-size: 12px; letter-spacing: 1.3px; text-transform: uppercase; }
+.sections ul { margin: 6px 0 0; padding-left: 20px; columns: 2; column-gap: 28px; }
+ol.steps { counter-reset: step; list-style: none; padding-left: 0; }
+ol.steps > li { counter-increment: step; position: relative; padding-left: 44px; margin: 10px 0; }
+ol.steps > li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px;
+  background: var(--yellow); border: 2px solid var(--ink); font-weight: 900; text-align: center; line-height: 26px; }
+.result { display: block; color: var(--graphite); font-size: 16px; margin-top: 2px; }
+b.ui { font-weight: 800; }
+.menu { font-weight: 800; white-space: nowrap; }
+kbd { font: 700 14px/1 ui-monospace, "SF Mono", Menlo, monospace; background: var(--surface); border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink); padding: 2px 6px; white-space: nowrap; }
+code { font: 600 15px ui-monospace, "SF Mono", Menlo, monospace; background: var(--paper); border: 1.5px solid var(--ink); padding: 1px 5px; }
+aside { border: 3px solid var(--ink); padding: 12px 18px; margin: 20px 0; box-shadow: 4px 4px 0 var(--ink); }
+aside h3 { margin: 0 0 6px; font-size: 15px; letter-spacing: 1px; text-transform: uppercase; }
+aside p:last-child, aside ul:last-child { margin-bottom: 0; }
+aside.plain { background: #E6F7FA; }
+aside.cpa { background: #F0EAFF; }
+aside.privacy { background: #FFE6EE; }
+aside.note { background: var(--paper); box-shadow: none; border-width: 2px; }
+dl.fields { margin: 12px 0; }
+dl.fields dt { font-weight: 800; margin-top: 12px; }
+dl.fields dd { margin: 2px 0 0 0; padding-left: 16px; border-left: 3px solid var(--yellow); }
+table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 16px; }
+th { background: var(--ink); color: #fff; text-align: left; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; padding: 8px 10px; }
+td { border-bottom: 1.5px solid var(--ink); padding: 8px 10px; vertical-align: top; }
+tr:nth-child(even) td { background: var(--paper); }
+figure.shot { margin: 22px 0; }
+figure.shot img { max-width: 100%; max-height: 640px; width: auto; height: auto; border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); background: var(--paper); display:block; }
+figure.shot .missing { border: 3px dashed var(--graphite); padding: 18px; color: var(--graphite); font-size: 14px; background: var(--paper); }
+figcaption { font-size: 15px; color: var(--graphite); margin-top: 10px; }
+.pager { display: flex; justify-content: space-between; gap: 16px; margin-top: 28px; }
+.pager a { flex: 1; background: var(--surface); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); padding: 10px 14px; text-decoration: none; font-weight: 800; }
+.pager a:hover { background: var(--yellow); }
+.pager .dir { display:block; font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--graphite); font-weight: 700; }
+.pager .next { text-align: right; }
+.contents-part { margin: 26px 0 6px; font-size: 13px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--graphite); border: 0; padding: 0; }
+.contents li { margin: 10px 0; }
+.contents a { font-weight: 800; }
+.contents .summary { display:block; color: var(--graphite); font-size: 15px; }
+.start { display:inline-block; background: var(--yellow); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink);
+  padding: 8px 16px; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; text-decoration: none; }
+footer { grid-column: 1 / -1; color: var(--graphite); font-size: 14px; }
+.chapter + .chapter { margin-top: 40px; }
+@media (max-width: 960px) {
+  .site { grid-template-columns: 1fr; gap: 20px; padding-top: 16px; }
+  /* On a narrow screen the chapter comes first and the contents after it. */
+  .masthead { order: 1; } main { order: 2; } .site > nav { order: 3; } footer { order: 4; }
+  .masthead nav { margin-left: 0; } .masthead nav a { margin: 0 14px 0 0; }
+  .toc { position: static; max-height: none; }
+  article { padding: 20px 18px 26px; }
+  .sections ul { columns: 1; }
+}
+@page { size: letter; margin: 0.6in 0.65in; }
+@media print {
+  body { background: #fff; font-size: 11pt; }
+  .print-contents { break-after: page; }
+  .site { display: block; padding: 0; max-width: none; }
+  .toc, .pager, .masthead nav, .skip, h2 a.anchor, h3 a.anchor { display: none; }
+  .masthead, article, aside, figure.shot img, .pager a, kbd { box-shadow: none; }
+  article { border: 0; padding: 0; }
+  .chapter { break-before: page; }
+  a { text-decoration: none; }
+  figure, aside, table { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the guide</a>
+<div class="site">
+<header class="masthead"><a class="name" href="index.html">Fathom Practice Guide</a><span class="sub">The user guide for Fathom Practice 1.0</span>
+<nav><a href="../index.html">Support</a><a href="../privacy.html">Privacy</a></nav></header>
+<nav aria-label="Guide contents"><details class="toc" open><summary>Contents</summary><ol><li><a href="index.html">Guide home</a></li><li><a href="all.html">The whole guide on one page</a></li></ol><h2>Start here</h2><ol><li><a href="welcome.html"><span class="num">1</span>Welcome</a></li><li><a href="getting-started.html"><span class="num">2</span>Getting Started</a></li><li><a href="working-in-fathom.html"><span class="num">3</span>Working in Fathom</a></li></ol><h2>Money</h2><ol><li><a href="income.html"><span class="num">4</span>Income</a></li><li><a href="expenses.html" aria-current="page"><span class="num">5</span>Expenses</a></li><li><a href="mileage.html"><span class="num">6</span>Mileage</a></li><li><a href="importing.html"><span class="num">7</span>Importing from your bank</a></li></ol><h2>Taxes and planning</h2><ol><li><a href="taxes.html"><span class="num">8</span>Taxes</a></li><li><a href="set-asides.html"><span class="num">9</span>Set-asides</a></li><li><a href="retirement.html"><span class="num">10</span>Retirement</a></li><li><a href="health.html"><span class="num">11</span>Health</a></li></ol><h2>Your practice</h2><ol><li><a href="supervision.html"><span class="num">12</span>Supervision</a></li><li><a href="licenses-ce.html"><span class="num">13</span>Licenses &amp; CE</a></li><li><a href="resources.html"><span class="num">14</span>Therapy Resources</a></li></ol><h2>Seeing where you stand</h2><ol><li><a href="dashboard.html"><span class="num">15</span>The Dashboard</a></li><li><a href="reports.html"><span class="num">16</span>Reports</a></li><li><a href="year-end.html"><span class="num">17</span>The year-end</a></li></ol><h2>Keeping your data safe</h2><ol><li><a href="backups.html"><span class="num">18</span>Backups, restoring, and moving to a new Mac</a></li><li><a href="privacy-app-lock.html"><span class="num">19</span>Privacy, security, and app lock</a></li><li><a href="settings.html"><span class="num">20</span>Settings reference</a></li></ol><h2>Appendices</h2><ol><li><a href="shortcuts.html"><span class="num">A</span>Keyboard shortcuts</a></li><li><a href="glossary.html"><span class="num">B</span>Glossary</a></li><li><a href="cpa-questions.html"><span class="num">C</span>Questions to bring to your CPA</a></li><li><a href="troubleshooting.html"><span class="num">D</span>Troubleshooting and known limitations</a></li><li><a href="help.html"><span class="num">E</span>Getting help</a></li></ol></details></nav>
+<main id="content"><article><p class="kicker">Chapter 5 · Money</p><h1>Expenses</h1><p class="lede">Expenses is where you record what the practice spends: software, insurance, licenses, continuing education, dues, supplies, and the business share of a phone. Each expense has a category that totals to a Schedule C line, the share that's for business, and its receipts, stored encrypted inside Fathom. Bills that repeat can be set up once and come due on their own.</p><nav class="sections" aria-label="In this chapter"><strong>In this chapter</strong><ul><li><a href="#before-you-start">Before you start</a></li><li><a href="#the-expenses-screen">The Expenses screen at a glance</a></li><li><a href="#record-an-expense">Record an expense</a></li><li><a href="#business-use">Business use and the deductible share</a></li><li><a href="#vendor-memory">Let Fathom remember a vendor</a></li><li><a href="#receipts">Receipts</a></li><li><a href="#edit-duplicate-delete">Edit, duplicate, delete, and undo</a></li><li><a href="#edit-several-expenses">Edit several expenses at once</a></li><li><a href="#manage-categories">Manage categories</a></li><li><a href="#recurring-expenses">Recurring expenses</a></li><li><a href="#find-an-expense">Find an expense</a></li><li><a href="#fields">Fields</a></li><li><a href="#if-something-looks-wrong">If something looks wrong</a></li></ul></nav>
+
+<h2 id="before-you-start">Before you start<a class="anchor" href="#before-you-start" aria-label="Link to this section">¶</a></h2>
+<ul>
+  <li><strong>Add the accounts you pay from</strong>, such as a Business card at Sample Bank, with <b class="ui">Accounts…</b> on this screen or on Income. The list is shared. See <a href="income.html#add-or-change-an-account">Add or change an account</a>.</li>
+  <li><strong>Look over the starter categories</strong> with <b class="ui">Categories…</b> (see <a href="#manage-categories">Manage categories</a>). Fathom comes with thirteen, each tied to a Schedule C line. You can use them as they are.</li>
+  <li><strong>Keep receipts where you can reach them</strong>: a scan, a photo from your phone, or the PDF the vendor emailed. Fathom takes JPEG, PNG, HEIC, and PDF files.</li>
+</ul>
+
+<h2 id="the-expenses-screen">The Expenses screen at a glance<a class="anchor" href="#the-expenses-screen" aria-label="Link to this section">¶</a></h2>
+<p>The screen shows the tax year chosen in the header. Expenses are grouped by month, newest first; each month's heading shows the total spent and the count, such as <code>$150.09 · 4 expenses</code>.</p>
+<ul>
+  <li><strong>The Due strip</strong> appears above the table only when a recurring expense has come due (see <a href="#recurring-expenses">Recurring expenses</a>).</li>
+  <li><strong>The table</strong> has these columns: <b class="ui">Date</b>; <b class="ui">Vendor</b> (with the category and any reference on a second line); <b class="ui">Account</b>; <b class="ui">Amount</b> (what you paid); <b class="ui">Business</b> (the business-use share, left blank when it's 100%); <b class="ui">Deductible</b> (the amount that counts toward Schedule C); and <b class="ui">Receipt</b>, which shows a green <b class="ui">Yes</b> (or the number of files when there's more than one), an orange <b class="ui">Missing</b>, or a dash when no receipt is needed. On a narrow window Account and then Business hide. Click a column title to sort within each month.</li>
+  <li><strong>The action strip</strong> has <b class="ui">Import…</b>, <b class="ui">Recurring…</b>, <b class="ui">Categories…</b>, and <b class="ui">Accounts…</b>, and at its right end the year's total spent and the number of expenses.</li>
+</ul>
+
+<figure class="shot" id="fig-expenses-screen"><img src="images/expenses-screen.png" alt="Expenses: each month&#x27;s spending, the business share, the deductible amount, and whether a receipt is attached." loading="lazy"><figcaption>Expenses: each month's spending, the business share, the deductible amount, and whether a receipt is attached.</figcaption></figure>
+
+<h2 id="record-an-expense">Record an expense<a class="anchor" href="#record-an-expense" aria-label="Link to this section">¶</a></h2>
+<p>In this example Morgan records a purchase from the Office Supply Store, paid with the Business card.</p>
+<ol class="steps">
+  <li>Click <b class="ui">Expenses</b> in the sidebar and press <kbd>⌘N</kbd> (or <kbd>⇧⌘E</kbd> from any screen). <span class="result">The inspector shows <b class="ui">NEW EXPENSE</b> with the cursor in <b class="ui">Date paid</b>.</span></li>
+  <li>Type the date you paid, such as <code>11/17</code>, and press Return.</li>
+  <li>Type the <b class="ui">Vendor</b>, such as <code>Office Supply Store</code>. <span class="result">As you type, Fathom completes names you've used before (typing <code>off</code> offers Office Supply Store), and its menu lists every past vendor. When you press Return or leave the field, Fathom fills in that vendor's usual category, account, and percentages (see <a href="#vendor-memory">Let Fathom remember a vendor</a>).</span></li>
+  <li>Choose the <b class="ui">Category</b>, such as <b class="ui">Office supplies &amp; software</b>. <span class="result">Its Schedule C line shows under the field, such as “Schedule C line 18”, and <b class="ui">Deductible</b> is set to the category's default.</span></li>
+  <li>Choose <b class="ui">Paid from</b>, such as <b class="ui">Business card</b>, or leave it at <b class="ui">None</b>.</li>
+  <li>Type the <b class="ui">Amount</b> you paid, such as <code>23.49</code>.</li>
+  <li>Leave <b class="ui">Business use</b> at 100% for something used only for the practice, or type the business share (see <a href="#business-use">Business use and the deductible share</a>). <span class="result"><b class="ui">Deductible amount</b> shows what will count.</span></li>
+  <li>Attach the receipt: click <b class="ui">Attach…</b> and choose the file, or drag it onto the inspector (see <a href="#receipts">Receipts</a>).</li>
+  <li>Optionally type a <b class="ui">Reference</b>, such as the invoice or order number, and <b class="ui">Notes</b>.</li>
+  <li>Press <kbd>⌘↩</kbd> or click <b class="ui">SAVE</b>. <span class="result">The expense joins the table, and its row flashes yellow.</span></li>
+</ol>
+<aside class="note"><p>Use <kbd>⇧⌘↩</kbd> (<b class="ui">Save and New</b>) to save and start the next one. Dates and amounts are typed the same way everywhere in Fathom: see <a href="working-in-fathom.html#typing-dates">Typing dates</a> and <a href="working-in-fathom.html#typing-amounts">Typing amounts</a>.</p></aside>
+
+<h2 id="business-use">Business use and the deductible share<a class="anchor" href="#business-use" aria-label="Link to this section">¶</a></h2>
+<p>Two percentages decide how much of an expense counts. Both are typed as <code>50</code>, <code>50%</code>, or <code>33.33</code>, and show as <code>50%</code> when you press Return or leave the field.</p>
+<dl class="fields">
+  <dt>Business use</dt>
+  <dd>The part of the cost that's for the practice. A license renewal is 100%. A phone you also use personally might be 50%. It must be more than 0%.</dd>
+  <dt>Deductible</dt>
+  <dd>The part of the business share that's deductible. It starts at the category's default: 100% for most categories, and 50% for Business meals. You can type a different figure on any expense; Fathom then keeps it, even if you change the category afterwards.</dd>
+</dl>
+<p><b class="ui">Deductible amount</b> is amount × business use × deductible, rounded once to the cent. For example, Morgan's November phone bill from the Mobile Phone Carrier is $75.60 at 50% business use and 100% deductible, so $37.80 counts. That's the figure in the table's Deductible column and the one the Schedule C summary adds up.</p>
+
+<h2 id="vendor-memory">Let Fathom remember a vendor<a class="anchor" href="#vendor-memory" aria-label="Link to this section">¶</a></h2>
+<p>On a <em>new</em> expense, when you commit a vendor you've used before (press Return, leave the field, or pick it from the menu), Fathom copies the category, the paid-from account, and both percentages from that vendor's most recent expense. It never overwrites a field you've already set in this expense, and it skips a category or account that's been archived. Type <code>Mobile Phone Carrier</code>, and Phone &amp; internet, Business checking, and 50% business use fill in for you.</p>
+<p>Vendor memory doesn't change saved expenses, and editing an old expense's vendor doesn't fill anything in.</p>
+
+<h2 id="receipts">Receipts<a class="anchor" href="#receipts" aria-label="Link to this section">¶</a></h2>
+<p>A receipt is a file attached to an expense: JPEG, PNG, HEIC, or PDF, up to 25 MB each. Fathom stores it encrypted inside its database, not as a separate file, and backups include it.</p>
+
+<h3 id="attach-a-receipt">Attach a receipt<a class="anchor" href="#attach-a-receipt" aria-label="Link to this section">¶</a></h3>
+<ol class="steps">
+  <li>Select the expense (or start a new one).</li>
+  <li>Click <b class="ui">Attach…</b> and choose one or more files, or drag files from Finder onto the inspector. <span class="result">A dashed outline shows while you drag. Each file appears in the <b class="ui">Receipts</b> list with its name and size.</span></li>
+  <li>On a new expense, save the expense. <span class="result">Until then each receipt says “saved with the expense”.</span> On a saved expense, the receipt is saved as soon as it's attached, and <kbd>⌘Z</kbd> undoes it (<b class="ui">Undo Attach Receipt</b>).</li>
+</ol>
+<p>Fathom refuses a file it can't take and says why: “receipt.pdf” isn't a JPEG, PNG, HEIC, or PDF file; is empty; is too large (“Receipts can be at most 25 MB.”); or is already attached to this expense.</p>
+
+<h3 id="view-or-remove-a-receipt">View or remove a receipt<a class="anchor" href="#view-or-remove-a-receipt" aria-label="Link to this section">¶</a></h3>
+<ul>
+  <li><b class="ui">View</b> (or a double-click on the receipt) opens it in a window inside Fathom, with the file name at the top. Click <b class="ui">Done</b> or press <kbd>⎋</kbd> to close it. The receipt is shown from memory; Fathom doesn't write it to disk.</li>
+  <li>The <b class="ui">−</b> button removes it. On a saved expense, <kbd>⌘Z</kbd> puts it back (<b class="ui">Undo Remove Receipt</b>).</li>
+</ul>
+<p>Deleting an expense deletes its receipts too, and undoing the delete restores both. Duplicating an expense with <kbd>⌘D</kbd> never copies its receipts, since a receipt belongs to one purchase.</p>
+
+<h3 id="no-receipt-needed">No receipt needed<a class="anchor" href="#no-receipt-needed" aria-label="Link to this section">¶</a></h3>
+<p>An expense without a receipt shows a warning under the receipts: “No receipt attached. Attach one, or turn on “No receipt needed”.” It can still be saved. For costs that have no receipt to keep, such as a bank's monthly fee you can see on the statement, turn on <b class="ui">No receipt needed</b>. The warning goes, and the table's Receipt column shows a dash. Morgan's $12.00 Sample Bank fee is marked this way.</p>
+
+<h3 id="find-expenses-needing-a-receipt">Find expenses that still need a receipt<a class="anchor" href="#find-expenses-needing-a-receipt" aria-label="Link to this section">¶</a></h3>
+<p>The Dashboard's <b class="ui">Data hygiene</b> tile counts the year's expenses with no receipt and “No receipt needed” off. Click that line to open Expenses showing only those expenses, with a yellow strip reading “Showing expenses needing a receipt · 2026”. Attach receipts as you go; each expense leaves the list when it has one. Click <b class="ui">Show All</b> for every expense, or <b class="ui">Back to Dashboard</b> (<kbd>⌘[</kbd>).</p>
+
+<figure class="shot" id="fig-expenses-receipt-inspector"><img src="images/expenses-receipt-inspector.png" alt="An expense still missing its receipt. Attach one, or turn on No receipt needed when there isn&#x27;t one." loading="lazy"><figcaption>An expense still missing its receipt. Attach one, or turn on No receipt needed when there isn't one.</figcaption></figure>
+
+<h2 id="edit-duplicate-delete">Edit, duplicate, delete, and undo<a class="anchor" href="#edit-duplicate-delete" aria-label="Link to this section">¶</a></h2>
+<ul>
+  <li><strong>Edit:</strong> click an expense, change it, and press <kbd>⌘↩</kbd>; <kbd>⎋</kbd> reverts. Clicking another row saves a valid edit for you. See <a href="working-in-fathom.html#the-inspector">The inspector</a>.</li>
+  <li><strong>Duplicate:</strong> press <kbd>⌘D</kbd> to start a new expense with the same vendor, category, account, amount, percentages, and notes, dated today. The reference and receipts aren't copied.</li>
+  <li><strong>Delete:</strong> press <kbd>⌫</kbd> in the table, click <b class="ui">Delete</b> in the inspector, or choose <span class="menu">Edit ▸ Delete Expense</span>. It goes without a question, receipts included.</li>
+  <li><strong>Undo:</strong> <kbd>⌘Z</kbd> and <kbd>⇧⌘Z</kbd>. See <a href="working-in-fathom.html#undo">Undo and redo</a>.</li>
+</ul>
+
+<h2 id="edit-several-expenses">Edit several expenses at once<a class="anchor" href="#edit-several-expenses" aria-label="Link to this section">¶</a></h2>
+<ol class="steps">
+  <li><kbd>⌘</kbd>-click or <kbd>⇧</kbd>-click to select the expenses. <span class="result">The inspector shows, for example, <b class="ui">3 Expenses Selected</b> with the total spent and total deductible.</span></li>
+  <li>Set any of <b class="ui">Category</b>, <b class="ui">Account</b> (or <b class="ui">No account</b>), <b class="ui">Business use</b>, <b class="ui">Deductible</b>, and <b class="ui">Receipt</b> (<b class="ui">Needed</b> or <b class="ui">Not needed</b>). Fields you leave alone show the shared value or <b class="ui">Mixed</b> and don't change. A new category also sets each expense's deductible share to the category's default, unless you type a Deductible here.</li>
+  <li>Click <b class="ui">APPLY</b> or press <kbd>⌘↩</kbd>. <span class="result">All of them change at once; one <kbd>⌘Z</kbd> undoes it.</span></li>
+</ol>
+<p>Nothing changes unless every selected expense can take the edit. <b class="ui">Delete…</b> deletes them all after asking “Delete 3 expenses?”. See <a href="working-in-fathom.html#editing-several-records">Editing several records</a>.</p>
+
+<h2 id="manage-categories">Manage categories<a class="anchor" href="#manage-categories" aria-label="Link to this section">¶</a></h2>
+<p>Every expense has one category, and every category totals to one Schedule C line. Click <b class="ui">Categories…</b> to see the list; each row shows its line and, when it isn't 100%, its default deductible share (such as “Line 24b · 50% deductible”). Fathom starts with these:</p>
+<table>
+  <thead><tr><th>Category</th><th>Schedule C line</th><th>Default deductible</th></tr></thead>
+  <tbody>
+    <tr><td>Advertising &amp; marketing</td><td>8</td><td>100%</td></tr>
+    <tr><td>Professional liability insurance</td><td>15</td><td>100%</td></tr>
+    <tr><td>Legal &amp; professional services</td><td>17</td><td>100%</td></tr>
+    <tr><td>Office supplies &amp; software</td><td>18</td><td>100%</td></tr>
+    <tr><td>Licenses &amp; renewals</td><td>23</td><td>100%</td></tr>
+    <tr><td>Business travel</td><td>24a</td><td>100%</td></tr>
+    <tr><td>Business meals</td><td>24b</td><td>50%</td></tr>
+    <tr><td>Phone &amp; internet</td><td>25</td><td>100%</td></tr>
+    <tr><td>Continuing education</td><td>27b</td><td>100%</td></tr>
+    <tr><td>Professional dues</td><td>27b</td><td>100%</td></tr>
+    <tr><td>Subscriptions &amp; books</td><td>27b</td><td>100%</td></tr>
+    <tr><td>Bank &amp; payment fees</td><td>27b</td><td>100%</td></tr>
+    <tr><td>Other</td><td>27b</td><td>100%</td></tr>
+  </tbody>
+</table>
+<p>Car expenses aren't a category: business miles from the Mileage screen go to the car and truck line on their own (see <a href="mileage.html">Mileage</a>).</p>
+
+<h3 id="add-a-category">Add or change a category<a class="anchor" href="#add-a-category" aria-label="Link to this section">¶</a></h3>
+<ol class="steps">
+  <li>Click <b class="ui">Categories…</b>, then <b class="ui">New</b> or press <kbd>⌘N</kbd>.</li>
+  <li>Type the <b class="ui">Name</b>, such as <code>Postage</code>. No two categories can share a name.</li>
+  <li>Type the <b class="ui">Schedule C line</b>, such as <code>18</code> or <code>27b</code>. Fathom accepts a line number with an optional letter (and <code>Line 18</code>), and refuses anything else: “Use a Schedule C line number, like 18 or 27b.”</li>
+  <li>Type the <b class="ui">Default deductible</b> share new expenses in this category start with, usually <code>100</code>.</li>
+  <li>Optionally add <b class="ui">Notes</b>, then press <kbd>⌘↩</kbd>.</li>
+</ol>
+<p>Changing a category's line moves all its expenses, past and future, to the new line on reports. A category you no longer use can be archived (it leaves the pickers; expenses keep it). <b class="ui">Delete…</b> works only when no expense or recurring expense uses it; otherwise Fathom explains, such as “It's used by 14 expenses and 1 recurring expense, so deleting it would break them.”, and offers <b class="ui">Archive</b>. See <a href="working-in-fathom.html#lists-you-manage">Lists you manage</a>.</p>
+
+<h2 id="recurring-expenses">Recurring expenses<a class="anchor" href="#recurring-expenses" aria-label="Link to this section">¶</a></h2>
+<p>For bills that repeat, such as a monthly telehealth subscription, a quarterly insurance installment, or a yearly membership, set up a recurring expense once. When it comes due, it appears in the Due strip above the table, ready to add with one click. Nothing is recorded until you add it, so the amount and the receipt are always the real ones.</p>
+
+<h3 id="set-up-a-recurring-expense">Set one up from an expense you've recorded<a class="anchor" href="#set-up-a-recurring-expense" aria-label="Link to this section">¶</a></h3>
+<ol class="steps">
+  <li>Select the expense, such as a November 5 Telehealth Platform charge. (In the guide's sample data Morgan has already set this one up, so it's already in the Recurring list.)</li>
+  <li>Click <b class="ui">Make Recurring…</b> at the bottom of the inspector. <span class="result">The Recurring… list opens with a new recurring expense filled in from it: the same vendor, category, account, and percentages, repeating <b class="ui">Monthly</b>, next due a month after the expense (December 5).</span></li>
+  <li>Check <b class="ui">Repeats</b> and <b class="ui">Next due</b>. Leave <b class="ui">Expected amount</b> blank to start each one from the last amount, or type the usual amount.</li>
+  <li>Press <kbd>⌘↩</kbd>.</li>
+</ol>
+<p>You can also click <b class="ui">Recurring…</b> in the action strip, then <b class="ui">New</b>, and fill in every field yourself.</p>
+
+<h3 id="the-due-strip">Add or skip a recurring expense when it's due<a class="anchor" href="#the-due-strip" aria-label="Link to this section">¶</a></h3>
+<p>From its next due date on, the recurring expense appears in the <b class="ui">Due</b> strip above the table, with its vendor, amount, and due date, such as “Telehealth Platform · $39.00 · due Dec 5”. The Dashboard's Data hygiene tile counts it too.</p>
+<ol class="steps">
+  <li>Click <b class="ui">Add</b>. <span class="result">A new expense opens in the inspector, dated on the due date, with the vendor, category, account, amount, and percentages filled in.</span></li>
+  <li>Change the date or amount if the charge was different, and attach the receipt.</li>
+  <li>Press <kbd>⌘↩</kbd>. <span class="result">The expense is saved, the recurring expense moves on to its next due date, and it leaves the Due strip. One <kbd>⌘Z</kbd> undoes both.</span></li>
+</ol>
+<p>If you move to another expense before saving one that was filled in from the Due strip, Fathom asks “Save the new Telehealth Platform expense?” (“It was filled in from a recurring expense and hasn't been saved.”), with <b class="ui">Save</b>, <b class="ui">Discard</b>, and <b class="ui">Cancel</b>.</p>
+<p>When a charge didn't happen this time (a paused subscription, a month you were billed differently), click <b class="ui">Skip</b>. The due date moves on to the next one without adding anything; <kbd>⌘Z</kbd> undoes it (<b class="ui">Undo Skip Telehealth Platform</b>). You can't skip a recurring expense while its new expense is open and unsaved; save or revert that first.</p>
+
+<h3 id="change-or-end-a-recurring-expense">Change, end, or remove a recurring expense<a class="anchor" href="#change-or-end-a-recurring-expense" aria-label="Link to this section">¶</a></h3>
+<p>Click <b class="ui">Recurring…</b> and select it. The list shows each one's schedule, such as “Monthly · Next Dec 5”, or “Ended” once it's past its end date.</p>
+<ul>
+  <li>Change any field and press <kbd>⌘↩</kbd>. A new <b class="ui">Next due</b> date also sets the day of the month it repeats on.</li>
+  <li>Type an <b class="ui">Ends on</b> date to stop it after that date (it must not be before the next due date).</li>
+  <li><b class="ui">Archive</b> pauses it: it stops coming due until you <b class="ui">Unarchive</b> it.</li>
+  <li><b class="ui">Delete…</b> removes it for good. Expenses already added from it stay.</li>
+</ul>
+
+<h2 id="find-an-expense">Find an expense<a class="anchor" href="#find-an-expense" aria-label="Link to this section">¶</a></h2>
+<p>Press <kbd>⌘F</kbd> and type. Expenses searches the vendor, category, account, reference, and notes; an amount matches the amount paid or the deductible amount exactly. Choose the year or <b class="ui">All</b> beside the search box. See <a href="working-in-fathom.html#search">Search</a>. Clicking a category or line total on a report opens Expenses showing just those expenses (see <a href="working-in-fathom.html#following-a-total">Following a total</a>).</p>
+
+<h2 id="fields">Fields<a class="anchor" href="#fields" aria-label="Link to this section">¶</a></h2>
+<h3 id="expense-fields">An expense<a class="anchor" href="#expense-fields" aria-label="Link to this section">¶</a></h3>
+<dl class="fields">
+  <dt>Date paid</dt>
+  <dd>The date you paid. Required.</dd>
+  <dt>Vendor</dt>
+  <dd>Who was paid, such as <code>Liability Insurer</code>. Required. Completes from vendors you've used before.</dd>
+  <dt>Category</dt>
+  <dd>Required. Its Schedule C line shows under the field.</dd>
+  <dt>Paid from</dt>
+  <dd>The account or card used, or <b class="ui">None</b>.</dd>
+  <dt>Amount</dt>
+  <dd>The full amount paid, more than $0.00. Required.</dd>
+  <dt>Business use</dt>
+  <dd>The business share, from 0.01% to 100%. Starts at 100%.</dd>
+  <dt>Deductible</dt>
+  <dd>The deductible share of the business part, from 0% to 100%. Starts at the category's default.</dd>
+  <dt>Deductible amount</dt>
+  <dd>Worked out for you: amount × business use × deductible, rounded once to the cent.</dd>
+  <dt>Receipts</dt>
+  <dd>Attached files, with <b class="ui">Attach…</b> and <b class="ui">No receipt needed</b>.</dd>
+  <dt>Reference</dt>
+  <dd>Optional: an invoice or order number.</dd>
+  <dt>Notes</dt>
+  <dd>Optional. Imported expenses start with the bank's description here, such as “Imported: …”.</dd>
+</dl>
+
+<h3 id="recurring-fields">A recurring expense<a class="anchor" href="#recurring-fields" aria-label="Link to this section">¶</a></h3>
+<dl class="fields">
+  <dt>Vendor, Category, Account</dt>
+  <dd>As on an expense. Vendor and Category are required.</dd>
+  <dt>Expected amount</dt>
+  <dd>The amount each new expense starts with. Leave it blank to use the last amount (the box then shows it, such as “Last: $39.00”).</dd>
+  <dt>Business use, Deductible, No receipt needed</dt>
+  <dd>Copied onto each new expense.</dd>
+  <dt>Repeats</dt>
+  <dd><b class="ui">Monthly</b>, <b class="ui">Quarterly</b>, or <b class="ui">Yearly</b>. It repeats on the next due date's day of the month, using the last day in shorter months (a bill due on the 31st falls on February 28).</dd>
+  <dt>Next due</dt>
+  <dd>The date it next appears in the Due strip. Required.</dd>
+  <dt>Ends on</dt>
+  <dd>Optional last date.</dd>
+  <dt>Notes</dt>
+  <dd>Copied onto each new expense.</dd>
+</dl>
+
+<h3 id="problems-and-warnings">Problems and warnings<a class="anchor" href="#problems-and-warnings" aria-label="Link to this section">¶</a></h3>
+<p>Problems must be fixed before saving; warnings can be saved as they are.</p>
+<table>
+  <thead><tr><th>Message</th><th>Kind</th></tr></thead>
+  <tbody>
+    <tr><td>Enter the date paid. / Enter who was paid. / Choose a category. / Enter the amount paid.</td><td>Problem</td></tr>
+    <tr><td>Amount must be more than $0.00.</td><td>Problem</td></tr>
+    <tr><td>Business use must be more than 0%. / Can't be more than 100%. / Use a number from 0 to 100, like 50 or 33.33.</td><td>Problem</td></tr>
+    <tr><td>This category no longer exists.</td><td>Problem</td></tr>
+    <tr><td>No receipt attached. Attach one, or turn on “No receipt needed”.</td><td>Warning</td></tr>
+    <tr><td>Possible duplicate: another expense has the same date, vendor, and amount.</td><td>Warning</td></tr>
+    <tr><td>This date is in 2025, not the selected tax year (2026). (with <b class="ui">Switch to 2025</b>)</td><td>Warning</td></tr>
+    <tr><td>This date is in the future.</td><td>Warning</td></tr>
+  </tbody>
+</table>
+
+<aside class="plain"><h3 id="plain-ordinary-and-necessary">In plain terms: Ordinary and necessary expenses<a class="anchor" href="#plain-ordinary-and-necessary" aria-label="Link to this section">¶</a></h3><p>On Schedule C you deduct costs that are <strong>ordinary</strong> (common and accepted in your profession) and <strong>necessary</strong> (helpful and appropriate for the practice). For a counselor that usually includes liability insurance, license renewals, continuing education, professional dues, practice software, and supplies. Personal costs aren't deductible. Schedule C groups expenses into numbered lines; Fathom's categories map each expense to a line so its Schedule C summary report can total them, and your preparer decides the final placement.</p></aside>
+
+<aside class="plain"><h3 id="plain-business-use">In plain terms: Business use<a class="anchor" href="#plain-business-use" aria-label="Link to this section">¶</a></h3><p>When something serves both the practice and your personal life, such as a phone, only the business share is deductible. You set that share yourself, and it should be one you can explain, for example from a few typical weeks of calls. Some costs are deductible only in part even when they're entirely for business; business meals are the common example, which is why that category starts at 50% deductible. The current rules are in the IRS Instructions for Schedule C (Form 1040); your preparer has the final word.</p></aside>
+
+<aside class="plain"><h3 id="plain-receipts">In plain terms: Why receipts matter<a class="anchor" href="#plain-receipts" aria-label="Link to this section">¶</a></h3><p>A bank or card statement shows that you paid; a receipt or invoice shows <em>what</em> you paid for. If the IRS asks about a deduction, records like these are how you support it, and you're expected to keep them for as long as the return can be examined (ask your CPA how long that is for you). Attaching each receipt when you record the expense means the proof stays with the figure. The year-end packet on the Reports screen can export a receipts folder for your preparer; see <a href="year-end.html">The year-end</a>.</p></aside>
+
+<aside class="cpa"><h3 id="cpa-expenses">Ask your CPA<a class="anchor" href="#cpa-expenses" aria-label="Link to this section">¶</a></h3>
+<ul>
+  <li>Mixed-use costs: what business-use percentage is reasonable for your phone and internet, and what records support it?</li>
+  <li>Which line should books, software subscriptions, and payment-processing fees go on? Fathom's starter categories put them on 27b and 18; your preparer may prefer another.</li>
+  <li>Does software you buy outright need to be depreciated instead of expensed?</li>
+  <li>Are license renewals and continuing education for every state you hold a license in deductible here?</li>
+</ul></aside>
+
+<aside class="privacy"><h3 id="privacy-expenses">Privacy<a class="anchor" href="#privacy-expenses" aria-label="Link to this section">¶</a></h3><p>Vendors, references, notes, and receipts should never name or describe a client. If a receipt shows client information (for example, a print order with a client's name), cover or crop that part before you attach it. Receipts are encrypted inside Fathom, but a receipts folder you export, or a backup copied elsewhere, is only as private as the place you keep it.</p></aside>
+
+<h2 id="if-something-looks-wrong">If something looks wrong<a class="anchor" href="#if-something-looks-wrong" aria-label="Link to this section">¶</a></h2>
+<dl class="fields">
+  <dt>The deductible amount is smaller than I expected</dt>
+  <dd>Check <b class="ui">Business use</b> and <b class="ui">Deductible</b>; one of them is under 100%, often from the category's default (Business meals) or from vendor memory copying an earlier expense.</dd>
+  <dt>Picking a category didn't change Deductible</dt>
+  <dd>You typed a Deductible figure in this expense, so Fathom keeps yours.</dd>
+  <dt>Vendor memory didn't fill anything in</dt>
+  <dd>It works only on a new expense, only after the vendor is committed (Return, leaving the field, or picking it), and never over fields you've already set.</dd>
+  <dt>A receipt I dropped didn't attach</dt>
+  <dd>A message names each file that wasn't attached and why. If you saved or reverted a new expense before a large file finished reading, attach it again.</dd>
+  <dt>The Due strip is empty, but I set up a recurring expense</dt>
+  <dd>It appears only from its <b class="ui">Next due</b> date on, and not while it's archived or past its <b class="ui">Ends on</b> date.</dd>
+  <dt>“Telehealth Platform moved on since this expense was started …, so it wasn't saved.”</dt>
+  <dd>The recurring expense was added or skipped elsewhere while this one was open. Revert it and add it again from the Due strip.</dd>
+</dl></article><nav class="pager" aria-label="Previous and next"><a class="prev" href="income.html"><span class="dir">Previous</span>Income</a><a class="next" href="mileage.html"><span class="dir">Next</span>Mileage</a></nav></main>
+<footer>Fathom Practice organizes your figures for you and your tax preparer. It isn't tax, legal, or financial advice. © 2026 Christopher Austin</footer>
+</div>
+</body>
+</html>

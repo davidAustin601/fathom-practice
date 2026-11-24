@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troubleshooting and known limitations · Fathom Practice Guide</title>
+<meta name="description" content="Where to look when something seems wrong, and what Fathom 1.0 deliberately doesn&#x27;t do.">
+<style>
+:root { --ink:#000; --paper:#FFF5E0; --surface:#FFF; --yellow:#FFD84D; --graphite:#484848;
+  --pink:#FF8FAB; --orange:#FFB35C; --green:#7ED957; --cyan:#6FD0E0; --purple:#B79CFF; --hint:#4B3BD6; }
+* { box-sizing: border-box; }
+html { scroll-padding-top: 16px; }
+body { margin:0; background:var(--paper); color:var(--ink);
+  font: 500 17px/1.6 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
+a { color: var(--ink); text-decoration-thickness: 2px; text-underline-offset: 2px; }
+a:hover { background: var(--yellow); }
+.skip { position:absolute; left:-999px; }
+.skip:focus { left:16px; top:16px; background:var(--yellow); padding:6px 10px; border:2px solid var(--ink); z-index:2; }
+.site { display:grid; grid-template-columns: 290px minmax(0, 1fr); gap: 32px; max-width: 1240px; margin: 0 auto; padding: 32px 20px 64px; }
+.masthead { grid-column: 1 / -1; background: var(--yellow); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink);
+  padding: 14px 20px; display:flex; flex-wrap:wrap; align-items: baseline; gap: 6px 18px; }
+.masthead .name { font-size: 24px; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; text-decoration: none; }
+.masthead .name:hover { background: none; }
+.masthead .sub { color: var(--graphite); font-weight: 600; }
+.masthead nav { margin-left: auto; font-size: 15px; font-weight: 700; }
+.masthead nav a { margin-left: 14px; }
+.toc { align-self: start; position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto;
+  background: var(--surface); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); padding: 14px 16px; font-size: 15px; }
+.toc summary { font-weight: 900; letter-spacing: 1.2px; text-transform: uppercase; font-size: 14px; cursor: pointer; }
+.toc h2 { font-size: 12px; letter-spacing: 1.3px; text-transform: uppercase; color: var(--graphite); margin: 14px 0 4px; }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc li { margin: 2px 0; }
+.toc a { text-decoration: none; display:block; padding: 2px 6px; border: 2px solid transparent; }
+.toc a[aria-current="page"] { background: var(--yellow); border-color: var(--ink); font-weight: 800; }
+.toc .num { display:inline-block; min-width: 1.6em; color: var(--graphite); font-variant-numeric: tabular-nums; }
+main { min-width: 0; }
+article { background: var(--surface); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); padding: 28px 36px 36px; }
+h1 { font-size: 34px; line-height: 1.15; font-weight: 900; margin: 0 0 6px; }
+.kicker { font-size: 13px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; color: var(--graphite); margin: 0 0 4px; }
+.lede { font-size: 19px; color: var(--ink); margin: 10px 0 18px; }
+h2 { font-size: 23px; font-weight: 900; margin: 36px 0 8px; padding-top: 14px; border-top: 3px solid var(--ink); }
+h3 { font-size: 18px; font-weight: 800; margin: 24px 0 6px; }
+h2 a.anchor, h3 a.anchor { text-decoration: none; color: var(--graphite); margin-left: 6px; font-weight: 600; opacity: 0; }
+h2:hover a.anchor, h3:hover a.anchor { opacity: 1; }
+.sections { background: var(--paper); border: 2px solid var(--ink); padding: 10px 16px; margin: 16px 0 8px; font-size: 15px; }
+.sections strong { font-size: 12px; letter-spacing: 1.3px; text-transform: uppercase; }
+.sections ul { margin: 6px 0 0; padding-left: 20px; columns: 2; column-gap: 28px; }
+ol.steps { counter-reset: step; list-style: none; padding-left: 0; }
+ol.steps > li { counter-increment: step; position: relative; padding-left: 44px; margin: 10px 0; }
+ol.steps > li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px;
+  background: var(--yellow); border: 2px solid var(--ink); font-weight: 900; text-align: center; line-height: 26px; }
+.result { display: block; color: var(--graphite); font-size: 16px; margin-top: 2px; }
+b.ui { font-weight: 800; }
+.menu { font-weight: 800; white-space: nowrap; }
+kbd { font: 700 14px/1 ui-monospace, "SF Mono", Menlo, monospace; background: var(--surface); border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink); padding: 2px 6px; white-space: nowrap; }
+code { font: 600 15px ui-monospace, "SF Mono", Menlo, monospace; background: var(--paper); border: 1.5px solid var(--ink); padding: 1px 5px; }
+aside { border: 3px solid var(--ink); padding: 12px 18px; margin: 20px 0; box-shadow: 4px 4px 0 var(--ink); }
+aside h3 { margin: 0 0 6px; font-size: 15px; letter-spacing: 1px; text-transform: uppercase; }
+aside p:last-child, aside ul:last-child { margin-bottom: 0; }
+aside.plain { background: #E6F7FA; }
+aside.cpa { background: #F0EAFF; }
+aside.privacy { background: #FFE6EE; }
+aside.note { background: var(--paper); box-shadow: none; border-width: 2px; }
+dl.fields { margin: 12px 0; }
+dl.fields dt { font-weight: 800; margin-top: 12px; }
+dl.fields dd { margin: 2px 0 0 0; padding-left: 16px; border-left: 3px solid var(--yellow); }
+table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 16px; }
+th { background: var(--ink); color: #fff; text-align: left; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; padding: 8px 10px; }
+td { border-bottom: 1.5px solid var(--ink); padding: 8px 10px; vertical-align: top; }
+tr:nth-child(even) td { background: var(--paper); }
+figure.shot { margin: 22px 0; }
+figure.shot img { max-width: 100%; max-height: 640px; width: auto; height: auto; border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); background: var(--paper); display:block; }
+figure.shot .missing { border: 3px dashed var(--graphite); padding: 18px; color: var(--graphite); font-size: 14px; background: var(--paper); }
+figcaption { font-size: 15px; color: var(--graphite); margin-top: 10px; }
+.pager { display: flex; justify-content: space-between; gap: 16px; margin-top: 28px; }
+.pager a { flex: 1; background: var(--surface); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); padding: 10px 14px; text-decoration: none; font-weight: 800; }
+.pager a:hover { background: var(--yellow); }
+.pager .dir { display:block; font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--graphite); font-weight: 700; }
+.pager .next { text-align: right; }
+.contents-part { margin: 26px 0 6px; font-size: 13px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--graphite); border: 0; padding: 0; }
+.contents li { margin: 10px 0; }
+.contents a { font-weight: 800; }
+.contents .summary { display:block; color: var(--graphite); font-size: 15px; }
+.start { display:inline-block; background: var(--yellow); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink);
+  padding: 8px 16px; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; text-decoration: none; }
+footer { grid-column: 1 / -1; color: var(--graphite); font-size: 14px; }
+.chapter + .chapter { margin-top: 40px; }
+@media (max-width: 960px) {
+  .site { grid-template-columns: 1fr; gap: 20px; padding-top: 16px; }
+  /* On a narrow screen the chapter comes first and the contents after it. */
+  .masthead { order: 1; } main { order: 2; } .site > nav { order: 3; } footer { order: 4; }
+  .masthead nav { margin-left: 0; } .masthead nav a { margin: 0 14px 0 0; }
+  .toc { position: static; max-height: none; }
+  article { padding: 20px 18px 26px; }
+  .sections ul { columns: 1; }
+}
+@page { size: letter; margin: 0.6in 0.65in; }
+@media print {
+  body { background: #fff; font-size: 11pt; }
+  .print-contents { break-after: page; }
+  .site { display: block; padding: 0; max-width: none; }
+  .toc, .pager, .masthead nav, .skip, h2 a.anchor, h3 a.anchor { display: none; }
+  .masthead, article, aside, figure.shot img, .pager a, kbd { box-shadow: none; }
+  article { border: 0; padding: 0; }
+  .chapter { break-before: page; }
+  a { text-decoration: none; }
+  figure, aside, table { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the guide</a>
+<div class="site">
+<header class="masthead"><a class="name" href="index.html">Fathom Practice Guide</a><span class="sub">The user guide for Fathom Practice 1.0</span>
+<nav><a href="../index.html">Support</a><a href="../privacy.html">Privacy</a></nav></header>
+<nav aria-label="Guide contents"><details class="toc" open><summary>Contents</summary><ol><li><a href="index.html">Guide home</a></li><li><a href="all.html">The whole guide on one page</a></li></ol><h2>Start here</h2><ol><li><a href="welcome.html"><span class="num">1</span>Welcome</a></li><li><a href="getting-started.html"><span class="num">2</span>Getting Started</a></li><li><a href="working-in-fathom.html"><span class="num">3</span>Working in Fathom</a></li></ol><h2>Money</h2><ol><li><a href="income.html"><span class="num">4</span>Income</a></li><li><a href="expenses.html"><span class="num">5</span>Expenses</a></li><li><a href="mileage.html"><span class="num">6</span>Mileage</a></li><li><a href="importing.html"><span class="num">7</span>Importing from your bank</a></li></ol><h2>Taxes and planning</h2><ol><li><a href="taxes.html"><span class="num">8</span>Taxes</a></li><li><a href="set-asides.html"><span class="num">9</span>Set-asides</a></li><li><a href="retirement.html"><span class="num">10</span>Retirement</a></li><li><a href="health.html"><span class="num">11</span>Health</a></li></ol><h2>Your practice</h2><ol><li><a href="supervision.html"><span class="num">12</span>Supervision</a></li><li><a href="licenses-ce.html"><span class="num">13</span>Licenses &amp; CE</a></li><li><a href="resources.html"><span class="num">14</span>Therapy Resources</a></li></ol><h2>Seeing where you stand</h2><ol><li><a href="dashboard.html"><span class="num">15</span>The Dashboard</a></li><li><a href="reports.html"><span class="num">16</span>Reports</a></li><li><a href="year-end.html"><span class="num">17</span>The year-end</a></li></ol><h2>Keeping your data safe</h2><ol><li><a href="backups.html"><span class="num">18</span>Backups, restoring, and moving to a new Mac</a></li><li><a href="privacy-app-lock.html"><span class="num">19</span>Privacy, security, and app lock</a></li><li><a href="settings.html"><span class="num">20</span>Settings reference</a></li></ol><h2>Appendices</h2><ol><li><a href="shortcuts.html"><span class="num">A</span>Keyboard shortcuts</a></li><li><a href="glossary.html"><span class="num">B</span>Glossary</a></li><li><a href="cpa-questions.html"><span class="num">C</span>Questions to bring to your CPA</a></li><li><a href="troubleshooting.html" aria-current="page"><span class="num">D</span>Troubleshooting and known limitations</a></li><li><a href="help.html"><span class="num">E</span>Getting help</a></li></ol></details></nav>
+<main id="content"><article><p class="kicker">Appendix D</p><h1>Troubleshooting and known limitations</h1><p class="lede">Each chapter ends with an "If something looks wrong" section for its own screen. This appendix points you to the right one, covers problems that cross screens, and lists what Fathom 1.0 doesn't do, so you know where the edges are.</p><nav class="sections" aria-label="In this chapter"><strong>In this chapter</strong><ul><li><a href="#by-screen">Problems on a particular screen</a></li><li><a href="#common-problems">Common problems</a></li><li><a href="#known-limitations">Known limitations in 1.0</a></li></ul></nav>
+
+<h2 id="by-screen">Problems on a particular screen<a class="anchor" href="#by-screen" aria-label="Link to this section">¶</a></h2>
+<table>
+  <thead><tr><th>If the problem is with…</th><th>See</th></tr></thead>
+  <tbody>
+    <tr><td>a payout, its set-asides, or a supervision payment</td><td><a href="income.html#if-something-looks-wrong">Income</a></td></tr>
+    <tr><td>an expense, a receipt, a category, or a recurring expense</td><td><a href="expenses.html#if-something-looks-wrong">Expenses</a></td></tr>
+    <tr><td>a trip, a vehicle, a route, or the mileage deduction</td><td><a href="mileage.html#if-something-looks-wrong">Mileage</a></td></tr>
+    <tr><td>a bank CSV file or an import</td><td><a href="importing.html#if-something-looks-wrong">Importing from your bank</a></td></tr>
+    <tr><td>estimated payments, the SE tax estimate, 1099s, or tax figures</td><td><a href="taxes.html#if-something-looks-wrong">Taxes</a></td></tr>
+    <tr><td>a set-aside bucket, a transfer, or a rate</td><td><a href="set-asides.html#if-something-looks-wrong">Set-asides</a></td></tr>
+    <tr><td>a retirement contribution or limit</td><td><a href="retirement.html#if-something-looks-wrong">Retirement</a></td></tr>
+    <tr><td>a premium, a coverage gap, or the HSA</td><td><a href="health.html#if-something-looks-wrong">Health</a></td></tr>
+    <tr><td>a supervisee's hours or balance</td><td><a href="supervision.html#if-something-looks-wrong">Supervision</a></td></tr>
+    <tr><td>a license, a renewal cycle, or CE hours</td><td><a href="licenses-ce.html#if-something-looks-wrong">Licenses &amp; CE</a></td></tr>
+    <tr><td>a handout, a link, or an export of resources</td><td><a href="resources.html#if-something-looks-wrong">Therapy Resources</a></td></tr>
+    <tr><td>a banner, tile, or badge</td><td><a href="dashboard.html#if-something-looks-wrong">The Dashboard</a></td></tr>
+    <tr><td>a report, a total, or an export</td><td><a href="reports.html#if-something-looks-wrong">Reports</a></td></tr>
+    <tr><td>the year-end packet or the receipts folder</td><td><a href="year-end.html#if-something-looks-wrong">The year-end</a></td></tr>
+    <tr><td>backups, restoring, or the screens Fathom shows when it opens</td><td><a href="backups.html#if-something-looks-wrong">Backups</a></td></tr>
+    <tr><td>app lock or privacy</td><td><a href="privacy-app-lock.html#if-something-looks-wrong">Privacy and app lock</a></td></tr>
+    <tr><td>a setting</td><td><a href="settings.html#if-something-looks-wrong">Settings reference</a></td></tr>
+  </tbody>
+</table>
+
+<h2 id="common-problems">Common problems<a class="anchor" href="#common-problems" aria-label="Link to this section">¶</a></h2>
+<dl class="fields">
+  <dt>A record I just saved isn't in the table</dt>
+  <dd>Check the year picker: the record may belong to another tax year, such as a January payment for last year. Also check for a search in the header or a yellow <b class="ui">Showing …</b> strip, and click <b class="ui">Show All</b>. See <a href="working-in-fathom.html#the-tax-year">The tax year</a>.</dd>
+  <dt>SAVE does nothing</dt>
+  <dd>The record has a problem. Look for a pink message with ⛔ under a field, fix it, and save again. See <a href="working-in-fathom.html#problems-and-warnings">Problems and warnings</a>.</dd>
+  <dt>A date turned into the wrong year</dt>
+  <dd>A short date like <code>10/3</code> uses the selected tax year. Type the year (<code>10/3/26</code>) or change the year picker first. See <a href="working-in-fathom.html#typing-dates">Typing dates</a>.</dd>
+  <dt>An amount says "Unavailable" or "Rate not set"</dt>
+  <dd>Fathom never shows $0 when it's missing what it needs. "Rate not set" means a set-aside rate is missing for that date (<span class="menu">Settings ▸ Set-asides</span>). "Unavailable" usually means a tax figure is missing for that year (<span class="menu">Taxes ▸ Tax Figures</span>); figures for a new year arrive in an app update.</dd>
+  <dt>An estimate shows Overdue, but I owed nothing</dt>
+  <dd>Control-click its card on <span class="menu">Taxes ▸ Overview</span> and choose <b class="ui">No Payment Needed</b>. See <a href="taxes.html">Taxes</a>.</dd>
+  <dt>I deleted something by mistake</dt>
+  <dd>Choose <span class="menu">Edit ▸ Undo</span> (<kbd>⌘Z</kbd>) before you quit. After quitting, restore a backup from before the mistake. See <a href="working-in-fathom.html#undo">Undo</a> and <a href="backups.html">Backups</a>.</dd>
+  <dt>A menu command is dimmed</dt>
+  <dd>It doesn't apply where you are: <span class="menu">File ▸ Export PDF…</span> works on Reports, <span class="menu">Edit ▸ Duplicate</span> needs a selected record, and so on. While app lock is on, most commands wait until you unlock.</dd>
+  <dt>The header says Backup stale or Backup failed</dt>
+  <dd>Click the chip for details, or see <a href="backups.html#if-something-looks-wrong">Backups ▸ If something looks wrong</a>.</dd>
+</dl>
+
+<h2 id="known-limitations">Known limitations in 1.0<a class="anchor" href="#known-limitations" aria-label="Link to this section">¶</a></h2>
+<p>These are deliberate limits or known issues in Fathom Practice 1.0. Several are planned for later versions.</p>
+<dl class="fields">
+  <dt>Mississippi is the only state with estimated taxes built in</dt>
+  <dd>The federal features work anywhere, but state estimated payments are tracked for Mississippi only. Other states are planned.</dd>
+  <dt>Fathom doesn't calculate what you owe</dt>
+  <dd>It tracks due dates, payments, and a self-employment tax estimate, but not income tax, safe-harbor amounts, or how much to pay each quarter. The SE estimate leaves out W-2 wages, the Additional Medicare Tax, and the minimum earnings threshold. Your CPA handles those.</dd>
+  <dt>No home office</dt>
+  <dd>Fathom doesn't track a home office deduction yet.</dd>
+  <dt>One HSA setting for the year</dt>
+  <dd>HSA eligibility is one switch, and the limit isn't prorated for part of a year. Ask your CPA if you were eligible for only some months.</dd>
+  <dt>Tax figures arrive with app updates</dt>
+  <dd>Each year's rates, limits, and due dates come in an update, after they're published and checked. Until a figure arrives, the amounts that need it show "Unavailable", and the Dashboard says which figures are missing.</dd>
+  <dt>The day's first backup can be skipped</dt>
+  <dd>Now and then the backup when Fathom opens, or when your Mac wakes on a new day, is skipped with "the folder wasn't reachable", usually because a network drive hasn't reconnected yet. Fathom tries again after one, three, and ten minutes, and you can always click <span class="menu">File ▸ Back Up Now</span>. See <a href="backups.html#folder-not-reachable">The folder isn't reachable</a>.</dd>
+  <dt>Size limits</dt>
+  <dd>Receipts and CE certificates can be up to 25 MB each; resource files up to 50 MB; a bank CSV file up to 5 MB and 20,000 rows.</dd>
+  <dt>One Mac at a time</dt>
+  <dd>Fathom keeps your data on one Mac. It doesn't sync between Macs; to move, restore a backup on the new one. See <a href="backups.html">Backups</a>.</dd>
+  <dt>No client information</dt>
+  <dd>By design, Fathom has nowhere to keep client records, and you should never enter them.</dd>
+</dl></article><nav class="pager" aria-label="Previous and next"><a class="prev" href="cpa-questions.html"><span class="dir">Previous</span>Questions to bring to your CPA</a><a class="next" href="help.html"><span class="dir">Next</span>Getting help</a></nav></main>
+<footer>Fathom Practice organizes your figures for you and your tax preparer. It isn't tax, legal, or financial advice. © 2026 Christopher Austin</footer>
+</div>
+</body>
+</html>

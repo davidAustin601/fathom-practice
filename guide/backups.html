@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backups, restoring, and moving to a new Mac · Fathom Practice Guide</title>
+<meta name="description" content="How Fathom backs itself up, how to check and restore a backup, and how to move to a new Mac.">
+<style>
+:root { --ink:#000; --paper:#FFF5E0; --surface:#FFF; --yellow:#FFD84D; --graphite:#484848;
+  --pink:#FF8FAB; --orange:#FFB35C; --green:#7ED957; --cyan:#6FD0E0; --purple:#B79CFF; --hint:#4B3BD6; }
+* { box-sizing: border-box; }
+html { scroll-padding-top: 16px; }
+body { margin:0; background:var(--paper); color:var(--ink);
+  font: 500 17px/1.6 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
+a { color: var(--ink); text-decoration-thickness: 2px; text-underline-offset: 2px; }
+a:hover { background: var(--yellow); }
+.skip { position:absolute; left:-999px; }
+.skip:focus { left:16px; top:16px; background:var(--yellow); padding:6px 10px; border:2px solid var(--ink); z-index:2; }
+.site { display:grid; grid-template-columns: 290px minmax(0, 1fr); gap: 32px; max-width: 1240px; margin: 0 auto; padding: 32px 20px 64px; }
+.masthead { grid-column: 1 / -1; background: var(--yellow); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink);
+  padding: 14px 20px; display:flex; flex-wrap:wrap; align-items: baseline; gap: 6px 18px; }
+.masthead .name { font-size: 24px; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; text-decoration: none; }
+.masthead .name:hover { background: none; }
+.masthead .sub { color: var(--graphite); font-weight: 600; }
+.masthead nav { margin-left: auto; font-size: 15px; font-weight: 700; }
+.masthead nav a { margin-left: 14px; }
+.toc { align-self: start; position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto;
+  background: var(--surface); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); padding: 14px 16px; font-size: 15px; }
+.toc summary { font-weight: 900; letter-spacing: 1.2px; text-transform: uppercase; font-size: 14px; cursor: pointer; }
+.toc h2 { font-size: 12px; letter-spacing: 1.3px; text-transform: uppercase; color: var(--graphite); margin: 14px 0 4px; }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc li { margin: 2px 0; }
+.toc a { text-decoration: none; display:block; padding: 2px 6px; border: 2px solid transparent; }
+.toc a[aria-current="page"] { background: var(--yellow); border-color: var(--ink); font-weight: 800; }
+.toc .num { display:inline-block; min-width: 1.6em; color: var(--graphite); font-variant-numeric: tabular-nums; }
+main { min-width: 0; }
+article { background: var(--surface); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); padding: 28px 36px 36px; }
+h1 { font-size: 34px; line-height: 1.15; font-weight: 900; margin: 0 0 6px; }
+.kicker { font-size: 13px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; color: var(--graphite); margin: 0 0 4px; }
+.lede { font-size: 19px; color: var(--ink); margin: 10px 0 18px; }
+h2 { font-size: 23px; font-weight: 900; margin: 36px 0 8px; padding-top: 14px; border-top: 3px solid var(--ink); }
+h3 { font-size: 18px; font-weight: 800; margin: 24px 0 6px; }
+h2 a.anchor, h3 a.anchor { text-decoration: none; color: var(--graphite); margin-left: 6px; font-weight: 600; opacity: 0; }
+h2:hover a.anchor, h3:hover a.anchor { opacity: 1; }
+.sections { background: var(--paper); border: 2px solid var(--ink); padding: 10px 16px; margin: 16px 0 8px; font-size: 15px; }
+.sections strong { font-size: 12px; letter-spacing: 1.3px; text-transform: uppercase; }
+.sections ul { margin: 6px 0 0; padding-left: 20px; columns: 2; column-gap: 28px; }
+ol.steps { counter-reset: step; list-style: none; padding-left: 0; }
+ol.steps > li { counter-increment: step; position: relative; padding-left: 44px; margin: 10px 0; }
+ol.steps > li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px;
+  background: var(--yellow); border: 2px solid var(--ink); font-weight: 900; text-align: center; line-height: 26px; }
+.result { display: block; color: var(--graphite); font-size: 16px; margin-top: 2px; }
+b.ui { font-weight: 800; }
+.menu { font-weight: 800; white-space: nowrap; }
+kbd { font: 700 14px/1 ui-monospace, "SF Mono", Menlo, monospace; background: var(--surface); border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink); padding: 2px 6px; white-space: nowrap; }
+code { font: 600 15px ui-monospace, "SF Mono", Menlo, monospace; background: var(--paper); border: 1.5px solid var(--ink); padding: 1px 5px; }
+aside { border: 3px solid var(--ink); padding: 12px 18px; margin: 20px 0; box-shadow: 4px 4px 0 var(--ink); }
+aside h3 { margin: 0 0 6px; font-size: 15px; letter-spacing: 1px; text-transform: uppercase; }
+aside p:last-child, aside ul:last-child { margin-bottom: 0; }
+aside.plain { background: #E6F7FA; }
+aside.cpa { background: #F0EAFF; }
+aside.privacy { background: #FFE6EE; }
+aside.note { background: var(--paper); box-shadow: none; border-width: 2px; }
+dl.fields { margin: 12px 0; }
+dl.fields dt { font-weight: 800; margin-top: 12px; }
+dl.fields dd { margin: 2px 0 0 0; padding-left: 16px; border-left: 3px solid var(--yellow); }
+table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 16px; }
+th { background: var(--ink); color: #fff; text-align: left; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; padding: 8px 10px; }
+td { border-bottom: 1.5px solid var(--ink); padding: 8px 10px; vertical-align: top; }
+tr:nth-child(even) td { background: var(--paper); }
+figure.shot { margin: 22px 0; }
+figure.shot img { max-width: 100%; max-height: 640px; width: auto; height: auto; border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); background: var(--paper); display:block; }
+figure.shot .missing { border: 3px dashed var(--graphite); padding: 18px; color: var(--graphite); font-size: 14px; background: var(--paper); }
+figcaption { font-size: 15px; color: var(--graphite); margin-top: 10px; }
+.pager { display: flex; justify-content: space-between; gap: 16px; margin-top: 28px; }
+.pager a { flex: 1; background: var(--surface); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); padding: 10px 14px; text-decoration: none; font-weight: 800; }
+.pager a:hover { background: var(--yellow); }
+.pager .dir { display:block; font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--graphite); font-weight: 700; }
+.pager .next { text-align: right; }
+.contents-part { margin: 26px 0 6px; font-size: 13px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--graphite); border: 0; padding: 0; }
+.contents li { margin: 10px 0; }
+.contents a { font-weight: 800; }
+.contents .summary { display:block; color: var(--graphite); font-size: 15px; }
+.start { display:inline-block; background: var(--yellow); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink);
+  padding: 8px 16px; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; text-decoration: none; }
+footer { grid-column: 1 / -1; color: var(--graphite); font-size: 14px; }
+.chapter + .chapter { margin-top: 40px; }
+@media (max-width: 960px) {
+  .site { grid-template-columns: 1fr; gap: 20px; padding-top: 16px; }
+  /* On a narrow screen the chapter comes first and the contents after it. */
+  .masthead { order: 1; } main { order: 2; } .site > nav { order: 3; } footer { order: 4; }
+  .masthead nav { margin-left: 0; } .masthead nav a { margin: 0 14px 0 0; }
+  .toc { position: static; max-height: none; }
+  article { padding: 20px 18px 26px; }
+  .sections ul { columns: 1; }
+}
+@page { size: letter; margin: 0.6in 0.65in; }
+@media print {
+  body { background: #fff; font-size: 11pt; }
+  .print-contents { break-after: page; }
+  .site { display: block; padding: 0; max-width: none; }
+  .toc, .pager, .masthead nav, .skip, h2 a.anchor, h3 a.anchor { display: none; }
+  .masthead, article, aside, figure.shot img, .pager a, kbd { box-shadow: none; }
+  article { border: 0; padding: 0; }
+  .chapter { break-before: page; }
+  a { text-decoration: none; }
+  figure, aside, table { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the guide</a>
+<div class="site">
+<header class="masthead"><a class="name" href="index.html">Fathom Practice Guide</a><span class="sub">The user guide for Fathom Practice 1.0</span>
+<nav><a href="../index.html">Support</a><a href="../privacy.html">Privacy</a></nav></header>
+<nav aria-label="Guide contents"><details class="toc" open><summary>Contents</summary><ol><li><a href="index.html">Guide home</a></li><li><a href="all.html">The whole guide on one page</a></li></ol><h2>Start here</h2><ol><li><a href="welcome.html"><span class="num">1</span>Welcome</a></li><li><a href="getting-started.html"><span class="num">2</span>Getting Started</a></li><li><a href="working-in-fathom.html"><span class="num">3</span>Working in Fathom</a></li></ol><h2>Money</h2><ol><li><a href="income.html"><span class="num">4</span>Income</a></li><li><a href="expenses.html"><span class="num">5</span>Expenses</a></li><li><a href="mileage.html"><span class="num">6</span>Mileage</a></li><li><a href="importing.html"><span class="num">7</span>Importing from your bank</a></li></ol><h2>Taxes and planning</h2><ol><li><a href="taxes.html"><span class="num">8</span>Taxes</a></li><li><a href="set-asides.html"><span class="num">9</span>Set-asides</a></li><li><a href="retirement.html"><span class="num">10</span>Retirement</a></li><li><a href="health.html"><span class="num">11</span>Health</a></li></ol><h2>Your practice</h2><ol><li><a href="supervision.html"><span class="num">12</span>Supervision</a></li><li><a href="licenses-ce.html"><span class="num">13</span>Licenses &amp; CE</a></li><li><a href="resources.html"><span class="num">14</span>Therapy Resources</a></li></ol><h2>Seeing where you stand</h2><ol><li><a href="dashboard.html"><span class="num">15</span>The Dashboard</a></li><li><a href="reports.html"><span class="num">16</span>Reports</a></li><li><a href="year-end.html"><span class="num">17</span>The year-end</a></li></ol><h2>Keeping your data safe</h2><ol><li><a href="backups.html" aria-current="page"><span class="num">18</span>Backups, restoring, and moving to a new Mac</a></li><li><a href="privacy-app-lock.html"><span class="num">19</span>Privacy, security, and app lock</a></li><li><a href="settings.html"><span class="num">20</span>Settings reference</a></li></ol><h2>Appendices</h2><ol><li><a href="shortcuts.html"><span class="num">A</span>Keyboard shortcuts</a></li><li><a href="glossary.html"><span class="num">B</span>Glossary</a></li><li><a href="cpa-questions.html"><span class="num">C</span>Questions to bring to your CPA</a></li><li><a href="troubleshooting.html"><span class="num">D</span>Troubleshooting and known limitations</a></li><li><a href="help.html"><span class="num">E</span>Getting help</a></li></ol></details></nav>
+<main id="content"><article><p class="kicker">Chapter 18 · Keeping your data safe</p><h1>Backups, restoring, and moving to a new Mac</h1><p class="lede">Fathom keeps your records in one encrypted file on your Mac. Backups are checked, encrypted copies of that file, saved to a folder you choose, ideally on another drive. This chapter explains when backups run, which copies Fathom keeps, how to tell that they're working, how to restore one, and how to move Fathom to a new Mac.</p><nav class="sections" aria-label="In this chapter"><strong>In this chapter</strong><ul><li><a href="#before-you-start">Before you start</a></li><li><a href="#how-backups-work">How backups work</a></li><li><a href="#choose-a-backup-folder">Choose a backup folder</a></li><li><a href="#add-a-second-copy">Add a second copy</a></li><li><a href="#back-up-now">Back up now</a></li><li><a href="#check-your-backups">Check that backups are working</a></li><li><a href="#test-your-recovery-key">Test your recovery key</a></li><li><a href="#show-your-recovery-key">Show your recovery key</a></li><li><a href="#restore-a-backup">Restore a backup</a></li><li><a href="#move-to-a-new-mac">Move to a new Mac</a></li><li><a href="#launch-screens">Screens you may see when Fathom opens</a></li><li><a href="#fields">Fields</a></li><li><a href="#if-something-looks-wrong">If something looks wrong</a></li></ul></nav>
+
+<h2 id="before-you-start">Before you start<a class="anchor" href="#before-you-start" aria-label="Link to this section">¶</a></h2>
+<ul>
+  <li>Save your recovery key in a password manager. Fathom showed it the first time it opened (<a href="getting-started.html#save-your-recovery-key">Getting Started ▸ Save your recovery key</a>). Every backup opens only with that key.</li>
+  <li>Choose a backup folder. Until you do, the header's backup chip reads <b class="ui">Backups off</b> and nothing is backed up. The short version is in <a href="getting-started.html#set-up-backups">Getting Started ▸ Set up backups</a>; the full story is below.</li>
+  <li>If your backup folder is on a network drive (a NAS) or an external disk, connect it before you open Fathom. Fathom never connects to a network drive by itself.</li>
+</ul>
+
+<h2 id="how-backups-work">How backups work<a class="anchor" href="#how-backups-work" aria-label="Link to this section">¶</a></h2>
+
+<h3 id="when-backups-run">When backups run<a class="anchor" href="#when-backups-run" aria-label="Link to this section">¶</a></h3>
+<p>Once a backup folder is chosen, Fathom backs up on its own. There's nothing to schedule. A backup runs:</p>
+<ul>
+  <li><strong>At the day's first unlock.</strong> When Fathom opens your data on a day that has no successful backup yet, it backs up right away. ("Unlock" here means Fathom opening its encrypted data when it starts, not <a href="privacy-app-lock.html#turn-on-app-lock">app lock</a>.)</li>
+  <li><strong>When a new day begins.</strong> If Fathom stays open past midnight, or your Mac wakes up on a new day, Fathom makes that day's backup then, if there isn't one yet.</li>
+  <li><strong>When you quit after changes.</strong> If you changed anything since the last successful backup, or the last backup didn't succeed, quitting makes a backup first. See <a href="#the-quit-backup">the quit backup</a> below.</li>
+  <li><strong>When you ask.</strong> <span class="menu">File ▸ Back Up Now</span>, the <b class="ui">Back Up Now</b> button in the backup chip's popover, on the Dashboard's backup banner, or in <span class="menu">Settings ▸ Backups</span>.</li>
+  <li><strong>Just before a restore.</strong> Restoring a backup first backs up your current data. See <a href="#restore-a-backup">Restore a backup</a>.</li>
+</ul>
+<p>Fathom doesn't run in the background when it's closed, so it makes no backups while it isn't open.</p>
+
+<h3 id="the-quit-backup">The quit backup<a class="anchor" href="#the-quit-backup" aria-label="Link to this section">¶</a></h3>
+<p>When you quit (<kbd>⌘Q</kbd>, or Quit from the Dock) and a backup is due, Fathom doesn't close straight away. A small panel appears:</p>
+<ul>
+  <li>It reads <b class="ui">BACKING UP BEFORE QUITTING</b> and <b class="ui">Fathom quits when the backup finishes, or after 30 seconds.</b></li>
+  <li>While it shows, the main window is dimmed and can't be edited, so nothing changes after the copy is taken.</li>
+  <li>When the backup finishes, Fathom quits by itself. A small backup usually takes about a second.</li>
+  <li>If the backup takes longer than 30 seconds (a slow or sleeping network drive, for example), Fathom stops waiting and quits anyway. Recent backups then shows <b class="ui">Failed when quitting</b> with <b class="ui">Quit stopped waiting after 30 seconds.</b></li>
+</ul>
+<p>Logging out, restarting, and shutting down wait for the backup the same way. Before the backup, Fathom saves any valid edits you haven't saved yet and asks about anything it can't save (see <a href="working-in-fathom.html">Working in Fathom</a>).</p>
+
+<h3 id="what-a-backup-is">What a backup is<a class="anchor" href="#what-a-backup-is" aria-label="Link to this section">¶</a></h3>
+<p>Each backup is one file in your backup folder, named for the date and time it was made, such as <code>Fathom-2026-11-23-0915.sqlite</code> (November 23, 2026, at 9:15 AM). A second backup in the same minute gets <code>-2</code> on the end. A file ending in <code>.partial</code> is a backup still being written; Fathom tidies up any left over from an interrupted backup after an hour.</p>
+<p>Before a backup counts, Fathom opens the copy with your key, checks that it's complete and undamaged, and checks that the copy in the folder matches it exactly. Only then does it get its final name. Everything is in that one file: your records, receipts, resource files, license certificates, set-aside rates, tax figures, and the settings on <span class="menu">Settings ▸ General</span> (except app lock).</p>
+
+<aside class="plain">
+  <h3 id="plain-encrypted-backups">In plain terms: An encrypted backup<a class="anchor" href="#plain-encrypted-backups" aria-label="Link to this section">¶</a></h3>
+  <p>Your backups are encrypted with the same key as your data, so a backup file is unreadable without your recovery key. That's what makes it safe to keep backups on a shared network drive or in iCloud Drive. It also means a backup is only useful if you still have the key: keep your recovery key somewhere other than this Mac, such as your password manager.</p>
+</aside>
+
+<h3 id="which-backups-are-kept">Which backups are kept<a class="anchor" href="#which-backups-are-kept" aria-label="Link to this section">¶</a></h3>
+<p>After each successful backup, Fathom removes older backups it no longer needs from that folder. It keeps:</p>
+<ul>
+  <li>every backup from the 24 hours before the newest one, so you can go back to an earlier point today;</li>
+  <li>the newest backup from each of the 14 most recent days that have one;</li>
+  <li>the newest backup from each of the 12 most recent months that have one;</li>
+  <li>the newest backup from every year, for as long as the folder exists.</li>
+</ul>
+<p>Days and months are counted by backups that exist, not back from today, so a long break (a vacation, a Mac that sat unused) never empties the folder. The backup just made is never removed, and the safety backup made before a restore removes nothing. Fathom only ever removes files named like its own backups; anything else you put in the folder is left alone. The same rules apply to the second copy folder, if you use one.</p>
+<p>The small ⓘ symbol beside the hint on <span class="menu">Settings ▸ Backups</span> summarizes this when you hold the pointer over it.</p>
+
+<h2 id="choose-a-backup-folder">Choose a backup folder<a class="anchor" href="#choose-a-backup-folder" aria-label="Link to this section">¶</a></h2>
+<ol class="steps">
+  <li>Choose <span class="menu">Fathom ▸ Settings…</span> (<kbd>⌘,</kbd>) and click <b class="ui">Backups</b>. <span class="result">The Backup folders panel says <b class="ui">Not chosen. Backups are off until you choose one.</b></span></li>
+  <li>Next to <b class="ui">Backups go to</b>, click <b class="ui">Choose…</b>. <span class="result">A folder picker opens with <b class="ui">Choose the folder for Fathom's backups, such as a folder on your NAS share.</b></span></li>
+  <li>Go to the drive you want, and pick or create a folder used only for this Mac's Fathom backups, such as <code>Fathom Backups</code>.</li>
+  <li>Click <b class="ui">Choose</b>. <span class="result">The folder's location shows under <b class="ui">Backups go to</b>, with <b class="ui">Change…</b>, <b class="ui">Show in Finder</b>, and <b class="ui">Remove</b>.</span></li>
+  <li>In the <b class="ui">Status</b> panel, click <b class="ui">Back Up Now</b>. <span class="result">The header chip shows <b class="ui">Backing up…</b>, then <b class="ui">Backup OK</b>, and the first line under <b class="ui">RECENT BACKUPS, NEWEST FIRST</b> reads <b class="ui">Backed up with Back Up Now</b>.</span></li>
+</ol>
+<figure class="shot" id="fig-backups-settings"><img src="images/backups-settings.png" alt="Settings ▸ Backups with a folder chosen and a first backup made." loading="lazy"><figcaption>Settings ▸ Backups with a folder chosen and a first backup made.</figcaption></figure>
+<p>To use a different folder later, click <b class="ui">Change…</b>. To stop backing up, click <b class="ui">Remove</b>: Fathom forgets the folder but doesn't delete any backups already in it. <b class="ui">Show in Finder</b> opens the folder so you can see the backup files.</p>
+
+<aside class="plain">
+  <h3 id="plain-separate-drive">In plain terms: Why another drive<a class="anchor" href="#plain-separate-drive" aria-label="Link to this section">¶</a></h3>
+  <p>A backup on the same disk as your data is lost along with it if the Mac fails, is stolen, or is damaged. A folder on a network drive (a NAS) or an external disk keeps a copy somewhere else. A network drive has an advantage: it's usually connected, so the automatic backups can reach it. An external disk only receives backups while it's plugged in.</p>
+</aside>
+
+<h3 id="one-mac-per-folder">One Mac per backup folder<a class="anchor" href="#one-mac-per-folder" aria-label="Link to this section">¶</a></h3>
+<p>The hint under the folders says <b class="ui">Use a folder only this Mac backs up to.</b> Fathom tidies its backup folder by file name. If two Macs running Fathom backed up to the same folder, each would remove the other's backups when it tidied up, and the two Macs' backups may not even open with the same key. Give each Mac its own folder, for example <code>Fathom Backups (Office iMac)</code> and <code>Fathom Backups (MacBook)</code>.</p>
+
+<h2 id="add-a-second-copy">Add a second copy<a class="anchor" href="#add-a-second-copy" aria-label="Link to this section">¶</a></h2>
+<p>You can have Fathom copy each backup to a second folder as well, such as a folder in iCloud Drive, so you have a copy away from your home or office. It's optional and off until you choose a folder.</p>
+<ol class="steps">
+  <li>In <span class="menu">Settings ▸ Backups</span>, next to <b class="ui">Second copy</b>, click <b class="ui">Choose…</b>. <span class="result">The picker says <b class="ui">Choose a second folder for a copy of each backup, such as a folder in iCloud Drive.</b></span></li>
+  <li>Pick or create a folder used only for this Mac's backups, and click <b class="ui">Choose</b>. <span class="result"><b class="ui">Also copy each backup here</b> turns on by itself.</span></li>
+  <li>Click <b class="ui">Back Up Now</b> to try it. <span class="result">The newest Recent backups row says <b class="ui">Saved as …</b> and <b class="ui">Second copy saved as …</b>.</span></li>
+</ol>
+<p>To pause the second copy without forgetting the folder, turn off <b class="ui">Also copy each backup here</b>. To stop using it, click <b class="ui">Remove</b> beside it. If the second folder can't be reached during a backup, the backup itself still counts; the chip turns orange and says the second copy was skipped.</p>
+<p>The second copy is encrypted like every backup. Fathom only writes the file into the folder; syncing it to iCloud is up to macOS.</p>
+
+<h2 id="back-up-now">Back up now<a class="anchor" href="#back-up-now" aria-label="Link to this section">¶</a></h2>
+<p>Back up by hand before something big, such as a large import, a long editing session, or updating macOS. Any of these works:</p>
+<ul>
+  <li><span class="menu">File ▸ Back Up Now</span>.</li>
+  <li>Click the backup chip in the header, then <b class="ui">Back Up Now</b> (or press <kbd>↩</kbd> while the popover is open).</li>
+  <li><b class="ui">Back Up Now</b> on <span class="menu">Settings ▸ Backups</span> or on the Dashboard's backup banner.</li>
+</ul>
+<p><b class="ui">Back Up Now</b> is unavailable while no backup folder is chosen and while a backup is already running.</p>
+
+<h2 id="check-your-backups">Check that backups are working<a class="anchor" href="#check-your-backups" aria-label="Link to this section">¶</a></h2>
+
+<h3 id="the-backup-chip">The backup chip<a class="anchor" href="#the-backup-chip" aria-label="Link to this section">¶</a></h3>
+<p>The chip on the right of the header, beside the year picker, always shows how backups stand. Its color is the status: green is fine, orange needs a look, pink is a problem. Hold the pointer over it for one line about why.</p>
+<table>
+  <thead>
+    <tr><th>Chip</th><th>Color</th><th>What it means</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><b class="ui">Backing up…</b></td><td>White</td><td>A backup is running now.</td></tr>
+    <tr><td><b class="ui">Backup OK</b></td><td>Green</td><td>The last backup succeeded, less than three days ago.</td></tr>
+    <tr><td><b class="ui">Copy skipped</b></td><td>Orange</td><td>Backed up, but the second copy was skipped (its folder wasn't reachable).</td></tr>
+    <tr><td><b class="ui">Backup skipped</b></td><td>Orange</td><td>The last backup was skipped because the folder wasn't reachable.</td></tr>
+    <tr><td><b class="ui">Backup stale</b></td><td>Orange</td><td>No successful backup for three days or more.</td></tr>
+    <tr><td><b class="ui">No backup yet</b></td><td>Pink</td><td>A folder is chosen, but no backup has succeeded yet.</td></tr>
+    <tr><td><b class="ui">Backup failed</b></td><td>Pink</td><td>The last backup started but didn't finish or didn't check out.</td></tr>
+    <tr><td><b class="ui">Backups off</b></td><td>Pink</td><td>No backup folder is chosen.</td></tr>
+  </tbody>
+</table>
+<p>A failure always outranks age: if the last backup failed, the chip says so even when an older backup succeeded recently.</p>
+
+<h3 id="the-backup-popover">The backup popover<a class="anchor" href="#the-backup-popover" aria-label="Link to this section">¶</a></h3>
+<p>Click the chip to open a popover with:</p>
+<ul>
+  <li>a status chip, in the same words and colors as the header chip;</li>
+  <li>one sentence about the status, such as <b class="ui">Backed up.</b>, <b class="ui">No backup has been made yet.</b>, or <b class="ui">The last backup was skipped: the folder wasn't reachable.</b>;</li>
+  <li>the time of the last successful backup, such as <b class="ui">LAST SUCCESSFUL BACKUP: NOV 23, 2026 AT 9:15 AM</b>;</li>
+  <li>a note about the last backup when it didn't succeed or had something to report;</li>
+  <li>the backup folder's location;</li>
+  <li><b class="ui">Backup Settings…</b>, which opens the Settings window, and <b class="ui">Back Up Now</b>.</li>
+</ul>
+<figure class="shot" id="fig-backups-chip-popover"><img src="images/backups-chip-popover.png" alt="The backup chip&#x27;s popover." loading="lazy"><figcaption>The backup chip's popover.</figcaption></figure>
+
+<h3 id="recent-backups">Recent backups<a class="anchor" href="#recent-backups" aria-label="Link to this section">¶</a></h3>
+<p>The <b class="ui">Status</b> panel on <span class="menu">Settings ▸ Backups</span> shows the status chip and sentence, <b class="ui">Back Up Now</b>, and the last eight backups under <b class="ui">RECENT BACKUPS, NEWEST FIRST</b> (or <b class="ui">No backups yet.</b>). Each row has:</p>
+<ul>
+  <li>a small square: a check on green for success, a dash on orange for skipped, a cross on pink for failed;</li>
+  <li>a headline saying what happened and when it ran: <b class="ui">Backed up</b>, <b class="ui">Skipped</b>, or <b class="ui">Failed</b>, followed by <b class="ui">at the day's first unlock</b>, <b class="ui">when a new day began</b>, <b class="ui">when quitting</b>, <b class="ui">with Back Up Now</b>, or <b class="ui">before a restore</b>;</li>
+  <li>the date and time it finished;</li>
+  <li>what happened in each folder, such as <b class="ui">Saved as Fathom-2026-11-23-0915.sqlite</b>, <b class="ui">Second copy saved as …</b>, <b class="ui">Backup folder skipped: The folder isn't reachable. Is the share mounted?</b>, or <b class="ui">Backup folder failed: …</b> with the reason. Hold the pointer over a long line to read all of it.</li>
+</ul>
+<p>The history is kept on this Mac, outside your data, so restoring an older backup doesn't erase it. It holds only times, file names, sizes, and error messages, never anything from your records.</p>
+
+<h3 id="the-dashboard-banner">The Dashboard banner<a class="anchor" href="#the-dashboard-banner" aria-label="Link to this section">¶</a></h3>
+<p>Whenever the chip isn't green, the Dashboard shows a banner across the top with the same sentence (for example, <b class="ui">Backups are off: no backup folder is chosen.</b>) and two buttons:</p>
+<ul>
+  <li><b class="ui">Back Up Now</b> runs a backup (unavailable until a folder is chosen).</li>
+  <li><b class="ui">Show Details</b> opens <span class="menu">Settings ▸ Backups</span>.</li>
+</ul>
+<p>The banner goes away by itself once a backup succeeds; it can't be snoozed. See <a href="dashboard.html">The Dashboard</a> for its other banners.</p>
+<figure class="shot" id="fig-backups-dashboard-banner"><img src="images/backups-dashboard-banner.png" alt="The backup banner while backups are off." loading="lazy"><figcaption>The backup banner while backups are off.</figcaption></figure>
+
+<h2 id="test-your-recovery-key">Test your recovery key<a class="anchor" href="#test-your-recovery-key" aria-label="Link to this section">¶</a></h2>
+<p>Testing proves two things: that the key in your password manager is the right one, and that it opens your newest backup. It shows nothing secret, so it doesn't ask for Touch ID or your password. Do it once after setting up backups, and again whenever you change password managers.</p>
+<ol class="steps">
+  <li>Open <span class="menu">Settings ▸ Backups</span>.</li>
+  <li>In the <b class="ui">Recovery key</b> panel, click <b class="ui">Test…</b>. <span class="result">The <b class="ui">Test recovery key</b> sheet opens.</span></li>
+  <li>Paste or type the recovery key from your password manager into <b class="ui">Recovery key</b>. Spaces, dashes, and capital or lowercase letters don't matter.</li>
+  <li>Click <b class="ui">TEST</b>. <span class="result">Two results appear, green for a pass and pink for a problem.</span></li>
+  <li>Click <b class="ui">Done</b>.</li>
+</ol>
+<p>What the results mean:</p>
+<ul>
+  <li><b class="ui">Matches the key in this Mac's Keychain.</b> The key you saved is the one this Mac uses.</li>
+  <li><b class="ui">Doesn't match the key in this Mac's Keychain.</b> The key you saved isn't this Mac's key. Check that you copied the whole key from the right entry. If it still doesn't match, use <a href="#show-your-recovery-key">Show…</a> to see the correct key and save it again.</li>
+  <li><b class="ui">Opens your newest backup, Fathom-2026-11-23-0915.sqlite.</b> The key opens the newest backup in your backup folder.</li>
+  <li><b class="ui">Doesn't open your newest backup, …</b> The key doesn't open that backup. If the first result matched, that backup may have been made on another Mac; see <a href="#one-mac-per-folder">One Mac per backup folder</a>.</li>
+  <li><b class="ui">No backup was found to try it on.</b> There's no backup in the backup folder yet. If the folder isn't connected, Fathom says so instead: <b class="ui">The backup folder isn't reachable, so the key couldn't be tried on a backup. Is the drive or share connected?</b></li>
+  <li>A message such as <b class="ui">A recovery key has 52 characters; this has 48.</b> or <b class="ui">That isn't a valid recovery key. Check the last group.</b> means the key was cut short or mistyped.</li>
+</ul>
+
+<h2 id="show-your-recovery-key">Show your recovery key<a class="anchor" href="#show-your-recovery-key" aria-label="Link to this section">¶</a></h2>
+<p>If you've lost the copy in your password manager but this Mac still opens Fathom, you can see the key again and save it.</p>
+<ol class="steps">
+  <li>Open <span class="menu">Settings ▸ Backups</span>.</li>
+  <li>In the <b class="ui">Recovery key</b> panel, click <b class="ui">Show…</b>.</li>
+  <li>Confirm it's you with Touch ID or your Mac's login password. <span class="result">The <b class="ui">Recovery key</b> sheet shows 13 groups of 4 characters.</span></li>
+  <li>Click <b class="ui">Copy</b>, and paste the key into your password manager. <span class="result">Fathom says <b class="ui">Copied on this Mac only. The clipboard clears in 60 seconds.</b></span></li>
+  <li>Click <b class="ui">DONE</b>.</li>
+</ol>
+<p>A recovery key is 52 letters and digits in 13 groups, something like <code>ABCD-EFGH-JKMN-…</code> (that one is made up). While the key is on screen, Fathom keeps its window out of screenshots, screen recordings, and screen sharing, which is why this guide has no picture of it. The copy stays on this Mac (it doesn't travel to your iPhone or iPad through Universal Clipboard) and is cleared after 60 seconds. See <a href="privacy-app-lock.html#your-recovery-key">Privacy ▸ Your recovery key</a>.</p>
+<p>If Fathom can't confirm it's you, it says <b class="ui">Couldn't confirm it's you:</b> followed by the reason. Cancelling the Touch ID or password prompt just closes it.</p>
+
+<h2 id="restore-a-backup">Restore a backup<a class="anchor" href="#restore-a-backup" aria-label="Link to this section">¶</a></h2>
+<p>Restoring replaces your current data with a backup, for example after deleting something by mistake that <kbd>⌘Z</kbd> can no longer bring back. It's safe to try: Fathom keeps your current database file, and when a backup folder is chosen it also backs up your current data first, so a restore can itself be undone by restoring again.</p>
+<ol class="steps">
+  <li>Save or revert any edits you're in the middle of.</li>
+  <li>Open <span class="menu">Settings ▸ Backups</span>.</li>
+  <li>In the <b class="ui">Restore</b> panel, click <b class="ui">Restore from Backup…</b>. <span class="result">A file picker opens in your backup folder, saying <b class="ui">Choose a Fathom backup (a file named like Fathom-2026-11-18-0930.sqlite).</b></span></li>
+  <li>Pick the backup from the date and time you want to go back to, and click <b class="ui">Choose</b>. <span class="result">Fathom asks <b class="ui">Restore “Fathom-2026-11-20-0915.sqlite”?</b></span></li>
+  <li>Read the message, and click <b class="ui">Restore</b> (or <b class="ui">Cancel</b> to change nothing).</li>
+  <li>Wait while the main window shows <b class="ui">Opening Fathom…</b>. <span class="result">Fathom reopens with the backup's data and says which backup it restored and where it kept the database it replaced.</span></li>
+  <li>Check the records you restored for, and click <b class="ui">OK</b>.</li>
+</ol>
+<figure class="shot" id="fig-backups-restore-confirm"><img src="images/backups-restore-confirm.png" alt="The question before a restore." loading="lazy"><figcaption>The question before a restore.</figcaption></figure>
+
+<h3 id="what-a-restore-does">What happens during a restore<a class="anchor" href="#what-a-restore-does" aria-label="Link to this section">¶</a></h3>
+<ol>
+  <li>Unsaved edits that are valid are saved. If some can't be saved, Fathom stops and says <b class="ui">Some changes in Income can't be saved yet. Fix or revert them, then restore.</b> (naming the screens).</li>
+  <li>Fathom copies the chosen backup and checks it, with this Mac's key. If the check fails, nothing changes and the reason shows under the Restore panel.</li>
+  <li>If a backup folder is chosen, Fathom makes a <strong>safety backup</strong> of your current data there (shown as <b class="ui">Backed up before a restore</b>). It removes no older backups, so the one you're restoring stays put.</li>
+  <li>Fathom closes every screen, moves your current database aside, and puts the backup in its place. The old database isn't deleted: it's kept in Fathom's data folder with a name like <code>Fathom-replaced-2026-11-23-1415.sqlite</code>.</li>
+  <li>Fathom reopens. If your app lock is on, it asks you to unlock. If this version of Fathom includes tax figures the backup didn't have, they're added again.</li>
+</ol>
+<p>Everything entered after the backup was made won't show any more. Your next quit backs up the restored data, so the backup folder catches up. While a restore is moving files, Fathom won't quit; try again in a moment.</p>
+<aside class="note"><p>Changed your mind? The safety backup from just before the restore is in your backup folder. Restore it the same way to get back to where you were.</p></aside>
+
+<h3 id="restore-another-key">Restore a backup made with another key<a class="anchor" href="#restore-another-key" aria-label="Link to this section">¶</a></h3>
+<p>Each Fathom database has its own key. A backup made on another Mac, or before Fathom was set up again, may have a different recovery key from the one this Mac uses. When you restore one of those, Fathom doesn't refuse; it asks for the backup's own key.</p>
+<ol class="steps">
+  <li>Start the restore as usual. <span class="result">Instead of restoring, Fathom shows <b class="ui">Restore with this backup's key</b>, saying the file doesn't open with this Mac's key.</span></li>
+  <li>Paste that backup's recovery key from your password manager.</li>
+  <li>Read the orange note: what's kept, and that the backup's key will unlock Fathom on this Mac from now on.</li>
+  <li>Click <b class="ui">RESTORE</b>. <span class="result">If the key opens the backup, Fathom backs up your current data, keeps the current database file, restores the backup, and saves the backup's key in this Mac's Keychain. A message repeats which key is now in use.</span></li>
+</ol>
+<p>If the key doesn't open the backup, nothing changes and the sheet says why; check the key, or <b class="ui">Cancel</b>.</p>
+<p>On the <a href="#no-database-found">No database found</a> screen there's no current data to keep, so Fathom simply restores the backup and saves its key.</p>
+<aside class="privacy"><h3 id="privacy-two-keys">Privacy: after restoring with another key<a class="anchor" href="#privacy-two-keys" aria-label="Link to this section">¶</a></h3><p>From then on, the backup's recovery key is the one that matters on this Mac. The key you used before still opens the database file Fathom kept and any older backups made with it, so keep both entries in your password manager until you no longer need those files. Use <b class="ui">Test…</b> under <b class="ui">Recovery key</b> to check which key this Mac now uses.</p></aside>
+
+<h2 id="move-to-a-new-mac">Move to a new Mac<a class="anchor" href="#move-to-a-new-mac" aria-label="Link to this section">¶</a></h2>
+<p>Your data moves through a backup and your recovery key. Do these steps in order.</p>
+<h3 id="on-the-old-mac">On the old Mac<a class="anchor" href="#on-the-old-mac" aria-label="Link to this section">¶</a></h3>
+<ol class="steps">
+  <li>Make sure your backup folder is connected, and choose <span class="menu">File ▸ Back Up Now</span>. <span class="result">The chip shows <b class="ui">Backup OK</b>.</span></li>
+  <li>Test your recovery key (<a href="#test-your-recovery-key">above</a>). Both results should be green.</li>
+  <li>Quit Fathom. If you'll keep using Fathom on the old Mac, don't; see the note at the end of these steps.</li>
+  <li>Make the newest backup reachable from the new Mac: connect the new Mac to the same network drive, or copy the newest <code>Fathom-….sqlite</code> file to an external disk.</li>
+</ol>
+<h3 id="on-the-new-mac">On the new Mac<a class="anchor" href="#on-the-new-mac" aria-label="Link to this section">¶</a></h3>
+<ol class="steps">
+  <li>Install Fathom Practice from the Mac App Store and open it. <span class="result">The <b class="ui">Save your recovery key</b> page shows a new key.</span></li>
+  <li>Ignore that new key and don't click <b class="ui">CONTINUE</b>. Next to <b class="ui">Moving to a new Mac?</b>, click <b class="ui">Restore from Backup…</b>. <span class="result">The <b class="ui">RESTORE FROM BACKUP</b> sheet opens.</span></li>
+  <li>Click <b class="ui">Choose Backup…</b>, find the newest backup file, and click <b class="ui">Choose</b>. <span class="result">Its name replaces <b class="ui">No backup chosen</b>.</span></li>
+  <li>Paste your recovery key from your password manager into <b class="ui">Recovery key</b>.</li>
+  <li>Click <b class="ui">RESTORE</b>. <span class="result">Fathom checks the backup, saves the key in this Mac's Keychain, and opens your data.</span></li>
+  <li>Choose a backup folder for the new Mac (<a href="#choose-a-backup-folder">Choose a backup folder</a>), and a second copy if you use one. Backup folders are remembered per Mac, so they don't come across.</li>
+  <li>If you used app lock, turn it on again in <span class="menu">Settings ▸ General</span>; it's a per-Mac setting too (<a href="privacy-app-lock.html#turn-on-app-lock">Turn on app lock</a>).</li>
+  <li>Click <b class="ui">Back Up Now</b>, and check that Recent backups shows <b class="ui">Backed up with Back Up Now</b>.</li>
+</ol>
+<p>Your records, receipts, resources, set-aside rates, tax figures, and your birth year, health plan, and statement name all come with the backup. Your recovery key stays the same, so the one in your password manager keeps working.</p>
+<aside class="note"><p>If the old Mac will keep running Fathom, give each Mac its own backup folder (<a href="#one-mac-per-folder">One Mac per backup folder</a>). Keep in mind that the two Macs then hold separate copies that don't sync: changes on one don't appear on the other.</p></aside>
+<aside class="note"><p>If you moved everything with Migration Assistant or a Time Machine restore, Fathom may open your data as before, because its key can travel with your login keychain. If it asks for your recovery key instead, see <a href="#enter-your-recovery-key">Enter your recovery key</a>.</p></aside>
+<p>If you clicked <b class="ui">CONTINUE</b> on the new Mac by mistake, Fathom has made a new, empty database with a new key. You can still bring your data over:</p>
+<ol class="steps">
+  <li>Choose <span class="menu">Fathom ▸ Settings…</span>, click <b class="ui">BACKUPS</b>, and under <b class="ui">Restore</b> click <b class="ui">Restore from Backup…</b>.</li>
+  <li>Pick your newest backup from the old Mac and click <b class="ui">Restore</b>. <span class="result">Because it was made with your old key, Fathom asks for that backup's recovery key in <b class="ui">Restore with this backup's key</b>.</span></li>
+  <li>Paste your old recovery key from your password manager and click <b class="ui">RESTORE</b>. <span class="result">Your data appears, and from then on your old recovery key is the one that unlocks Fathom on this Mac.</span></li>
+  <li>In your password manager, mark the new key Fathom showed on this Mac as no longer needed (it opens only the empty database it replaced).</li>
+</ol>
+
+<h2 id="launch-screens">Screens you may see when Fathom opens<a class="anchor" href="#launch-screens" aria-label="Link to this section">¶</a></h2>
+<p>Most days Fathom opens straight to the Dashboard. These screens appear only when something about your data or its key has changed. The recovery-key screens are kept out of screenshots, so they're described here in words.</p>
+
+<h3 id="save-your-recovery-key-page">Save your recovery key<a class="anchor" href="#save-your-recovery-key-page" aria-label="Link to this section">¶</a></h3>
+<p>Shown the first time Fathom opens on a Mac with no data. It shows a new key and waits until you tick <b class="ui">I've saved this key in my password manager</b> and type the key's last group. <a href="getting-started.html#save-your-recovery-key">Getting Started</a> walks through it. On this page, <b class="ui">Restore from Backup…</b> is for <a href="#move-to-a-new-mac">moving to a new Mac</a>. Nothing is saved until you continue; if you quit, you get a different key next time.</p>
+
+<h3 id="enter-your-recovery-key">Enter your recovery key<a class="anchor" href="#enter-your-recovery-key" aria-label="Link to this section">¶</a></h3>
+<p>Shown when Fathom finds your data but this Mac's Keychain doesn't have its key, for example after your data folder was copied to a new Mac without the Keychain, or after the Keychain was reset. It says <b class="ui">Fathom found your data, but this Mac's Keychain doesn't have its key. Enter the recovery key from your password manager. Spaces, dashes, and letter case don't matter.</b></p>
+<ol class="steps">
+  <li>Paste your recovery key into the box.</li>
+  <li>Click <b class="ui">UNLOCK</b>. <span class="result">If the key is right, Fathom saves it in this Mac's Keychain and opens your data. You won't be asked again on this Mac.</span></li>
+</ol>
+<p>Don't have the key with you? Click <b class="ui">Quit</b>. Nothing changes; Fathom asks again the next time it opens.</p>
+<p>If the key isn't right, Fathom saves nothing and says why:</p>
+<ul>
+  <li><b class="ui">That key doesn't unlock this database. Nothing was saved.</b> It's a valid key, but not this data's key. Check you're using the entry for Fathom Practice.</li>
+  <li><b class="ui">A recovery key has 52 characters; this has …</b> Part of the key is missing or doubled.</li>
+  <li><b class="ui">“…” can't appear in a recovery key.</b> A character that's never in a key, such as <code>U</code> or a punctuation mark, was typed.</li>
+  <li><b class="ui">That isn't a valid recovery key. Check the last group.</b> Usually a typo near the end.</li>
+</ul>
+<p>This screen has no other choices. Without the recovery key, the data can't be opened (see <a href="privacy-app-lock.html#your-recovery-key">why</a>). To leave, quit with <kbd>⌘Q</kbd>.</p>
+
+<h3 id="no-database-found">No database found<a class="anchor" href="#no-database-found" aria-label="Link to this section">¶</a></h3>
+<p>Shown when this Mac's Keychain has Fathom's key but the data file is missing: it was moved or deleted, or setup was interrupted. It says <b class="ui">Fathom has a key in the Keychain but no database. This happens when the database file was moved or deleted, or when setup was interrupted.</b> Your choices:</p>
+<ul>
+  <li><b class="ui">Restore It</b> (only when a restore was interrupted): Fathom found a database that a restore set aside, named in the line beside the button. This may be the only copy of your latest data, so choose it first.</li>
+  <li><b class="ui">Restore from Backup…</b>: pick a backup file. If it was made with this Mac's key, it's restored right away. If it was made with a different recovery key, Fathom asks for that key (<a href="#restore-another-key">Restore a backup made with another key</a>).</li>
+  <li><b class="ui">Create New Database…</b>: start over with an empty database. Fathom asks <b class="ui">Create a new, empty database?</b> and explains that your existing recovery key stays valid. If you have a backup, restore it instead.</li>
+  <li><b class="ui">Quit</b>: close Fathom without changing anything, for example to reconnect a drive or put a moved file back.</li>
+</ul>
+
+<h3 id="couldnt-open-your-data">Fathom couldn't open your data<a class="anchor" href="#couldnt-open-your-data" aria-label="Link to this section">¶</a></h3>
+<p>Shown when something unexpected stops Fathom from opening, with the reason in the message (you can select and copy it). Click <b class="ui">TRY AGAIN</b> after fixing what it describes, or <b class="ui">Quit</b>. If it keeps happening, copy the message and write to support (<a href="help.html">Getting help</a>); your data file isn't changed by this screen.</p>
+
+<h2 id="fields">Fields<a class="anchor" href="#fields" aria-label="Link to this section">¶</a></h2>
+<dl class="fields">
+  <dt>Backups go to</dt>
+  <dd>The backup folder. <b class="ui">Choose…</b> or <b class="ui">Change…</b> picks it; <b class="ui">Show in Finder</b> opens it; <b class="ui">Remove</b> forgets it (backups already there stay).</dd>
+  <dt>Second copy</dt>
+  <dd>An optional second folder that gets a copy of each backup. <b class="ui">Also copy each backup here</b> turns copying on or off; it's dimmed until a folder is chosen.</dd>
+  <dt>Status</dt>
+  <dd>The backup status chip and sentence, <b class="ui">Back Up Now</b>, and the last eight backups.</dd>
+  <dt>Recovery key</dt>
+  <dd><b class="ui">Test…</b> checks a key against this Mac and your newest backup; <b class="ui">Show…</b> displays the key after Touch ID or your password.</dd>
+  <dt>Restore</dt>
+  <dd><b class="ui">Restore from Backup…</b> replaces your data with a backup, after a safety backup, keeping the replaced database.</dd>
+</dl>
+
+<h2 id="if-something-looks-wrong">If something looks wrong<a class="anchor" href="#if-something-looks-wrong" aria-label="Link to this section">¶</a></h2>
+
+<h3 id="folder-not-reachable">The folder isn't reachable<a class="anchor" href="#folder-not-reachable" aria-label="Link to this section">¶</a></h3>
+<p>Recent backups shows <b class="ui">Skipped</b> with <b class="ui">Backup folder skipped: The folder isn't reachable. Is the share mounted?</b>, and the chip reads <b class="ui">Backup skipped</b>. Fathom couldn't get to the folder, and it never connects network drives by itself.</p>
+<ol class="steps">
+  <li>Connect the drive: plug in the external disk, or in Finder choose <span class="menu">Go ▸ Connect to Server…</span> and connect to your network drive.</li>
+  <li>Click <b class="ui">Show in Finder</b> next to <b class="ui">Backups go to</b>. <span class="result">The folder opens. If Fathom says <b class="ui">Fathom couldn't open “Fathom Backups”.</b>, the drive still isn't connected, or the folder was moved or renamed.</span></li>
+  <li>If the folder was moved or renamed, click <b class="ui">Change…</b> and choose it again.</li>
+  <li>Click <b class="ui">Back Up Now</b>. <span class="result">The chip returns to <b class="ui">Backup OK</b>.</span></li>
+</ol>
+<p>A network drive or external disk is often a moment behind when Fathom opens or your Mac wakes, so the day's first backup can be skipped this way even though the folder is about to be connected. Fathom tries that backup again by itself after one minute, three, and ten, and the chip turns back to <b class="ui">Backup OK</b> once one works. You don't need to do anything; <b class="ui">Back Up Now</b> works too. If the skip stays after ten minutes, follow the steps above. If it happens often, let support know (<a href="help.html">Getting help</a>) with the time on the skipped row.</p>
+
+<h3 id="backup-failed">A backup failed<a class="anchor" href="#backup-failed" aria-label="Link to this section">¶</a></h3>
+<p>Recent backups shows <b class="ui">Failed</b> with a reason. <b class="ui">Quit stopped waiting after 30 seconds.</b> means the folder was too slow when you quit; the next backup usually works. A message about the copy not verifying, or a folder being full or read-only, needs fixing at the drive: free up space, or check that you can save files there in Finder. Then click <b class="ui">Back Up Now</b>.</p>
+
+<h3 id="couldnt-remove-old-backups">“Couldn't remove old backups”<a class="anchor" href="#couldnt-remove-old-backups" aria-label="Link to this section">¶</a></h3>
+<p>The backup worked, but Fathom couldn't tidy some older files (they're named in the note). Usually the folder doesn't allow deleting. Your new backup is safe; check the folder's permissions on the drive.</p>
+
+<h3 id="restore-refused">A restore was refused<a class="anchor" href="#restore-refused" aria-label="Link to this section">¶</a></h3>
+<ul>
+  <li><b class="ui">Restore with this backup's key</b> appears instead of restoring: the file was made with a different recovery key, or it isn't a Fathom backup. Enter that backup's key, or cancel. See <a href="#restore-another-key">Restore a backup made with another key</a>.</li>
+  <li><b class="ui">That recovery key doesn't open this file, or it isn't a Fathom backup. Nothing was saved.</b> (on a new Mac) Check the key and that you picked a <code>Fathom-….sqlite</code> backup.</li>
+  <li><b class="ui">This backup was made by a newer version of Fathom. Update Fathom first.</b> Update Fathom Practice from the App Store, then restore.</li>
+  <li><b class="ui">This backup is damaged and wasn't restored (…).</b> Pick another backup, such as the one before it.</li>
+</ul>
+
+<h3 id="restore-didnt-finish">A restore didn't finish<a class="anchor" href="#restore-didnt-finish" aria-label="Link to this section">¶</a></h3>
+<p>If Fathom says <b class="ui">The restore didn't finish, and your data is as it was.</b>, nothing changed; the reason follows. In the rare case that it says the original database couldn't be put back by itself, your data is safe in the named file in Fathom's data folder: on the <b class="ui">No database found</b> screen that follows, click <b class="ui">Restore It</b>.</p>
+
+<h3 id="lost-recovery-key">You've lost your recovery key<a class="anchor" href="#lost-recovery-key" aria-label="Link to this section">¶</a></h3>
+<p>If this Mac still opens Fathom, use <a href="#show-your-recovery-key">Show…</a> and save the key now. If no Mac can open your data any more and the key is gone, the data and its backups can't be opened by anyone, including the app's developer. That's the cost of real encryption, and why saving the key matters.</p></article><nav class="pager" aria-label="Previous and next"><a class="prev" href="year-end.html"><span class="dir">Previous</span>The year-end</a><a class="next" href="privacy-app-lock.html"><span class="dir">Next</span>Privacy, security, and app lock</a></nav></main>
+<footer>Fathom Practice organizes your figures for you and your tax preparer. It isn't tax, legal, or financial advice. © 2026 Christopher Austin</footer>
+</div>
+</body>
+</html>

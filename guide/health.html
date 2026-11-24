@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Health · Fathom Practice Guide</title>
+<meta name="description" content="Record health insurance premiums by the month they cover, spot gaps, and track HSA contributions against the limit.">
+<style>
+:root { --ink:#000; --paper:#FFF5E0; --surface:#FFF; --yellow:#FFD84D; --graphite:#484848;
+  --pink:#FF8FAB; --orange:#FFB35C; --green:#7ED957; --cyan:#6FD0E0; --purple:#B79CFF; --hint:#4B3BD6; }
+* { box-sizing: border-box; }
+html { scroll-padding-top: 16px; }
+body { margin:0; background:var(--paper); color:var(--ink);
+  font: 500 17px/1.6 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
+a { color: var(--ink); text-decoration-thickness: 2px; text-underline-offset: 2px; }
+a:hover { background: var(--yellow); }
+.skip { position:absolute; left:-999px; }
+.skip:focus { left:16px; top:16px; background:var(--yellow); padding:6px 10px; border:2px solid var(--ink); z-index:2; }
+.site { display:grid; grid-template-columns: 290px minmax(0, 1fr); gap: 32px; max-width: 1240px; margin: 0 auto; padding: 32px 20px 64px; }
+.masthead { grid-column: 1 / -1; background: var(--yellow); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink);
+  padding: 14px 20px; display:flex; flex-wrap:wrap; align-items: baseline; gap: 6px 18px; }
+.masthead .name { font-size: 24px; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; text-decoration: none; }
+.masthead .name:hover { background: none; }
+.masthead .sub { color: var(--graphite); font-weight: 600; }
+.masthead nav { margin-left: auto; font-size: 15px; font-weight: 700; }
+.masthead nav a { margin-left: 14px; }
+.toc { align-self: start; position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto;
+  background: var(--surface); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); padding: 14px 16px; font-size: 15px; }
+.toc summary { font-weight: 900; letter-spacing: 1.2px; text-transform: uppercase; font-size: 14px; cursor: pointer; }
+.toc h2 { font-size: 12px; letter-spacing: 1.3px; text-transform: uppercase; color: var(--graphite); margin: 14px 0 4px; }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc li { margin: 2px 0; }
+.toc a { text-decoration: none; display:block; padding: 2px 6px; border: 2px solid transparent; }
+.toc a[aria-current="page"] { background: var(--yellow); border-color: var(--ink); font-weight: 800; }
+.toc .num { display:inline-block; min-width: 1.6em; color: var(--graphite); font-variant-numeric: tabular-nums; }
+main { min-width: 0; }
+article { background: var(--surface); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); padding: 28px 36px 36px; }
+h1 { font-size: 34px; line-height: 1.15; font-weight: 900; margin: 0 0 6px; }
+.kicker { font-size: 13px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; color: var(--graphite); margin: 0 0 4px; }
+.lede { font-size: 19px; color: var(--ink); margin: 10px 0 18px; }
+h2 { font-size: 23px; font-weight: 900; margin: 36px 0 8px; padding-top: 14px; border-top: 3px solid var(--ink); }
+h3 { font-size: 18px; font-weight: 800; margin: 24px 0 6px; }
+h2 a.anchor, h3 a.anchor { text-decoration: none; color: var(--graphite); margin-left: 6px; font-weight: 600; opacity: 0; }
+h2:hover a.anchor, h3:hover a.anchor { opacity: 1; }
+.sections { background: var(--paper); border: 2px solid var(--ink); padding: 10px 16px; margin: 16px 0 8px; font-size: 15px; }
+.sections strong { font-size: 12px; letter-spacing: 1.3px; text-transform: uppercase; }
+.sections ul { margin: 6px 0 0; padding-left: 20px; columns: 2; column-gap: 28px; }
+ol.steps { counter-reset: step; list-style: none; padding-left: 0; }
+ol.steps > li { counter-increment: step; position: relative; padding-left: 44px; margin: 10px 0; }
+ol.steps > li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px;
+  background: var(--yellow); border: 2px solid var(--ink); font-weight: 900; text-align: center; line-height: 26px; }
+.result { display: block; color: var(--graphite); font-size: 16px; margin-top: 2px; }
+b.ui { font-weight: 800; }
+.menu { font-weight: 800; white-space: nowrap; }
+kbd { font: 700 14px/1 ui-monospace, "SF Mono", Menlo, monospace; background: var(--surface); border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink); padding: 2px 6px; white-space: nowrap; }
+code { font: 600 15px ui-monospace, "SF Mono", Menlo, monospace; background: var(--paper); border: 1.5px solid var(--ink); padding: 1px 5px; }
+aside { border: 3px solid var(--ink); padding: 12px 18px; margin: 20px 0; box-shadow: 4px 4px 0 var(--ink); }
+aside h3 { margin: 0 0 6px; font-size: 15px; letter-spacing: 1px; text-transform: uppercase; }
+aside p:last-child, aside ul:last-child { margin-bottom: 0; }
+aside.plain { background: #E6F7FA; }
+aside.cpa { background: #F0EAFF; }
+aside.privacy { background: #FFE6EE; }
+aside.note { background: var(--paper); box-shadow: none; border-width: 2px; }
+dl.fields { margin: 12px 0; }
+dl.fields dt { font-weight: 800; margin-top: 12px; }
+dl.fields dd { margin: 2px 0 0 0; padding-left: 16px; border-left: 3px solid var(--yellow); }
+table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 16px; }
+th { background: var(--ink); color: #fff; text-align: left; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; padding: 8px 10px; }
+td { border-bottom: 1.5px solid var(--ink); padding: 8px 10px; vertical-align: top; }
+tr:nth-child(even) td { background: var(--paper); }
+figure.shot { margin: 22px 0; }
+figure.shot img { max-width: 100%; max-height: 640px; width: auto; height: auto; border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); background: var(--paper); display:block; }
+figure.shot .missing { border: 3px dashed var(--graphite); padding: 18px; color: var(--graphite); font-size: 14px; background: var(--paper); }
+figcaption { font-size: 15px; color: var(--graphite); margin-top: 10px; }
+.pager { display: flex; justify-content: space-between; gap: 16px; margin-top: 28px; }
+.pager a { flex: 1; background: var(--surface); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); padding: 10px 14px; text-decoration: none; font-weight: 800; }
+.pager a:hover { background: var(--yellow); }
+.pager .dir { display:block; font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--graphite); font-weight: 700; }
+.pager .next { text-align: right; }
+.contents-part { margin: 26px 0 6px; font-size: 13px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--graphite); border: 0; padding: 0; }
+.contents li { margin: 10px 0; }
+.contents a { font-weight: 800; }
+.contents .summary { display:block; color: var(--graphite); font-size: 15px; }
+.start { display:inline-block; background: var(--yellow); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink);
+  padding: 8px 16px; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; text-decoration: none; }
+footer { grid-column: 1 / -1; color: var(--graphite); font-size: 14px; }
+.chapter + .chapter { margin-top: 40px; }
+@media (max-width: 960px) {
+  .site { grid-template-columns: 1fr; gap: 20px; padding-top: 16px; }
+  /* On a narrow screen the chapter comes first and the contents after it. */
+  .masthead { order: 1; } main { order: 2; } .site > nav { order: 3; } footer { order: 4; }
+  .masthead nav { margin-left: 0; } .masthead nav a { margin: 0 14px 0 0; }
+  .toc { position: static; max-height: none; }
+  article { padding: 20px 18px 26px; }
+  .sections ul { columns: 1; }
+}
+@page { size: letter; margin: 0.6in 0.65in; }
+@media print {
+  body { background: #fff; font-size: 11pt; }
+  .print-contents { break-after: page; }
+  .site { display: block; padding: 0; max-width: none; }
+  .toc, .pager, .masthead nav, .skip, h2 a.anchor, h3 a.anchor { display: none; }
+  .masthead, article, aside, figure.shot img, .pager a, kbd { box-shadow: none; }
+  article { border: 0; padding: 0; }
+  .chapter { break-before: page; }
+  a { text-decoration: none; }
+  figure, aside, table { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the guide</a>
+<div class="site">
+<header class="masthead"><a class="name" href="index.html">Fathom Practice Guide</a><span class="sub">The user guide for Fathom Practice 1.0</span>
+<nav><a href="../index.html">Support</a><a href="../privacy.html">Privacy</a></nav></header>
+<nav aria-label="Guide contents"><details class="toc" open><summary>Contents</summary><ol><li><a href="index.html">Guide home</a></li><li><a href="all.html">The whole guide on one page</a></li></ol><h2>Start here</h2><ol><li><a href="welcome.html"><span class="num">1</span>Welcome</a></li><li><a href="getting-started.html"><span class="num">2</span>Getting Started</a></li><li><a href="working-in-fathom.html"><span class="num">3</span>Working in Fathom</a></li></ol><h2>Money</h2><ol><li><a href="income.html"><span class="num">4</span>Income</a></li><li><a href="expenses.html"><span class="num">5</span>Expenses</a></li><li><a href="mileage.html"><span class="num">6</span>Mileage</a></li><li><a href="importing.html"><span class="num">7</span>Importing from your bank</a></li></ol><h2>Taxes and planning</h2><ol><li><a href="taxes.html"><span class="num">8</span>Taxes</a></li><li><a href="set-asides.html"><span class="num">9</span>Set-asides</a></li><li><a href="retirement.html"><span class="num">10</span>Retirement</a></li><li><a href="health.html" aria-current="page"><span class="num">11</span>Health</a></li></ol><h2>Your practice</h2><ol><li><a href="supervision.html"><span class="num">12</span>Supervision</a></li><li><a href="licenses-ce.html"><span class="num">13</span>Licenses &amp; CE</a></li><li><a href="resources.html"><span class="num">14</span>Therapy Resources</a></li></ol><h2>Seeing where you stand</h2><ol><li><a href="dashboard.html"><span class="num">15</span>The Dashboard</a></li><li><a href="reports.html"><span class="num">16</span>Reports</a></li><li><a href="year-end.html"><span class="num">17</span>The year-end</a></li></ol><h2>Keeping your data safe</h2><ol><li><a href="backups.html"><span class="num">18</span>Backups, restoring, and moving to a new Mac</a></li><li><a href="privacy-app-lock.html"><span class="num">19</span>Privacy, security, and app lock</a></li><li><a href="settings.html"><span class="num">20</span>Settings reference</a></li></ol><h2>Appendices</h2><ol><li><a href="shortcuts.html"><span class="num">A</span>Keyboard shortcuts</a></li><li><a href="glossary.html"><span class="num">B</span>Glossary</a></li><li><a href="cpa-questions.html"><span class="num">C</span>Questions to bring to your CPA</a></li><li><a href="troubleshooting.html"><span class="num">D</span>Troubleshooting and known limitations</a></li><li><a href="help.html"><span class="num">E</span>Getting help</a></li></ol></details></nav>
+<main id="content"><article><p class="kicker">Chapter 11 · Taxes and planning</p><h1>Health</h1><p class="lede">Health keeps the record of what you pay for your own health insurance, counted by the month each premium covers, and shows at a glance which months are covered. If you have a health savings account, it also tracks your HSA contributions against the year's limit. It holds premiums and contributions only, never plan, claim, or medical details.</p><nav class="sections" aria-label="In this chapter"><strong>In this chapter</strong><ul><li><a href="#before-you-start">Before you start</a></li><li><a href="#the-summary-strip">The summary strip</a></li><li><a href="#record-a-premium">Record a premium</a></li><li><a href="#the-hsa-tab">The HSA tab</a></li><li><a href="#fields">Fields</a></li><li><a href="#if-something-looks-wrong">If something looks wrong</a></li></ul></nav>
+
+<h2 id="before-you-start">Before you start<a class="anchor" href="#before-you-start" aria-label="Link to this section">¶</a></h2>
+<ul>
+  <li>Add the account you pay premiums from, such as Business checking at Sample Bank (<span class="menu">Income ▸ Accounts…</span>). It's optional on a premium.</li>
+  <li>If you have an HSA, turn on <b class="ui">HSA-eligible</b> in <span class="menu">Settings ▸ General</span>, and set your birth year there for the age-55 catch-up (see <a href="getting-started.html#tell-fathom-about-you">Tell Fathom about you</a>). The HSA tab appears only while the switch is on.</li>
+  <li>Check that the year's HSA limits are in <span class="menu">Taxes ▸ Tax Figures</span> (see <a href="taxes.html#tax-figures">Tax figures</a>).</li>
+</ul>
+
+<aside class="plain">
+  <h3 id="plain-health-deduction">In plain terms: The self-employed health insurance deduction<a class="anchor" href="#plain-health-deduction" aria-label="Link to this section">¶</a></h3>
+  <p>If you're self-employed and pay for your own medical insurance, the premiums for you, your spouse, and your dependents may be deductible as an adjustment to income on Schedule 1 of your return (worked out on Form 7206), rather than as a business expense on Schedule C. The deduction is limited to your business's net profit, and it isn't allowed for any month you could have joined a health plan subsidized by an employer, yours or your spouse's. Because those rules work month by month, Fathom records each premium by the month it <strong>covers</strong>, not the day you paid it.</p>
+</aside>
+
+<aside class="plain">
+  <h3 id="plain-hsa">In plain terms: Health savings accounts<a class="anchor" href="#plain-hsa" aria-label="Link to this section">¶</a></h3>
+  <p>A <strong>health savings account (HSA)</strong> lets you set money aside for medical costs with a tax deduction going in and tax-free withdrawals for qualified expenses. You can contribute only for months you're covered by an <strong>HSA-eligible plan</strong> (a high-deductible health plan that meets the IRS's rules) and have no other disqualifying coverage, such as Medicare.</p>
+  <ul>
+    <li>The yearly limit depends on your <strong>coverage tier</strong>: <strong>self-only</strong> (just you) or <strong>family</strong> (you and at least one other person). Family coverage has the higher limit.</li>
+    <li>From age 55, you can add a <strong>catch-up</strong> contribution on top of the limit.</li>
+    <li>Personal and employer contributions both count toward the limit. Contributions for a year can usually be made until that year's tax filing deadline.</li>
+    <li>HSA contributions and withdrawals are reported on Form 8889.</li>
+  </ul>
+  <p>The limits for each year are in <span class="menu">Taxes ▸ Tax Figures</span>.</p>
+</aside>
+
+<aside class="cpa">
+  <h3 id="cpa-health">Ask your CPA<a class="anchor" href="#cpa-health" aria-label="Link to this section">¶</a></h3>
+  <ul>
+    <li>Whether your premiums qualify for the self-employed health insurance deduction, and how it interacts with your net profit and the deduction for half of self-employment tax.</li>
+    <li>Whether your health plan is HSA-qualified.</li>
+    <li>How to handle a year you were eligible for only some months: eligibility is month by month, and the limit may need to be reduced (prorated). Fathom has one HSA switch for the whole year and always shows the full-year limit.</li>
+    <li>Whether Mississippi treats these deductions the same way as the federal return.</li>
+  </ul>
+</aside>
+
+<h2 id="the-summary-strip">The summary strip<a class="anchor" href="#the-summary-strip" aria-label="Link to this section">¶</a></h2>
+<p>The cards at the top summarize the selected tax year:</p>
+<dl class="fields">
+  <dt>Premiums for 2026</dt><dd>The total of premiums whose coverage month falls in the year, whatever day they were paid: "Counted by coverage month, not paid date."</dd>
+  <dt>Months covered</dt><dd>Twelve squares, January to December. A green square with a check is a month with a premium. An orange square with "!" is a <strong>gap</strong>: a month with no premium between the year's first and last covered months. A white square is a month before the first or after the last covered month, which isn't a gap. Hover over a square to read its month. A chip such as "1 gap" counts the gaps.</dd>
+  <dt>HSA</dt><dd>Shown only while HSA-eligible is on: your HSA contributions for the year against the limit for your coverage tier, with <b class="ui">Contributed</b>, <b class="ui">Limit</b>, and <b class="ui">Left</b> or <b class="ui">Over</b>.</dd>
+</dl>
+<p>Gaps are counted on the Health badge in the sidebar and in the Dashboard's Data hygiene tile, so a missed premium entry stands out.</p>
+
+<figure class="shot" id="fig-health-summary"><img src="images/health-summary.png" alt="Premiums by coverage month, the months covered, and the HSA limit." loading="lazy"><figcaption>Premiums by coverage month, the months covered, and the HSA limit.</figcaption></figure>
+
+<h2 id="record-a-premium">Record a premium<a class="anchor" href="#record-a-premium" aria-label="Link to this section">¶</a></h2>
+<ol class="steps">
+  <li>If the HSA tab is showing, click <b class="ui">Premiums</b> in the action strip.</li>
+  <li>Press <kbd>⌘N</kbd>. <span class="result">A New Premium form opens in the inspector.</span></li>
+  <li>Choose the <b class="ui">Coverage month</b>: the month this premium pays for, such as November 2026. The menu runs from December of the year before through January of the next.</li>
+  <li>Type the <b class="ui">Date paid</b>, such as <code>11/1</code> (see <a href="working-in-fathom.html#typing-dates">Typing dates</a>).</li>
+  <li>Type the <b class="ui">Carrier</b>, such as <code>Sample Health Plan</code> (optional), and the <b class="ui">Amount</b>, such as <code>385</code>.</li>
+  <li>Choose <b class="ui">Paid from</b>, such as Business checking.</li>
+  <li>Press <kbd>⌘↩</kbd> to save. <span class="result">The premium appears under its coverage month, and that month's square turns green.</span></li>
+</ol>
+<p>Premiums are monthly, so <kbd>⌘D</kbd> works differently here: it copies the selected premium to the <strong>next</strong> month, moving both the coverage month and the date paid on by one month. Select October's premium, press <kbd>⌘D</kbd>, and <kbd>⌘↩</kbd>, and November is recorded. Editing, deleting, and undo work as on every screen (see <a href="working-in-fathom.html#the-inspector">The inspector</a> and <a href="working-in-fathom.html#undo">Undo</a>).</p>
+<p>The table lists premiums for the year's coverage months, grouped by coverage month, newest first, with columns <b class="ui">Coverage</b>, <b class="ui">Paid</b>, <b class="ui">Carrier</b>, <b class="ui">Amount</b>, and <b class="ui">Account</b> (Carrier and Account hide when the window is narrow).</p>
+
+<aside class="privacy">
+  <h3 id="privacy-health">Privacy<a class="anchor" href="#privacy-health" aria-label="Link to this section">¶</a></h3>
+  <p>Record premiums only. As the inspector says, "Don't record plan, claim, or medical details." Keep notes to things like a premium change or a new carrier, and never record anything about a client.</p>
+</aside>
+
+<h2 id="the-hsa-tab">The HSA tab<a class="anchor" href="#the-hsa-tab" aria-label="Link to this section">¶</a></h2>
+<p>With <b class="ui">HSA-eligible</b> on in <span class="menu">Settings ▸ General</span>, the action strip shows <b class="ui">Premiums</b> and <b class="ui">HSA</b>. The setting is one switch for the whole year ("For now it's one switch for the whole year."). Turning it off hides the HSA tab and meter but keeps your HSA records.</p>
+
+<h3 id="set-the-coverage-tier">Set the coverage tier<a class="anchor" href="#set-the-coverage-tier" aria-label="Link to this section">¶</a></h3>
+<ol class="steps">
+  <li>Click <b class="ui">HSA</b>.</li>
+  <li>Choose your tier in <b class="ui">Coverage tier for 2026</b>: <b class="ui">Self-only</b> or <b class="ui">Family</b>. <span class="result">The HSA meter shows the limit for that tier.</span></li>
+</ol>
+<p>The tier is saved for each tax year, so set it again when a new year starts. Until it's set, the meter reads "Coverage tier not set." <kbd>⌘Z</kbd> undoes a change.</p>
+
+<h3 id="record-an-hsa-contribution">Record an HSA contribution<a class="anchor" href="#record-an-hsa-contribution" aria-label="Link to this section">¶</a></h3>
+<ol class="steps">
+  <li>On the HSA tab, press <kbd>⌘N</kbd>. <span class="result">A New HSA Contribution form opens.</span></li>
+  <li>Type the <b class="ui">Date</b>, such as <code>10/15</code>.</li>
+  <li>Check the <b class="ui">Tax year</b>. It follows the date, except from January 1 through last year's filing deadline, when it starts empty so you choose which year the contribution is for.</li>
+  <li>Choose the <b class="ui">Source</b>: <b class="ui">Personal</b> (from you) or <b class="ui">Employer</b>. New contributions start as Personal.</li>
+  <li>Type the <b class="ui">Amount</b>, such as <code>500</code>, and press <kbd>⌘↩</kbd>. <span class="result">The HSA meter's Contributed and Left update.</span></li>
+</ol>
+<p>The table lists the year's contributions by tax year, with <b class="ui">Date</b>, <b class="ui">Tax Year</b>, <b class="ui">Source</b>, and <b class="ui">Amount</b>. <kbd>⌘D</kbd> copies the selected contribution, dated today.</p>
+
+<h3 id="the-hsa-limit">The HSA limit<a class="anchor" href="#the-hsa-limit" aria-label="Link to this section">¶</a></h3>
+<p>The meter adds your personal and employer contributions for the tax year and compares them with the full-year limit for your tier, plus the age-55 catch-up when your birth year shows you're 55 or older by December 31. As the inspector notes, "Partial-year limits are your CPA's call; the meter uses the full-year limit." Over the limit, the meter shows an "Over by" chip, and it's counted in the Dashboard's Data hygiene tile. A missing limit shows "Limit not configured. Check Taxes ▸ Tax Figures."</p>
+
+<figure class="shot" id="fig-health-hsa"><img src="images/health-hsa.png" alt="The HSA tab: the year&#x27;s tier and contributions." loading="lazy"><figcaption>The HSA tab: the year's tier and contributions.</figcaption></figure>
+
+<h2 id="fields">Fields<a class="anchor" href="#fields" aria-label="Link to this section">¶</a></h2>
+<h3 id="premium-fields">Premium<a class="anchor" href="#premium-fields" aria-label="Link to this section">¶</a></h3>
+<dl class="fields">
+  <dt>Coverage month</dt><dd>The month the premium pays for; it counts toward that month's tax year. Required. A month in another year warns ("This covers a month in 2027, not the selected tax year (2026).").</dd>
+  <dt>Date paid</dt><dd>Required. A future date warns.</dd>
+  <dt>Carrier</dt><dd>Optional. A second premium for the same month and carrier warns: "Possible duplicate: another premium for the same month and carrier."</dd>
+  <dt>Amount</dt><dd>Required, more than $0.00.</dd>
+  <dt>Paid from</dt><dd>The account, or None.</dd>
+  <dt>Notes</dt><dd>Optional. Premiums only.</dd>
+</dl>
+<h3 id="hsa-fields">HSA contribution<a class="anchor" href="#hsa-fields" aria-label="Link to this section">¶</a></h3>
+<dl class="fields">
+  <dt>Date</dt><dd>Required. A future date warns, and so does a date before the tax year it counts for.</dd>
+  <dt>Tax year</dt><dd>Required. A year other than the header's warns, with a <b class="ui">Switch to</b> button.</dd>
+  <dt>Source</dt><dd>Personal or Employer. Required.</dd>
+  <dt>Amount</dt><dd>Required, more than $0.00.</dd>
+  <dt>Notes</dt><dd>Optional.</dd>
+</dl>
+
+<h2 id="if-something-looks-wrong">If something looks wrong<a class="anchor" href="#if-something-looks-wrong" aria-label="Link to this section">¶</a></h2>
+<dl class="fields">
+  <dt>There's no HSA tab</dt><dd>Turn on <b class="ui">HSA-eligible</b> in <span class="menu">Settings ▸ General</span>.</dd>
+  <dt>A month shows as a gap</dt><dd>Record that month's premium, or check whether a premium was entered under the wrong coverage month.</dd>
+  <dt>A premium disappeared after saving</dt><dd>Its coverage month is in another year. The Coverage month warning offers <b class="ui">Switch to …</b> for that year; or choose the year in the header.</dd>
+  <dt>"Coverage tier not set."</dt><dd>On the HSA tab, choose Self-only or Family for the year.</dd>
+  <dt>"Limit not configured"</dt><dd>The year's HSA limit isn't in <span class="menu">Taxes ▸ Tax Figures</span> yet.</dd>
+  <dt>No catch-up in the HSA limit</dt><dd>Set your birth year in <span class="menu">Settings ▸ General</span>; the catch-up starts at 55.</dd>
+</dl></article><nav class="pager" aria-label="Previous and next"><a class="prev" href="retirement.html"><span class="dir">Previous</span>Retirement</a><a class="next" href="supervision.html"><span class="dir">Next</span>Supervision</a></nav></main>
+<footer>Fathom Practice organizes your figures for you and your tax preparer. It isn't tax, legal, or financial advice. © 2026 Christopher Austin</footer>
+</div>
+</body>
+</html>

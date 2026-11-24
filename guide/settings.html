@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings reference · Fathom Practice Guide</title>
+<meta name="description" content="Every setting on the General, Backups, Set-asides, and Imports tabs, what it does, and where it&#x27;s explained.">
+<style>
+:root { --ink:#000; --paper:#FFF5E0; --surface:#FFF; --yellow:#FFD84D; --graphite:#484848;
+  --pink:#FF8FAB; --orange:#FFB35C; --green:#7ED957; --cyan:#6FD0E0; --purple:#B79CFF; --hint:#4B3BD6; }
+* { box-sizing: border-box; }
+html { scroll-padding-top: 16px; }
+body { margin:0; background:var(--paper); color:var(--ink);
+  font: 500 17px/1.6 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
+a { color: var(--ink); text-decoration-thickness: 2px; text-underline-offset: 2px; }
+a:hover { background: var(--yellow); }
+.skip { position:absolute; left:-999px; }
+.skip:focus { left:16px; top:16px; background:var(--yellow); padding:6px 10px; border:2px solid var(--ink); z-index:2; }
+.site { display:grid; grid-template-columns: 290px minmax(0, 1fr); gap: 32px; max-width: 1240px; margin: 0 auto; padding: 32px 20px 64px; }
+.masthead { grid-column: 1 / -1; background: var(--yellow); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink);
+  padding: 14px 20px; display:flex; flex-wrap:wrap; align-items: baseline; gap: 6px 18px; }
+.masthead .name { font-size: 24px; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; text-decoration: none; }
+.masthead .name:hover { background: none; }
+.masthead .sub { color: var(--graphite); font-weight: 600; }
+.masthead nav { margin-left: auto; font-size: 15px; font-weight: 700; }
+.masthead nav a { margin-left: 14px; }
+.toc { align-self: start; position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto;
+  background: var(--surface); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); padding: 14px 16px; font-size: 15px; }
+.toc summary { font-weight: 900; letter-spacing: 1.2px; text-transform: uppercase; font-size: 14px; cursor: pointer; }
+.toc h2 { font-size: 12px; letter-spacing: 1.3px; text-transform: uppercase; color: var(--graphite); margin: 14px 0 4px; }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc li { margin: 2px 0; }
+.toc a { text-decoration: none; display:block; padding: 2px 6px; border: 2px solid transparent; }
+.toc a[aria-current="page"] { background: var(--yellow); border-color: var(--ink); font-weight: 800; }
+.toc .num { display:inline-block; min-width: 1.6em; color: var(--graphite); font-variant-numeric: tabular-nums; }
+main { min-width: 0; }
+article { background: var(--surface); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); padding: 28px 36px 36px; }
+h1 { font-size: 34px; line-height: 1.15; font-weight: 900; margin: 0 0 6px; }
+.kicker { font-size: 13px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; color: var(--graphite); margin: 0 0 4px; }
+.lede { font-size: 19px; color: var(--ink); margin: 10px 0 18px; }
+h2 { font-size: 23px; font-weight: 900; margin: 36px 0 8px; padding-top: 14px; border-top: 3px solid var(--ink); }
+h3 { font-size: 18px; font-weight: 800; margin: 24px 0 6px; }
+h2 a.anchor, h3 a.anchor { text-decoration: none; color: var(--graphite); margin-left: 6px; font-weight: 600; opacity: 0; }
+h2:hover a.anchor, h3:hover a.anchor { opacity: 1; }
+.sections { background: var(--paper); border: 2px solid var(--ink); padding: 10px 16px; margin: 16px 0 8px; font-size: 15px; }
+.sections strong { font-size: 12px; letter-spacing: 1.3px; text-transform: uppercase; }
+.sections ul { margin: 6px 0 0; padding-left: 20px; columns: 2; column-gap: 28px; }
+ol.steps { counter-reset: step; list-style: none; padding-left: 0; }
+ol.steps > li { counter-increment: step; position: relative; padding-left: 44px; margin: 10px 0; }
+ol.steps > li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px;
+  background: var(--yellow); border: 2px solid var(--ink); font-weight: 900; text-align: center; line-height: 26px; }
+.result { display: block; color: var(--graphite); font-size: 16px; margin-top: 2px; }
+b.ui { font-weight: 800; }
+.menu { font-weight: 800; white-space: nowrap; }
+kbd { font: 700 14px/1 ui-monospace, "SF Mono", Menlo, monospace; background: var(--surface); border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink); padding: 2px 6px; white-space: nowrap; }
+code { font: 600 15px ui-monospace, "SF Mono", Menlo, monospace; background: var(--paper); border: 1.5px solid var(--ink); padding: 1px 5px; }
+aside { border: 3px solid var(--ink); padding: 12px 18px; margin: 20px 0; box-shadow: 4px 4px 0 var(--ink); }
+aside h3 { margin: 0 0 6px; font-size: 15px; letter-spacing: 1px; text-transform: uppercase; }
+aside p:last-child, aside ul:last-child { margin-bottom: 0; }
+aside.plain { background: #E6F7FA; }
+aside.cpa { background: #F0EAFF; }
+aside.privacy { background: #FFE6EE; }
+aside.note { background: var(--paper); box-shadow: none; border-width: 2px; }
+dl.fields { margin: 12px 0; }
+dl.fields dt { font-weight: 800; margin-top: 12px; }
+dl.fields dd { margin: 2px 0 0 0; padding-left: 16px; border-left: 3px solid var(--yellow); }
+table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 16px; }
+th { background: var(--ink); color: #fff; text-align: left; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; padding: 8px 10px; }
+td { border-bottom: 1.5px solid var(--ink); padding: 8px 10px; vertical-align: top; }
+tr:nth-child(even) td { background: var(--paper); }
+figure.shot { margin: 22px 0; }
+figure.shot img { max-width: 100%; max-height: 640px; width: auto; height: auto; border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); background: var(--paper); display:block; }
+figure.shot .missing { border: 3px dashed var(--graphite); padding: 18px; color: var(--graphite); font-size: 14px; background: var(--paper); }
+figcaption { font-size: 15px; color: var(--graphite); margin-top: 10px; }
+.pager { display: flex; justify-content: space-between; gap: 16px; margin-top: 28px; }
+.pager a { flex: 1; background: var(--surface); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); padding: 10px 14px; text-decoration: none; font-weight: 800; }
+.pager a:hover { background: var(--yellow); }
+.pager .dir { display:block; font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--graphite); font-weight: 700; }
+.pager .next { text-align: right; }
+.contents-part { margin: 26px 0 6px; font-size: 13px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--graphite); border: 0; padding: 0; }
+.contents li { margin: 10px 0; }
+.contents a { font-weight: 800; }
+.contents .summary { display:block; color: var(--graphite); font-size: 15px; }
+.start { display:inline-block; background: var(--yellow); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink);
+  padding: 8px 16px; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; text-decoration: none; }
+footer { grid-column: 1 / -1; color: var(--graphite); font-size: 14px; }
+.chapter + .chapter { margin-top: 40px; }
+@media (max-width: 960px) {
+  .site { grid-template-columns: 1fr; gap: 20px; padding-top: 16px; }
+  /* On a narrow screen the chapter comes first and the contents after it. */
+  .masthead { order: 1; } main { order: 2; } .site > nav { order: 3; } footer { order: 4; }
+  .masthead nav { margin-left: 0; } .masthead nav a { margin: 0 14px 0 0; }
+  .toc { position: static; max-height: none; }
+  article { padding: 20px 18px 26px; }
+  .sections ul { columns: 1; }
+}
+@page { size: letter; margin: 0.6in 0.65in; }
+@media print {
+  body { background: #fff; font-size: 11pt; }
+  .print-contents { break-after: page; }
+  .site { display: block; padding: 0; max-width: none; }
+  .toc, .pager, .masthead nav, .skip, h2 a.anchor, h3 a.anchor { display: none; }
+  .masthead, article, aside, figure.shot img, .pager a, kbd { box-shadow: none; }
+  article { border: 0; padding: 0; }
+  .chapter { break-before: page; }
+  a { text-decoration: none; }
+  figure, aside, table { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the guide</a>
+<div class="site">
+<header class="masthead"><a class="name" href="index.html">Fathom Practice Guide</a><span class="sub">The user guide for Fathom Practice 1.0</span>
+<nav><a href="../index.html">Support</a><a href="../privacy.html">Privacy</a></nav></header>
+<nav aria-label="Guide contents"><details class="toc" open><summary>Contents</summary><ol><li><a href="index.html">Guide home</a></li><li><a href="all.html">The whole guide on one page</a></li></ol><h2>Start here</h2><ol><li><a href="welcome.html"><span class="num">1</span>Welcome</a></li><li><a href="getting-started.html"><span class="num">2</span>Getting Started</a></li><li><a href="working-in-fathom.html"><span class="num">3</span>Working in Fathom</a></li></ol><h2>Money</h2><ol><li><a href="income.html"><span class="num">4</span>Income</a></li><li><a href="expenses.html"><span class="num">5</span>Expenses</a></li><li><a href="mileage.html"><span class="num">6</span>Mileage</a></li><li><a href="importing.html"><span class="num">7</span>Importing from your bank</a></li></ol><h2>Taxes and planning</h2><ol><li><a href="taxes.html"><span class="num">8</span>Taxes</a></li><li><a href="set-asides.html"><span class="num">9</span>Set-asides</a></li><li><a href="retirement.html"><span class="num">10</span>Retirement</a></li><li><a href="health.html"><span class="num">11</span>Health</a></li></ol><h2>Your practice</h2><ol><li><a href="supervision.html"><span class="num">12</span>Supervision</a></li><li><a href="licenses-ce.html"><span class="num">13</span>Licenses &amp; CE</a></li><li><a href="resources.html"><span class="num">14</span>Therapy Resources</a></li></ol><h2>Seeing where you stand</h2><ol><li><a href="dashboard.html"><span class="num">15</span>The Dashboard</a></li><li><a href="reports.html"><span class="num">16</span>Reports</a></li><li><a href="year-end.html"><span class="num">17</span>The year-end</a></li></ol><h2>Keeping your data safe</h2><ol><li><a href="backups.html"><span class="num">18</span>Backups, restoring, and moving to a new Mac</a></li><li><a href="privacy-app-lock.html"><span class="num">19</span>Privacy, security, and app lock</a></li><li><a href="settings.html" aria-current="page"><span class="num">20</span>Settings reference</a></li></ol><h2>Appendices</h2><ol><li><a href="shortcuts.html"><span class="num">A</span>Keyboard shortcuts</a></li><li><a href="glossary.html"><span class="num">B</span>Glossary</a></li><li><a href="cpa-questions.html"><span class="num">C</span>Questions to bring to your CPA</a></li><li><a href="troubleshooting.html"><span class="num">D</span>Troubleshooting and known limitations</a></li><li><a href="help.html"><span class="num">E</span>Getting help</a></li></ol></details></nav>
+<main id="content"><article><p class="kicker">Chapter 20 · Keeping your data safe</p><h1>Settings reference</h1><p class="lede">Fathom's Settings window holds the few choices that apply to the whole app: facts about you, backups and your recovery key, your set-aside rates, and the history of your bank imports. This chapter lists every setting in one place, with what it does, how it starts out, and the chapter that explains it in full.</p><nav class="sections" aria-label="In this chapter"><strong>In this chapter</strong><ul><li><a href="#open-settings">Open Settings</a></li><li><a href="#general">General</a></li><li><a href="#backups">Backups</a></li><li><a href="#set-asides">Set-asides</a></li><li><a href="#imports">Imports</a></li><li><a href="#what-travels">Which settings travel with your data</a></li><li><a href="#if-something-looks-wrong">If something looks wrong</a></li></ul></nav>
+
+<h2 id="open-settings">Open Settings<a class="anchor" href="#open-settings" aria-label="Link to this section">¶</a></h2>
+<ol class="steps">
+  <li>Choose <span class="menu">Fathom ▸ Settings…</span>, or press <kbd>⌘,</kbd>. <span class="result">The Settings window opens on the tab you used last.</span></li>
+  <li>Click a tab at the top: <b class="ui">General</b>, <b class="ui">Backups</b>, <b class="ui">Set-asides</b>, or <b class="ui">Imports</b>.</li>
+</ol>
+<p>Some buttons elsewhere open Settings for you: <b class="ui">Show Details</b> on the Dashboard's backup banner opens the Backups tab; <b class="ui">Open Settings…</b> on Retirement (shown when <b class="ui">Catch-up limits are left out until your birth year is set.</b>) opens General; <b class="ui">Backup Settings…</b> in the backup chip's popover opens Backups; and <b class="ui">Rates…</b> and <b class="ui">Set Rate…</b> on Set-asides open Set-asides.</p>
+<p>Settings changes save as you make them; there's no Save button for the window. Until Fathom has opened your data, the window says <b class="ui">Settings are available once Fathom is unlocked.</b></p>
+
+<h2 id="general">General<a class="anchor" href="#general" aria-label="Link to this section">¶</a></h2>
+<p>Three panels: <b class="ui">You</b>, <b class="ui">Statements</b>, and <b class="ui">App lock</b>. First-time setup is in <a href="getting-started.html#tell-fathom-about-you">Getting Started ▸ Tell Fathom about you</a>.</p>
+<figure class="shot" id="fig-settings-general"><img src="images/settings-general.png" alt="Settings ▸ General." loading="lazy"><figcaption>Settings ▸ General.</figcaption></figure>
+
+<h3 id="general-you">You<a class="anchor" href="#general-you" aria-label="Link to this section">¶</a></h3>
+<dl class="fields">
+  <dt>Birth year</dt>
+  <dd>Your four-digit birth year, such as <code>1979</code>. Used for age-based limits, such as retirement catch-up contributions (<a href="retirement.html">Retirement</a>). Empty at first; it's optional, but until it's set, Retirement leaves catch-up limits out. Saves when you press <kbd>↩</kbd> or leave the field. <b class="ui">Enter a four-digit year, like 1980.</b> or <b class="ui">Enter a year from 1900 to 2026.</b> means it can't be saved yet; <b class="ui">That makes you 12 this year. Check the year.</b> is only a warning.</dd>
+  <dt>Health plan: HSA-eligible</dt>
+  <dd>Turns on HSA tracking in Health: the HSA tab and its limit (<a href="health.html">Health</a>). Off at first. Saves as soon as you tick or untick it. It's one switch for the whole year, as the hint says.</dd>
+</dl>
+
+<h3 id="general-statements">Statements<a class="anchor" href="#general-statements" aria-label="Link to this section">¶</a></h3>
+<dl class="fields">
+  <dt>Your name</dt>
+  <dd>The name printed at the top of supervisee statements (<span class="menu">Reports ▸ Supervisee Statement</span>), such as <code>Morgan Hale, LPC-S</code>. Optional and empty at first. Saves when you press <kbd>↩</kbd> or leave the field. See <a href="supervision.html">Supervision</a> and <a href="reports.html">Reports</a>.</dd>
+</dl>
+
+<h3 id="general-app-lock">App lock<a class="anchor" href="#general-app-lock" aria-label="Link to this section">¶</a></h3>
+<dl class="fields">
+  <dt>Require Touch ID or your Mac password</dt>
+  <dd>Locks Fathom when it opens, when your Mac sleeps or its screen locks, and after the idle time below; unlocking uses Touch ID, an Apple Watch, or your Mac's login password. Off at first. Turning it on or off asks you to confirm first. Dimmed if your Mac has no login password. See <a href="privacy-app-lock.html#turn-on-app-lock">Privacy, security, and app lock</a>.</dd>
+  <dt>Lock after</dt>
+  <dd>How long your Mac can go without keyboard or mouse use before Fathom locks: <b class="ui">1 minute</b>, <b class="ui">5 minutes</b>, <b class="ui">15 minutes</b>, <b class="ui">30 minutes</b>, or <b class="ui">Never</b>. Starts at 15 minutes. Dimmed while app lock is off.</dd>
+</dl>
+
+<h2 id="backups">Backups<a class="anchor" href="#backups" aria-label="Link to this section">¶</a></h2>
+<p>Four panels: <b class="ui">Backup folders</b>, <b class="ui">Status</b>, <b class="ui">Recovery key</b>, and <b class="ui">Restore</b>. Everything here is explained in <a href="backups.html">Backups, restoring, and moving to a new Mac</a>; first-time setup is in <a href="getting-started.html#set-up-backups">Getting Started ▸ Set up backups</a>.</p>
+
+<h3 id="backups-folders">Backup folders<a class="anchor" href="#backups-folders" aria-label="Link to this section">¶</a></h3>
+<dl class="fields">
+  <dt>Backups go to</dt>
+  <dd>The folder Fathom backs up to, ideally on a network drive or external disk, used only by this Mac. None at first, which means backups are off (<b class="ui">Not chosen. Backups are off until you choose one.</b>). Buttons: <b class="ui">Choose…</b> (or <b class="ui">Change…</b>), <b class="ui">Show in Finder</b>, and <b class="ui">Remove</b>, which forgets the folder without deleting its backups. See <a href="backups.html#choose-a-backup-folder">Choose a backup folder</a>.</dd>
+  <dt>Second copy</dt>
+  <dd>An optional second folder, such as one in iCloud Drive, that receives a copy of each backup. None at first. <b class="ui">Also copy each backup here</b> turns copying on or off; it turns on when you choose a folder and is dimmed until there is one. See <a href="backups.html#add-a-second-copy">Add a second copy</a>.</dd>
+</dl>
+<p>The hint under the folders reads <b class="ui">Backs up on the day's first unlock, when you quit after changes, and with Back Up Now. Use a folder only this Mac backs up to.</b> Hold the pointer over the ⓘ beside it for which backups are kept (<a href="backups.html#which-backups-are-kept">Which backups are kept</a>).</p>
+
+<h3 id="backups-status">Status<a class="anchor" href="#backups-status" aria-label="Link to this section">¶</a></h3>
+<p>The current backup status as a chip and a sentence, <b class="ui">Back Up Now</b>, and the last eight backups under <b class="ui">RECENT BACKUPS, NEWEST FIRST</b>. Nothing to set. See <a href="backups.html#check-your-backups">Check that backups are working</a>.</p>
+
+<h3 id="backups-recovery-key">Recovery key<a class="anchor" href="#backups-recovery-key" aria-label="Link to this section">¶</a></h3>
+<p><b class="ui">Unlocks your data and your backups on another Mac.</b> <b class="ui">Test…</b> checks a key you paste against this Mac's key and your newest backup; <b class="ui">Show…</b> displays the key after Touch ID or your password. See <a href="backups.html#test-your-recovery-key">Test your recovery key</a> and <a href="privacy-app-lock.html#your-recovery-key">Your recovery key</a>.</p>
+
+<h3 id="backups-restore">Restore<a class="anchor" href="#backups-restore" aria-label="Link to this section">¶</a></h3>
+<p><b class="ui">Replace your data with a backup. The current database is kept, not deleted.</b> <b class="ui">Restore from Backup…</b> starts a restore. See <a href="backups.html#restore-a-backup">Restore a backup</a>.</p>
+
+<h2 id="set-asides">Set-asides<a class="anchor" href="#set-asides" aria-label="Link to this section">¶</a></h2>
+<p>The percentages of each payout's net that Fathom suggests setting aside for taxes, retirement, and health. A new database has no rates, and Fathom never treats a missing rate as 0%: a payout shows <b class="ui">Rate not set</b> for that bucket until you add one. The ideas and the rest of the screen are in <a href="set-asides.html">Set-asides</a>; first-time setup is in <a href="getting-started.html#set-your-set-aside-rates">Getting Started ▸ Set your set-aside rates</a>.</p>
+<figure class="shot" id="fig-settings-set-asides"><img src="images/settings-set-asides.png" alt="Settings ▸ Set-asides." loading="lazy"><figcaption>Settings ▸ Set-asides.</figcaption></figure>
+<dl class="fields">
+  <dt>Taxes, Retirement, Health, Total today</dt>
+  <dd>The cards at the top: each bucket's rate in effect today (or a <b class="ui">Not set</b> chip), and the three added up. The three can never add up to more than 100%; whatever's left is your operating money.</dd>
+  <dt>Bucket</dt>
+  <dd>Choose <b class="ui">Taxes</b>, <b class="ui">Retirement</b>, or <b class="ui">Health</b> to list that bucket's rates, newest first, with <b class="ui">From</b>, <b class="ui">To</b> (<b class="ui">Open-ended</b> when it has no end), <b class="ui">Rate</b>, and <b class="ui">Note</b>.</dd>
+  <dt>Add Rate…</dt>
+  <dd>Adds a rate for the chosen bucket: <b class="ui">From</b>, <b class="ui">To</b> (blank for no end date), <b class="ui">Rate</b> (such as <code>25%</code>), and an optional <b class="ui">Note</b>, such as <code>CPA advice, Nov 2026</code>. <b class="ui">SAVE</b> (<kbd>⌘↩</kbd>) adds it. A rate can't overlap another rate for the same bucket.</dd>
+  <dt>New Rate From…</dt>
+  <dd>Changes a rate from a date: ends the selected rate the day before the date you choose and starts a new rate from that date, so earlier payouts keep the old rate. <b class="ui">ADD RATE</b> saves it.</dd>
+  <dt>Edit…</dt>
+  <dd>Changes the selected rate's dates, percentage, or note. Double-clicking a row does the same.</dd>
+  <dt>Delete</dt>
+  <dd>Removes the selected rate. <kbd>⌘Z</kbd> brings it back, as it undoes any change on this tab.</dd>
+</dl>
+<aside class="cpa">
+  <h3 id="cpa-rates">Ask your CPA<a class="anchor" href="#cpa-rates" aria-label="Link to this section">¶</a></h3>
+  <p>Which percentages to use. Fathom applies the rates you enter; it doesn't decide them. A rate's <b class="ui">Note</b> is a good place to record where it came from.</p>
+</aside>
+
+<h2 id="imports">Imports<a class="anchor" href="#imports" aria-label="Link to this section">¶</a></h2>
+<p>Every bank or card file you've imported, newest first, with a way to take an import back out. Importing itself is in <a href="importing.html">Importing from your bank</a>.</p>
+<dl class="fields">
+  <dt>Imported</dt>
+  <dd>The date of the import.</dd>
+  <dt>Account</dt>
+  <dd>The account the file was imported into, with the saved column layout it used underneath.</dd>
+  <dt>Records</dt>
+  <dd>How many expenses and income records it created.</dd>
+  <dt>Status</dt>
+  <dd><b class="ui">Imported</b>, or <b class="ui">Undone</b> with the date it was undone. An undone import stays in the list, so importing the same file again still warns you.</dd>
+  <dt>Totals line</dt>
+  <dd>Select an import to see its totals: the amount in expenses, the amount in income, and how many rows were skipped.</dd>
+  <dt>Undo Import…</dt>
+  <dd>Removes every record the selected import created, receipts included. If you've edited any of them since, Fathom first lists them (<b class="ui">Some imported records were changed</b>) and asks before going ahead with <b class="ui">UNDO IMPORT</b>. <kbd>⌘Z</kbd> puts the import back. Fathom keeps no copy of the files you import.</dd>
+</dl>
+<p>With no imports yet, the list says <b class="ui">No imports</b> and points to <span class="menu">File ▸ Import CSV…</span>.</p>
+
+<h2 id="what-travels">Which settings travel with your data<a class="anchor" href="#what-travels" aria-label="Link to this section">¶</a></h2>
+<p>Some settings are stored with your data, and some belong to this Mac. It matters when you restore a backup or move to a new Mac (<a href="backups.html#move-to-a-new-mac">Move to a new Mac</a>).</p>
+<table>
+  <thead>
+    <tr><th>Setting</th><th>Stored</th><th>After a restore or on a new Mac</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Birth year, HSA-eligible, Your name</td><td>With your data</td><td>Come back with the backup.</td></tr>
+    <tr><td>Set-aside rates</td><td>With your data</td><td>Come back with the backup.</td></tr>
+    <tr><td>Import history</td><td>With your data</td><td>Comes back with the backup.</td></tr>
+    <tr><td>Backup folder and second copy</td><td>On this Mac</td><td>Unchanged by a restore; chosen again on a new Mac.</td></tr>
+    <tr><td>App lock and Lock after</td><td>On this Mac</td><td>Unchanged by a restore; turned on again on a new Mac.</td></tr>
+    <tr><td>Recent backups</td><td>On this Mac</td><td>Unchanged by a restore; starts empty on a new Mac.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="if-something-looks-wrong">If something looks wrong<a class="anchor" href="#if-something-looks-wrong" aria-label="Link to this section">¶</a></h2>
+<ul>
+  <li><strong>The Settings window shows the wrong tab.</strong> Opened with <kbd>⌘,</kbd>, it shows the tab you used last; click the one you want.</li>
+  <li><strong>The birth year won't save.</strong> Type all four digits, from 1900 up to this year, and press <kbd>↩</kbd>.</li>
+  <li><strong>A new rate won't save.</strong> Read the message under the field: usually the dates overlap another rate for that bucket, or the three rates would pass 100% (<b class="ui">The three rates would add up to …. They can't pass 100%.</b>). Use <b class="ui">New Rate From…</b> to change a rate from a date rather than adding an overlapping one.</li>
+  <li><strong>Undo Import… is dimmed.</strong> Select an import first; an import already undone can't be undone again.</li>
+  <li><strong>Settings says it's available once Fathom is unlocked.</strong> Finish the screen in the main window first (the recovery key or a restore), then reopen Settings.</li>
+</ul></article><nav class="pager" aria-label="Previous and next"><a class="prev" href="privacy-app-lock.html"><span class="dir">Previous</span>Privacy, security, and app lock</a><a class="next" href="shortcuts.html"><span class="dir">Next</span>Keyboard shortcuts</a></nav></main>
+<footer>Fathom Practice organizes your figures for you and your tax preparer. It isn't tax, legal, or financial advice. © 2026 Christopher Austin</footer>
+</div>
+</body>
+</html>

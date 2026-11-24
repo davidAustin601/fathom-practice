@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Dashboard · Fathom Practice Guide</title>
+<meta name="description" content="See what needs attention today, where the year stands, and jump straight to the records behind it.">
+<style>
+:root { --ink:#000; --paper:#FFF5E0; --surface:#FFF; --yellow:#FFD84D; --graphite:#484848;
+  --pink:#FF8FAB; --orange:#FFB35C; --green:#7ED957; --cyan:#6FD0E0; --purple:#B79CFF; --hint:#4B3BD6; }
+* { box-sizing: border-box; }
+html { scroll-padding-top: 16px; }
+body { margin:0; background:var(--paper); color:var(--ink);
+  font: 500 17px/1.6 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
+a { color: var(--ink); text-decoration-thickness: 2px; text-underline-offset: 2px; }
+a:hover { background: var(--yellow); }
+.skip { position:absolute; left:-999px; }
+.skip:focus { left:16px; top:16px; background:var(--yellow); padding:6px 10px; border:2px solid var(--ink); z-index:2; }
+.site { display:grid; grid-template-columns: 290px minmax(0, 1fr); gap: 32px; max-width: 1240px; margin: 0 auto; padding: 32px 20px 64px; }
+.masthead { grid-column: 1 / -1; background: var(--yellow); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink);
+  padding: 14px 20px; display:flex; flex-wrap:wrap; align-items: baseline; gap: 6px 18px; }
+.masthead .name { font-size: 24px; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; text-decoration: none; }
+.masthead .name:hover { background: none; }
+.masthead .sub { color: var(--graphite); font-weight: 600; }
+.masthead nav { margin-left: auto; font-size: 15px; font-weight: 700; }
+.masthead nav a { margin-left: 14px; }
+.toc { align-self: start; position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto;
+  background: var(--surface); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); padding: 14px 16px; font-size: 15px; }
+.toc summary { font-weight: 900; letter-spacing: 1.2px; text-transform: uppercase; font-size: 14px; cursor: pointer; }
+.toc h2 { font-size: 12px; letter-spacing: 1.3px; text-transform: uppercase; color: var(--graphite); margin: 14px 0 4px; }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc li { margin: 2px 0; }
+.toc a { text-decoration: none; display:block; padding: 2px 6px; border: 2px solid transparent; }
+.toc a[aria-current="page"] { background: var(--yellow); border-color: var(--ink); font-weight: 800; }
+.toc .num { display:inline-block; min-width: 1.6em; color: var(--graphite); font-variant-numeric: tabular-nums; }
+main { min-width: 0; }
+article { background: var(--surface); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); padding: 28px 36px 36px; }
+h1 { font-size: 34px; line-height: 1.15; font-weight: 900; margin: 0 0 6px; }
+.kicker { font-size: 13px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; color: var(--graphite); margin: 0 0 4px; }
+.lede { font-size: 19px; color: var(--ink); margin: 10px 0 18px; }
+h2 { font-size: 23px; font-weight: 900; margin: 36px 0 8px; padding-top: 14px; border-top: 3px solid var(--ink); }
+h3 { font-size: 18px; font-weight: 800; margin: 24px 0 6px; }
+h2 a.anchor, h3 a.anchor { text-decoration: none; color: var(--graphite); margin-left: 6px; font-weight: 600; opacity: 0; }
+h2:hover a.anchor, h3:hover a.anchor { opacity: 1; }
+.sections { background: var(--paper); border: 2px solid var(--ink); padding: 10px 16px; margin: 16px 0 8px; font-size: 15px; }
+.sections strong { font-size: 12px; letter-spacing: 1.3px; text-transform: uppercase; }
+.sections ul { margin: 6px 0 0; padding-left: 20px; columns: 2; column-gap: 28px; }
+ol.steps { counter-reset: step; list-style: none; padding-left: 0; }
+ol.steps > li { counter-increment: step; position: relative; padding-left: 44px; margin: 10px 0; }
+ol.steps > li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px;
+  background: var(--yellow); border: 2px solid var(--ink); font-weight: 900; text-align: center; line-height: 26px; }
+.result { display: block; color: var(--graphite); font-size: 16px; margin-top: 2px; }
+b.ui { font-weight: 800; }
+.menu { font-weight: 800; white-space: nowrap; }
+kbd { font: 700 14px/1 ui-monospace, "SF Mono", Menlo, monospace; background: var(--surface); border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink); padding: 2px 6px; white-space: nowrap; }
+code { font: 600 15px ui-monospace, "SF Mono", Menlo, monospace; background: var(--paper); border: 1.5px solid var(--ink); padding: 1px 5px; }
+aside { border: 3px solid var(--ink); padding: 12px 18px; margin: 20px 0; box-shadow: 4px 4px 0 var(--ink); }
+aside h3 { margin: 0 0 6px; font-size: 15px; letter-spacing: 1px; text-transform: uppercase; }
+aside p:last-child, aside ul:last-child { margin-bottom: 0; }
+aside.plain { background: #E6F7FA; }
+aside.cpa { background: #F0EAFF; }
+aside.privacy { background: #FFE6EE; }
+aside.note { background: var(--paper); box-shadow: none; border-width: 2px; }
+dl.fields { margin: 12px 0; }
+dl.fields dt { font-weight: 800; margin-top: 12px; }
+dl.fields dd { margin: 2px 0 0 0; padding-left: 16px; border-left: 3px solid var(--yellow); }
+table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 16px; }
+th { background: var(--ink); color: #fff; text-align: left; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; padding: 8px 10px; }
+td { border-bottom: 1.5px solid var(--ink); padding: 8px 10px; vertical-align: top; }
+tr:nth-child(even) td { background: var(--paper); }
+figure.shot { margin: 22px 0; }
+figure.shot img { max-width: 100%; max-height: 640px; width: auto; height: auto; border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); background: var(--paper); display:block; }
+figure.shot .missing { border: 3px dashed var(--graphite); padding: 18px; color: var(--graphite); font-size: 14px; background: var(--paper); }
+figcaption { font-size: 15px; color: var(--graphite); margin-top: 10px; }
+.pager { display: flex; justify-content: space-between; gap: 16px; margin-top: 28px; }
+.pager a { flex: 1; background: var(--surface); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); padding: 10px 14px; text-decoration: none; font-weight: 800; }
+.pager a:hover { background: var(--yellow); }
+.pager .dir { display:block; font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--graphite); font-weight: 700; }
+.pager .next { text-align: right; }
+.contents-part { margin: 26px 0 6px; font-size: 13px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--graphite); border: 0; padding: 0; }
+.contents li { margin: 10px 0; }
+.contents a { font-weight: 800; }
+.contents .summary { display:block; color: var(--graphite); font-size: 15px; }
+.start { display:inline-block; background: var(--yellow); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink);
+  padding: 8px 16px; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; text-decoration: none; }
+footer { grid-column: 1 / -1; color: var(--graphite); font-size: 14px; }
+.chapter + .chapter { margin-top: 40px; }
+@media (max-width: 960px) {
+  .site { grid-template-columns: 1fr; gap: 20px; padding-top: 16px; }
+  /* On a narrow screen the chapter comes first and the contents after it. */
+  .masthead { order: 1; } main { order: 2; } .site > nav { order: 3; } footer { order: 4; }
+  .masthead nav { margin-left: 0; } .masthead nav a { margin: 0 14px 0 0; }
+  .toc { position: static; max-height: none; }
+  article { padding: 20px 18px 26px; }
+  .sections ul { columns: 1; }
+}
+@page { size: letter; margin: 0.6in 0.65in; }
+@media print {
+  body { background: #fff; font-size: 11pt; }
+  .print-contents { break-after: page; }
+  .site { display: block; padding: 0; max-width: none; }
+  .toc, .pager, .masthead nav, .skip, h2 a.anchor, h3 a.anchor { display: none; }
+  .masthead, article, aside, figure.shot img, .pager a, kbd { box-shadow: none; }
+  article { border: 0; padding: 0; }
+  .chapter { break-before: page; }
+  a { text-decoration: none; }
+  figure, aside, table { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the guide</a>
+<div class="site">
+<header class="masthead"><a class="name" href="index.html">Fathom Practice Guide</a><span class="sub">The user guide for Fathom Practice 1.0</span>
+<nav><a href="../index.html">Support</a><a href="../privacy.html">Privacy</a></nav></header>
+<nav aria-label="Guide contents"><details class="toc" open><summary>Contents</summary><ol><li><a href="index.html">Guide home</a></li><li><a href="all.html">The whole guide on one page</a></li></ol><h2>Start here</h2><ol><li><a href="welcome.html"><span class="num">1</span>Welcome</a></li><li><a href="getting-started.html"><span class="num">2</span>Getting Started</a></li><li><a href="working-in-fathom.html"><span class="num">3</span>Working in Fathom</a></li></ol><h2>Money</h2><ol><li><a href="income.html"><span class="num">4</span>Income</a></li><li><a href="expenses.html"><span class="num">5</span>Expenses</a></li><li><a href="mileage.html"><span class="num">6</span>Mileage</a></li><li><a href="importing.html"><span class="num">7</span>Importing from your bank</a></li></ol><h2>Taxes and planning</h2><ol><li><a href="taxes.html"><span class="num">8</span>Taxes</a></li><li><a href="set-asides.html"><span class="num">9</span>Set-asides</a></li><li><a href="retirement.html"><span class="num">10</span>Retirement</a></li><li><a href="health.html"><span class="num">11</span>Health</a></li></ol><h2>Your practice</h2><ol><li><a href="supervision.html"><span class="num">12</span>Supervision</a></li><li><a href="licenses-ce.html"><span class="num">13</span>Licenses &amp; CE</a></li><li><a href="resources.html"><span class="num">14</span>Therapy Resources</a></li></ol><h2>Seeing where you stand</h2><ol><li><a href="dashboard.html" aria-current="page"><span class="num">15</span>The Dashboard</a></li><li><a href="reports.html"><span class="num">16</span>Reports</a></li><li><a href="year-end.html"><span class="num">17</span>The year-end</a></li></ol><h2>Keeping your data safe</h2><ol><li><a href="backups.html"><span class="num">18</span>Backups, restoring, and moving to a new Mac</a></li><li><a href="privacy-app-lock.html"><span class="num">19</span>Privacy, security, and app lock</a></li><li><a href="settings.html"><span class="num">20</span>Settings reference</a></li></ol><h2>Appendices</h2><ol><li><a href="shortcuts.html"><span class="num">A</span>Keyboard shortcuts</a></li><li><a href="glossary.html"><span class="num">B</span>Glossary</a></li><li><a href="cpa-questions.html"><span class="num">C</span>Questions to bring to your CPA</a></li><li><a href="troubleshooting.html"><span class="num">D</span>Troubleshooting and known limitations</a></li><li><a href="help.html"><span class="num">E</span>Getting help</a></li></ol></details></nav>
+<main id="content"><article><p class="kicker">Chapter 15 · Seeing where you stand</p><h1>The Dashboard</h1><p class="lede">The Dashboard is the first screen Fathom opens to. Across the top, banners tell you what needs doing now: an estimate coming due, a backup that hasn't run, odometer readings to record. Below them, tiles and a chart show where the selected tax year stands. Almost everything on it is a shortcut: click a chip, a row, or a month to go to the screen where you can deal with it.</p><nav class="sections" aria-label="In this chapter"><strong>In this chapter</strong><ul><li><a href="#before-you-start">Before you start</a></li><li><a href="#how-the-dashboard-is-laid-out">How the Dashboard is laid out</a></li><li><a href="#the-banners">The banners</a></li><li><a href="#record-a-payment-from-a-banner">Record a payment from a banner</a></li><li><a href="#snooze-an-estimate-reminder">Snooze an estimate reminder</a></li><li><a href="#next-estimate-tile">The Next estimate tile</a></li><li><a href="#set-asides-tile">The Set-asides tile</a></li><li><a href="#data-hygiene-tile">The Data hygiene tile</a></li><li><a href="#income-by-source-tile">The Income by source tile</a></li><li><a href="#monthly-chart">The monthly chart</a></li><li><a href="#sidebar-badges">The sidebar count badges</a></li><li><a href="#if-something-looks-wrong">If something looks wrong</a></li></ul></nav>
+
+<h2 id="before-you-start">Before you start<a class="anchor" href="#before-you-start" aria-label="Link to this section">¶</a></h2>
+<p>The Dashboard has nothing to set up of its own; it reads what you record everywhere else. It's most useful once you have:</p>
+<ul>
+  <li>a backup folder (<a href="backups.html">Backups, restoring, and moving to a new Mac</a>), so the backup banner goes away;</li>
+  <li>set-aside rates (<a href="set-asides.html">Set-asides</a>), so the Set-asides tile can show targets;</li>
+  <li>a few payouts, expenses, and trips, so the tiles and chart have something to show.</li>
+</ul>
+
+<h2 id="how-the-dashboard-is-laid-out">How the Dashboard is laid out<a class="anchor" href="#how-the-dashboard-is-laid-out" aria-label="Link to this section">¶</a></h2>
+<p>From top to bottom:</p>
+<ol>
+  <li><b>Banners</b>, when something needs attention. With nothing to report, there are none.</li>
+  <li>Two tiles side by side: <b class="ui">Next estimate</b> and <b class="ui">Set-asides</b>.</li>
+  <li>Two more: <b class="ui">Data hygiene</b> and <b class="ui">Income by source</b>.</li>
+  <li>The chart, <b class="ui">Monthly income and expenses</b>.</li>
+</ol>
+<p>The two halves follow different clocks:</p>
+<ul>
+  <li><b>Banners follow today.</b> They're about what's due now, so they don't change when you pick another year. In January, for example, the estimate banner still warns about last year's final estimate even with the new year selected.</li>
+  <li><b>Tiles, the chart, and Data hygiene follow the tax year</b> picked in the header (see <a href="working-in-fathom.html#the-tax-year">The tax year</a>). Pick 2025 and they show 2025.</li>
+</ul>
+<p>A tile with an arrow button at the end of its title strip opens its screen: the arrow on <b class="ui">Next estimate</b> opens Taxes ▸ Overview, and the arrow on <b class="ui">Set-asides</b> opens Set-asides.</p>
+
+<figure class="shot" id="fig-dashboard-overview"><img src="images/dashboard-overview.png" alt="The Dashboard for 2026: four tiles and the monthly chart." loading="lazy"><figcaption>The Dashboard for 2026: four tiles and the monthly chart.</figcaption></figure>
+
+<h2 id="the-banners">The banners<a class="anchor" href="#the-banners" aria-label="Link to this section">¶</a></h2>
+<p>A banner is a colored strip with a short message and one or two buttons. Orange means "worth doing soon"; pink means "overdue or broken." Banners appear in this order, and each one goes away by itself once its cause is dealt with.</p>
+
+<h3 id="estimate-due-banner">An estimate is due soon<a class="anchor" href="#estimate-due-banner" aria-label="Link to this section">¶</a></h3>
+<p>From 30 days before an estimated tax payment's due date, until you record a payment for it, an orange banner reads like this:</p>
+<p><b class="ui">Federal P4 2026 estimate is due <i>date</i>, in 12 days.</b> (or <b class="ui">…, today.</b> on the day itself)</p>
+<p>There's one banner for each federal or Mississippi (<b class="ui">MS</b>) period coming due. It has two buttons:</p>
+<ul>
+  <li><b class="ui">Record Payment</b> switches the header to that tax year, opens Taxes ▸ Payments, and starts a new estimate payment with the jurisdiction, tax year, and period already filled in. See <a href="#record-a-payment-from-a-banner">Record a payment from a banner</a>.</li>
+  <li><b class="ui">Snooze 7 Days</b> hides that one period's banner for a week. See <a href="#snooze-an-estimate-reminder">Snooze an estimate reminder</a>.</li>
+</ul>
+<p>The banner doesn't appear for a period that already has an estimate payment, for a period you've marked <b class="ui">No Payment Needed</b> on Taxes ▸ Overview, or for a period whose due date isn't in Taxes ▸ Tax Figures. Once a due date has passed, the banner stops; an unpaid period then shows as overdue on the <a href="#next-estimate-tile">Next estimate tile</a> and in the Taxes sidebar badge instead.</p>
+<aside class="note"><p>Due dates come from Taxes ▸ Tax Figures, not from Fathom's code, so they're always the ones for that year. Fathom doesn't say how much to pay; that amount comes from your CPA.</p></aside>
+
+<h3 id="backup-banner">Backups<a class="anchor" href="#backup-banner" aria-label="Link to this section">¶</a></h3>
+<p>Whenever the backup chip in the header isn't green, a matching banner explains why. Its text is one of:</p>
+<table>
+  <thead><tr><th>Banner text</th><th>Color</th><th>What it means</th></tr></thead>
+  <tbody>
+    <tr><td><b class="ui">Backups are off: no backup folder is chosen.</b></td><td>Pink</td><td>No backup folder has been chosen yet in Settings ▸ Backups.</td></tr>
+    <tr><td><b class="ui">No backup has been made yet.</b></td><td>Pink</td><td>A folder is chosen, but no backup has finished in it.</td></tr>
+    <tr><td><b class="ui">The last backup failed.</b></td><td>Pink</td><td>Fathom tried and couldn't write the backup.</td></tr>
+    <tr><td><b class="ui">No backup since <i>date and time</i>.</b></td><td>Orange</td><td>No backup has succeeded for three days or more.</td></tr>
+    <tr><td><b class="ui">The last backup was skipped: the folder wasn't reachable.</b></td><td>Orange</td><td>The folder (an external drive or a network folder, say) wasn't connected.</td></tr>
+    <tr><td><b class="ui">Backed up, but the second copy was skipped.</b></td><td>Orange</td><td>The main backup worked; the optional second copy couldn't be written.</td></tr>
+  </tbody>
+</table>
+<p>Its buttons: <b class="ui">Back Up Now</b> makes a backup right away (it's dimmed when Fathom can't back up yet, such as with no folder chosen), and <b class="ui">Show Details</b> opens Settings on the Backups tab, where <b>Recent backups</b> lists what happened. <a href="backups.html">Backups, restoring, and moving to a new Mac</a> explains each state and what to do.</p>
+
+<h3 id="tax-figures-banner">Tax figures not entered<a class="anchor" href="#tax-figures-banner" aria-label="Link to this section">¶</a></h3>
+<p>Fathom's tax calculations (the mileage deduction, the self-employment tax estimate, estimate due dates) use a year's tax figures. When some of a year's figures are missing, a banner says how many:</p>
+<ul>
+  <li><b>In December</b>, about next year (orange): <b class="ui">2027 tax figures: 4 of 27 not entered. They come in a Fathom update before January 1; keep Fathom up to date.</b></li>
+  <li><b>From January 1</b>, about the current year (pink): <b class="ui">2027 tax figures: 4 of 27 not entered. Mileage, SE tax, and estimates show “Unavailable” until they are. They come in a Fathom update.</b></li>
+</ul>
+<p>Figures the IRS and the state publish late in a year (the Q4 due dates and the filing deadline) only count as missing from December 1 of their own tax year, so they don't raise the banner months early.</p>
+<p><b class="ui">Open Tax Figures</b> switches the header to that year and opens Taxes ▸ Tax Figures, where you can see which figures are there. New figures normally arrive with Fathom updates from the Mac App Store and are added the next time Fathom opens, so updating Fathom is usually all it takes. The banner has no snooze; it goes away once every figure is in. <a href="taxes.html">Taxes</a> explains the Tax Figures tab.</p>
+
+<h3 id="form-1099-banner">1099s not entered (January 15 to April 15)<a class="anchor" href="#form-1099-banner" aria-label="Link to this section">¶</a></h3>
+<p>From January 15 through April 15, Fathom checks last year's income. For each income source that received money last year but has no 1099 entered, and isn't marked “No 1099 expected,” an orange banner names it:</p>
+<p><b class="ui">2026 1099s: none entered yet for Individual practice and Supervision. Add each form you receive, or mark a source “No 1099 expected.”</b></p>
+<p><b class="ui">Open 1099 Forms</b> switches the header to last year and opens Taxes ▸ Overview, where the 1099 forms panel is. The banner leaves once every source either has a form or is marked. <a href="year-end.html#reconcile-your-1099s">Reconcile your 1099s</a> walks through it.</p>
+
+<h3 id="odometer-banner">Odometer readings (December 15 to January 31)<a class="anchor" href="#odometer-banner" aria-label="Link to this section">¶</a></h3>
+<p>The IRS asks for each vehicle's total miles for the year, which comes from its odometer readings. From December 15 through January 31, each active vehicle that had trips in the year ending, and is missing that year's end reading or the new year's start reading, gets an orange banner:</p>
+<p><b class="ui">Record odometer readings: Sedan (2026 end, 2027 start).</b></p>
+<p><b class="ui">Open Vehicles…</b> opens Mileage with the Vehicles… list open, on the year that needs a reading (the ending year if its end reading is missing, otherwise the new year). The banner leaves once both readings are in. See <a href="mileage.html">Mileage</a> and <a href="year-end.html#record-odometer-readings">Record odometer readings</a>.</p>
+
+<h3 id="license-banner">License renewals<a class="anchor" href="#license-banner" aria-label="Link to this section">¶</a></h3>
+<p>A license whose renewal deadline is within 90 days gets an orange banner; one past its deadline and not marked renewed gets a pink one. The text adds anything still to do in the cycle:</p>
+<ul>
+  <li><b class="ui">MS LPC-S renewal is due Jun 30, 2028, in 45 days. 3 CE hours short. 1 checklist item unticked.</b></li>
+  <li><b class="ui">… renewal was due Jun 30, 2028, 3 days ago, and isn't marked renewed.</b></li>
+</ul>
+<p><b class="ui">Open Licenses &amp; CE</b> opens that license. License banners follow today, never the tax year. See <a href="licenses-ce.html">Licenses &amp; CE</a>.</p>
+
+<h2 id="record-a-payment-from-a-banner">Record a payment from a banner<a class="anchor" href="#record-a-payment-from-a-banner" aria-label="Link to this section">¶</a></h2>
+<ol class="steps">
+  <li>Make the payment the usual way (on the IRS or the state's site, or by check), and note its date, amount, and any confirmation number.</li>
+  <li>On the estimate banner, click <b class="ui">Record Payment</b>. <span class="result">Taxes ▸ Payments opens with a new estimate payment for that jurisdiction, tax year, and period.</span></li>
+  <li>Fill in the date paid, the amount, and the account it came from (for example, Tax savings at Sample Bank).</li>
+  <li>Press <kbd>⌘↩</kbd> to save. <span class="result">Back on the Dashboard, that period's banner is gone, and the Next estimate tile moves on to the next period.</span></li>
+</ol>
+<p>The same works from the tile: when a period is overdue, its pink chip on <a href="#next-estimate-tile">Next estimate</a> is a button that opens the same prefilled payment. <a href="taxes.html">Taxes</a> explains each payment field.</p>
+
+<h2 id="snooze-an-estimate-reminder">Snooze an estimate reminder<a class="anchor" href="#snooze-an-estimate-reminder" aria-label="Link to this section">¶</a></h2>
+<ol class="steps">
+  <li>On the estimate banner, click <b class="ui">Snooze 7 Days</b>. <span class="result">The banner slides away.</span></li>
+  <li>If the period is still unpaid a week later, and its due date hasn't passed, the banner comes back.</li>
+</ol>
+<p>A snooze covers only that one period, and it's remembered on this Mac only: it isn't part of your data, so it isn't in backups and doesn't move to a new Mac. Only estimate banners can be snoozed.</p>
+
+<h2 id="next-estimate-tile">The Next estimate tile<a class="anchor" href="#next-estimate-tile" aria-label="Link to this section">¶</a></h2>
+<p>For the selected tax year, the tile has one line for <b class="ui">Federal</b> and one for <b class="ui">MS</b>. Each line shows a chip for the next thing due and, at the right, the estimate payments recorded for the year so far (for Morgan in 2026, <b class="ui">$7,200.00 PAID</b> federal and <b class="ui">$1,040.00 PAID</b> MS). The chip is one of:</p>
+<table>
+  <thead><tr><th>Chip</th><th>Color</th><th>What it means</th></tr></thead>
+  <tbody>
+    <tr><td><b class="ui">P1 overdue</b></td><td>Pink</td><td>The earliest period whose due date has passed with no estimate payment and no "No payment needed" mark. Click it to record that payment.</td></tr>
+    <tr><td><b class="ui">P2 due in 12 days</b> or <b class="ui">P2 due today</b></td><td>Orange</td><td>The next open period is due within 30 days. Point at it to see the due date.</td></tr>
+    <tr><td><b class="ui">P4 · <i>date</i> · 53 days</b></td><td>Plain</td><td>The next open period, with its due date and the days left.</td></tr>
+    <tr><td><b class="ui">P4 due date not configured</b></td><td>Orange</td><td>The next open period has no due date in Taxes ▸ Tax Figures yet.</td></tr>
+    <tr><td><b class="ui">All paid</b></td><td>Green</td><td>Every period of the year has an estimate payment.</td></tr>
+    <tr><td><b class="ui">All settled</b></td><td>Green</td><td>Every period is either paid or marked No payment needed, and at least one is marked. (Morgan's Mississippi P1 is marked, so once P4 is paid her MS line reads All settled.)</td></tr>
+  </tbody>
+</table>
+<p>A period marked <b class="ui">No Payment Needed</b> is skipped: it's never the "next" estimate and never shows as overdue. You mark a period by right-clicking its card on Taxes ▸ Overview; see <a href="taxes.html">Taxes</a>.</p>
+<p>The arrow at the end of the tile's title opens Taxes ▸ Overview.</p>
+
+<aside class="cpa"><h3 id="cpa-estimate-amounts">Ask your CPA<a class="anchor" href="#cpa-estimate-amounts" aria-label="Link to this section">¶</a></h3><p>How much to pay each quarter, and whether you need to pay a given period at all. Fathom tracks what's due and what you've paid; it never suggests an amount.</p></aside>
+
+<h2 id="set-asides-tile">The Set-asides tile<a class="anchor" href="#set-asides-tile" aria-label="Link to this section">¶</a></h2>
+<p>One line per bucket (<b class="ui">Taxes</b>, <b class="ui">Retirement</b>, <b class="ui">Health</b>) for the selected tax year. Each shows a status chip and, at the right, what you've moved against the target, shown as the amount moved, then <b class="ui">OF</b> and the target (or <b class="ui">MOVED</b> alone when there's no rate). Below them, a line reads <b class="ui">Operating: <i>amount</i> available</b>, or <b class="ui">Operating: unknown until every rate is set</b>.</p>
+<table>
+  <thead><tr><th>Chip</th><th>What it means</th></tr></thead>
+  <tbody>
+    <tr><td><b class="ui">On target</b></td><td>What you've moved matches what your rates call for.</td></tr>
+    <tr><td><b class="ui">+<i>amount</i> ahead</b></td><td>You've moved more than the target.</td></tr>
+    <tr><td><b class="ui">Shortfall <i>amount</i></b></td><td>You've moved less than the target for payouts that have had time to settle. The chip is a button: click it to record a transfer for the shortfall (Move Shortfall).</td></tr>
+    <tr><td><b class="ui">Pending</b></td><td>Part of the target comes from payouts received in the last few days, which aren't counted short yet. It can appear beside another chip.</td></tr>
+    <tr><td><b class="ui">Rate not set</b></td><td>Some payout this year has no rate for this bucket, so there's no target. The line shows only what's been moved.</td></tr>
+  </tbody>
+</table>
+<p>In the sample year, Taxes and Retirement show ahead and Health shows a shortfall. The arrow at the end of the title opens Set-asides. What each bucket is for, and how targets work, is in <a href="set-asides.html">Set-asides</a>.</p>
+
+<h2 id="data-hygiene-tile">The Data hygiene tile<a class="anchor" href="#data-hygiene-tile" aria-label="Link to this section">¶</a></h2>
+<p>Data hygiene is Fathom's list of loose ends: records that are incomplete or need a decision before your figures can be trusted. Each item is a chip with a count; click it to go where you can fix it. With nothing to fix, the tile shows a single green <b class="ui">All clear</b> chip. Morgan's 2026 shows two: <b class="ui">1 expense needs a receipt</b> and <b class="ui">1 Pending trip</b>.</p>
+<table>
+  <thead><tr><th>Chip</th><th>What it counts</th><th>Clicking it opens</th><th>What clears it</th></tr></thead>
+  <tbody>
+    <tr><td><b class="ui">1 expense needs a receipt</b></td><td>Expenses in the tax year with no receipt attached and "No receipt needed" off.</td><td>Expenses, showing only those expenses</td><td>Attach the receipt, or turn on <b class="ui">No receipt needed</b> for an expense that truly has none (like a bank fee).</td></tr>
+    <tr><td><b class="ui">1 Pending trip</b></td><td>Trips in the tax year classed Pending.</td><td>Mileage, showing only Pending trips</td><td>Class each trip Business or Commuting once you know which it is.</td></tr>
+    <tr><td><b class="ui">2 unverified tax figures</b></td><td>Tax figures in effect during the year that you haven't marked verified (figures you imported or entered yourself).</td><td>Taxes ▸ Tax Figures, showing only unverified figures</td><td>Check each against its source and click <b class="ui">Mark Verified…</b>.</td></tr>
+    <tr><td><b class="ui">1 payout without a set-aside rate</b></td><td>Payouts in the year with no rate for at least one bucket.</td><td>Set-asides</td><td>Add a rate that covers the payout's date (Set Rate…).</td></tr>
+    <tr><td><b class="ui">1 retirement limit exceeded</b> (pink)</td><td>Retirement limit meters over their limit for the year.</td><td>Retirement</td><td>Correct the contribution, or talk to your CPA about the excess.</td></tr>
+    <tr><td><b class="ui">1 HSA limit exceeded</b> (pink)</td><td>The HSA meter over its limit (only while you're marked HSA-eligible).</td><td>Health ▸ HSA</td><td>Correct the contribution, or talk to your CPA.</td></tr>
+    <tr><td><b class="ui">1 month without a premium</b></td><td>Months between the year's first and last health premium with no premium recorded.</td><td>Health ▸ Premiums</td><td>Record the missing month's premium.</td></tr>
+    <tr><td><b class="ui">1 license cycle behind on CE</b></td><td>License cycles less than six months from their deadline with CE hours short or checklist items unticked.</td><td>Licenses &amp; CE</td><td>Record the CE and tick the checklist items.</td></tr>
+    <tr><td><b class="ui">1 recurring expense due</b></td><td>Recurring expenses whose due date has arrived.</td><td>Expenses, where the Due strip shows them</td><td>Record or skip each one from the Due strip.</td></tr>
+  </tbody>
+</table>
+<p>Most items follow the selected tax year. The license and recurring-expense items follow today, since they're about what's due now.</p>
+
+<h3 id="clear-a-hygiene-item">Clear a Data hygiene item<a class="anchor" href="#clear-a-hygiene-item" aria-label="Link to this section">¶</a></h3>
+<ol class="steps">
+  <li>On the Data hygiene tile, click <b class="ui">1 expense needs a receipt</b>. <span class="result">Expenses opens with a yellow strip reading <b class="ui">Showing expenses needing a receipt · 2026</b>; the only row is the November 17 Office Supply Store purchase.</span></li>
+  <li>Select the expense, and attach its receipt in the inspector (click <b class="ui">Attach…</b>, or drop the file on the inspector).</li>
+  <li>Click <b class="ui">Back to Dashboard</b> in the yellow strip, or press <kbd>⌘[</kbd>. <span class="result">The Dashboard shows one item fewer.</span></li>
+</ol>
+<p><b class="ui">Show All</b> in the strip shows the whole year's expenses again, and <kbd>⌘[</kbd> still takes you back. <a href="working-in-fathom.html#following-a-total">Following a total</a> explains the strip.</p>
+
+<figure class="shot" id="fig-dashboard-hygiene-drill"><img src="images/dashboard-hygiene-drill.png" alt="Clicking &quot;1 need a receipt&quot; shows just the expense that&#x27;s missing one." loading="lazy"><figcaption>Clicking "1 need a receipt" shows just the expense that's missing one.</figcaption></figure>
+
+<aside class="plain"><h3 id="plain-why-hygiene">In plain terms: Why loose ends matter<a class="anchor" href="#plain-why-hygiene" aria-label="Link to this section">¶</a></h3><p>Your tax preparer can only work from complete records. A missing receipt is a deduction you may not be able to support if the IRS asks; a Pending trip isn't counted in your mileage deduction at all until it's classed; a figure that's never been checked could throw off every calculation that uses it. Clearing Data hygiene through the year means the year-end hand-off is quick.</p></aside>
+
+<h2 id="income-by-source-tile">The Income by source tile<a class="anchor" href="#income-by-source-tile" aria-label="Link to this section">¶</a></h2>
+<p>A bar split into colored parts shows how the selected year's income divides among your sources, and below it, one row per source with its net income and its share, for example <b class="ui">Group practice</b>, <b class="ui">Individual practice</b>, and <b class="ui">Supervision</b> for Morgan. Only sources with income that year appear, and the shares always add up to 100%. Income here is net: what reached you after the practice's split and fees.</p>
+<p>Click a source's row to open Income showing only that source's income for the year, with <b class="ui">Back to Dashboard</b> in the yellow strip. With no income recorded yet, the tile reads <b class="ui">No income yet for 2026.</b></p>
+
+<h2 id="monthly-chart">The monthly chart<a class="anchor" href="#monthly-chart" aria-label="Link to this section">¶</a></h2>
+<p><b class="ui">Monthly income and expenses</b> shows January through December of the selected year. Each month has two bars, income (cyan) and expenses (purple), and a black line traces the month's net (income minus expenses). Expenses here are your deductible expenses plus that month's mileage deduction, the same figures as the Monthly P&amp;L report.</p>
+<ul>
+  <li><b>Months that haven't happened yet are empty</b>, not zero. A future tax year is all empty.</li>
+  <li><b>Point at a month</b> to see its figures above the chart, such as <b class="ui">NOVEMBER 2026: INCOME … · EXPENSES … · NET …</b>. With nothing under the pointer, the line reads <b class="ui">Hover a month for its figures; click it to open the Monthly P&amp;L.</b></li>
+  <li><b>Click a month</b> to open Reports ▸ Monthly P&amp;L for that month. See <a href="reports.html#monthly-pnl">Monthly P&amp;L</a>.</li>
+</ul>
+
+<figure class="shot" id="fig-dashboard-chart-hover"><img src="images/dashboard-chart-hover.png" alt="Pointing at a month shows its income, expenses, and net." loading="lazy"><figcaption>Pointing at a month shows its income, expenses, and net.</figcaption></figure>
+
+<h2 id="sidebar-badges">The sidebar count badges<a class="anchor" href="#sidebar-badges" aria-label="Link to this section">¶</a></h2>
+<p>The same counts appear as small badges beside sections in the sidebar, so you see them on any screen (<a href="working-in-fathom.html#the-sidebar">The sidebar</a>). A badge is orange, or pink when it includes something overdue or over a limit, and disappears at zero.</p>
+<table>
+  <thead><tr><th>Section</th><th>The badge counts</th><th>Pink when</th></tr></thead>
+  <tbody>
+    <tr><td>Expenses</td><td>Expenses needing a receipt</td><td>Never</td></tr>
+    <tr><td>Mileage</td><td>Pending trips</td><td>Never</td></tr>
+    <tr><td>Taxes</td><td>Estimate periods overdue or due within 30 days (not paid and not marked No payment needed), plus unverified tax figures</td><td>Any period is overdue</td></tr>
+    <tr><td>Set-asides</td><td>Buckets with a shortfall, plus payouts with no set-aside rate</td><td>Any bucket has a shortfall</td></tr>
+    <tr><td>Retirement</td><td>Retirement limits exceeded</td><td>Always</td></tr>
+    <tr><td>Health</td><td>Months without a premium, plus the HSA limit if exceeded</td><td>The HSA limit is exceeded</td></tr>
+    <tr><td>Licenses &amp; CE</td><td>License cycles due within 90 days, overdue, or behind on CE (each counted once)</td><td>A renewal is overdue</td></tr>
+  </tbody>
+</table>
+<p>Like the tiles, the badges follow the selected tax year, except Licenses &amp; CE, which follows today. In Morgan's 2026, Expenses and Mileage each show 1, and Set-asides shows a pink 1 for Health's shortfall.</p>
+
+<figure class="shot" id="fig-dashboard-sidebar-badges"><img src="images/dashboard-sidebar-badges.png" alt="Sidebar badges carry the same counts to every screen." loading="lazy"><figcaption>Sidebar badges carry the same counts to every screen.</figcaption></figure>
+
+<h2 id="if-something-looks-wrong">If something looks wrong<a class="anchor" href="#if-something-looks-wrong" aria-label="Link to this section">¶</a></h2>
+<dl class="fields">
+  <dt>A tile shows a loading bar and never fills</dt>
+  <dd>The Dashboard is still reading your records. If it stays that way, quit and reopen Fathom; if a message says Fathom <b class="ui">Couldn't read</b> something, note its exact text for support.</dd>
+  <dt>The chart shows a notice instead of bars</dt>
+  <dd>A business trip has no IRS mileage rate for its date, so Fathom can't price the month. The notice names the date; add or check the rate in Taxes ▸ Tax Figures. Fathom never treats a missing rate as $0.</dd>
+  <dt>An estimate shows as overdue, but you didn't owe anything for that period</dt>
+  <dd>Right-click the period's card on Taxes ▸ Overview and choose <b class="ui">No Payment Needed</b>. Whether you owed it is your CPA's call; the mark only records that it's settled.</dd>
+  <dt>You paid an estimate, but the banner or overdue chip is still there</dt>
+  <dd>Check the payment on Taxes ▸ Payments: it must be an estimate payment with the right jurisdiction, tax year, and period. A payment made in January for last year's P4 belongs to last year's tax year.</dd>
+  <dt>The tiles show a different year from the one you expected</dt>
+  <dd>They follow the year picked in the header. Fathom opens on the current calendar year, so in January pick last year to see it.</dd>
+  <dt>A snoozed banner came back on another Mac</dt>
+  <dd>Snoozes are kept on each Mac, not in your data. Snooze it again there.</dd>
+  <dt>The tax figures banner won't go away</dt>
+  <dd>Open Taxes ▸ Tax Figures to see what's missing. If you're not on the latest Fathom from the Mac App Store, update it; new figures arrive with updates.</dd>
+</dl></article><nav class="pager" aria-label="Previous and next"><a class="prev" href="resources.html"><span class="dir">Previous</span>Therapy Resources</a><a class="next" href="reports.html"><span class="dir">Next</span>Reports</a></nav></main>
+<footer>Fathom Practice organizes your figures for you and your tax preparer. It isn't tax, legal, or financial advice. © 2026 Christopher Austin</footer>
+</div>
+</body>
+</html>

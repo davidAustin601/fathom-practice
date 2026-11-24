@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supervision · Fathom Practice Guide</title>
+<meta name="description" content="Log the supervision you give, watch each supervisee&#x27;s hours toward the Board&#x27;s requirement, and keep their fees and payments straight.">
+<style>
+:root { --ink:#000; --paper:#FFF5E0; --surface:#FFF; --yellow:#FFD84D; --graphite:#484848;
+  --pink:#FF8FAB; --orange:#FFB35C; --green:#7ED957; --cyan:#6FD0E0; --purple:#B79CFF; --hint:#4B3BD6; }
+* { box-sizing: border-box; }
+html { scroll-padding-top: 16px; }
+body { margin:0; background:var(--paper); color:var(--ink);
+  font: 500 17px/1.6 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
+a { color: var(--ink); text-decoration-thickness: 2px; text-underline-offset: 2px; }
+a:hover { background: var(--yellow); }
+.skip { position:absolute; left:-999px; }
+.skip:focus { left:16px; top:16px; background:var(--yellow); padding:6px 10px; border:2px solid var(--ink); z-index:2; }
+.site { display:grid; grid-template-columns: 290px minmax(0, 1fr); gap: 32px; max-width: 1240px; margin: 0 auto; padding: 32px 20px 64px; }
+.masthead { grid-column: 1 / -1; background: var(--yellow); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink);
+  padding: 14px 20px; display:flex; flex-wrap:wrap; align-items: baseline; gap: 6px 18px; }
+.masthead .name { font-size: 24px; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; text-decoration: none; }
+.masthead .name:hover { background: none; }
+.masthead .sub { color: var(--graphite); font-weight: 600; }
+.masthead nav { margin-left: auto; font-size: 15px; font-weight: 700; }
+.masthead nav a { margin-left: 14px; }
+.toc { align-self: start; position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto;
+  background: var(--surface); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); padding: 14px 16px; font-size: 15px; }
+.toc summary { font-weight: 900; letter-spacing: 1.2px; text-transform: uppercase; font-size: 14px; cursor: pointer; }
+.toc h2 { font-size: 12px; letter-spacing: 1.3px; text-transform: uppercase; color: var(--graphite); margin: 14px 0 4px; }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc li { margin: 2px 0; }
+.toc a { text-decoration: none; display:block; padding: 2px 6px; border: 2px solid transparent; }
+.toc a[aria-current="page"] { background: var(--yellow); border-color: var(--ink); font-weight: 800; }
+.toc .num { display:inline-block; min-width: 1.6em; color: var(--graphite); font-variant-numeric: tabular-nums; }
+main { min-width: 0; }
+article { background: var(--surface); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); padding: 28px 36px 36px; }
+h1 { font-size: 34px; line-height: 1.15; font-weight: 900; margin: 0 0 6px; }
+.kicker { font-size: 13px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; color: var(--graphite); margin: 0 0 4px; }
+.lede { font-size: 19px; color: var(--ink); margin: 10px 0 18px; }
+h2 { font-size: 23px; font-weight: 900; margin: 36px 0 8px; padding-top: 14px; border-top: 3px solid var(--ink); }
+h3 { font-size: 18px; font-weight: 800; margin: 24px 0 6px; }
+h2 a.anchor, h3 a.anchor { text-decoration: none; color: var(--graphite); margin-left: 6px; font-weight: 600; opacity: 0; }
+h2:hover a.anchor, h3:hover a.anchor { opacity: 1; }
+.sections { background: var(--paper); border: 2px solid var(--ink); padding: 10px 16px; margin: 16px 0 8px; font-size: 15px; }
+.sections strong { font-size: 12px; letter-spacing: 1.3px; text-transform: uppercase; }
+.sections ul { margin: 6px 0 0; padding-left: 20px; columns: 2; column-gap: 28px; }
+ol.steps { counter-reset: step; list-style: none; padding-left: 0; }
+ol.steps > li { counter-increment: step; position: relative; padding-left: 44px; margin: 10px 0; }
+ol.steps > li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px;
+  background: var(--yellow); border: 2px solid var(--ink); font-weight: 900; text-align: center; line-height: 26px; }
+.result { display: block; color: var(--graphite); font-size: 16px; margin-top: 2px; }
+b.ui { font-weight: 800; }
+.menu { font-weight: 800; white-space: nowrap; }
+kbd { font: 700 14px/1 ui-monospace, "SF Mono", Menlo, monospace; background: var(--surface); border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink); padding: 2px 6px; white-space: nowrap; }
+code { font: 600 15px ui-monospace, "SF Mono", Menlo, monospace; background: var(--paper); border: 1.5px solid var(--ink); padding: 1px 5px; }
+aside { border: 3px solid var(--ink); padding: 12px 18px; margin: 20px 0; box-shadow: 4px 4px 0 var(--ink); }
+aside h3 { margin: 0 0 6px; font-size: 15px; letter-spacing: 1px; text-transform: uppercase; }
+aside p:last-child, aside ul:last-child { margin-bottom: 0; }
+aside.plain { background: #E6F7FA; }
+aside.cpa { background: #F0EAFF; }
+aside.privacy { background: #FFE6EE; }
+aside.note { background: var(--paper); box-shadow: none; border-width: 2px; }
+dl.fields { margin: 12px 0; }
+dl.fields dt { font-weight: 800; margin-top: 12px; }
+dl.fields dd { margin: 2px 0 0 0; padding-left: 16px; border-left: 3px solid var(--yellow); }
+table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 16px; }
+th { background: var(--ink); color: #fff; text-align: left; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; padding: 8px 10px; }
+td { border-bottom: 1.5px solid var(--ink); padding: 8px 10px; vertical-align: top; }
+tr:nth-child(even) td { background: var(--paper); }
+figure.shot { margin: 22px 0; }
+figure.shot img { max-width: 100%; max-height: 640px; width: auto; height: auto; border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); background: var(--paper); display:block; }
+figure.shot .missing { border: 3px dashed var(--graphite); padding: 18px; color: var(--graphite); font-size: 14px; background: var(--paper); }
+figcaption { font-size: 15px; color: var(--graphite); margin-top: 10px; }
+.pager { display: flex; justify-content: space-between; gap: 16px; margin-top: 28px; }
+.pager a { flex: 1; background: var(--surface); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); padding: 10px 14px; text-decoration: none; font-weight: 800; }
+.pager a:hover { background: var(--yellow); }
+.pager .dir { display:block; font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--graphite); font-weight: 700; }
+.pager .next { text-align: right; }
+.contents-part { margin: 26px 0 6px; font-size: 13px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--graphite); border: 0; padding: 0; }
+.contents li { margin: 10px 0; }
+.contents a { font-weight: 800; }
+.contents .summary { display:block; color: var(--graphite); font-size: 15px; }
+.start { display:inline-block; background: var(--yellow); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink);
+  padding: 8px 16px; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; text-decoration: none; }
+footer { grid-column: 1 / -1; color: var(--graphite); font-size: 14px; }
+.chapter + .chapter { margin-top: 40px; }
+@media (max-width: 960px) {
+  .site { grid-template-columns: 1fr; gap: 20px; padding-top: 16px; }
+  /* On a narrow screen the chapter comes first and the contents after it. */
+  .masthead { order: 1; } main { order: 2; } .site > nav { order: 3; } footer { order: 4; }
+  .masthead nav { margin-left: 0; } .masthead nav a { margin: 0 14px 0 0; }
+  .toc { position: static; max-height: none; }
+  article { padding: 20px 18px 26px; }
+  .sections ul { columns: 1; }
+}
+@page { size: letter; margin: 0.6in 0.65in; }
+@media print {
+  body { background: #fff; font-size: 11pt; }
+  .print-contents { break-after: page; }
+  .site { display: block; padding: 0; max-width: none; }
+  .toc, .pager, .masthead nav, .skip, h2 a.anchor, h3 a.anchor { display: none; }
+  .masthead, article, aside, figure.shot img, .pager a, kbd { box-shadow: none; }
+  article { border: 0; padding: 0; }
+  .chapter { break-before: page; }
+  a { text-decoration: none; }
+  figure, aside, table { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the guide</a>
+<div class="site">
+<header class="masthead"><a class="name" href="index.html">Fathom Practice Guide</a><span class="sub">The user guide for Fathom Practice 1.0</span>
+<nav><a href="../index.html">Support</a><a href="../privacy.html">Privacy</a></nav></header>
+<nav aria-label="Guide contents"><details class="toc" open><summary>Contents</summary><ol><li><a href="index.html">Guide home</a></li><li><a href="all.html">The whole guide on one page</a></li></ol><h2>Start here</h2><ol><li><a href="welcome.html"><span class="num">1</span>Welcome</a></li><li><a href="getting-started.html"><span class="num">2</span>Getting Started</a></li><li><a href="working-in-fathom.html"><span class="num">3</span>Working in Fathom</a></li></ol><h2>Money</h2><ol><li><a href="income.html"><span class="num">4</span>Income</a></li><li><a href="expenses.html"><span class="num">5</span>Expenses</a></li><li><a href="mileage.html"><span class="num">6</span>Mileage</a></li><li><a href="importing.html"><span class="num">7</span>Importing from your bank</a></li></ol><h2>Taxes and planning</h2><ol><li><a href="taxes.html"><span class="num">8</span>Taxes</a></li><li><a href="set-asides.html"><span class="num">9</span>Set-asides</a></li><li><a href="retirement.html"><span class="num">10</span>Retirement</a></li><li><a href="health.html"><span class="num">11</span>Health</a></li></ol><h2>Your practice</h2><ol><li><a href="supervision.html" aria-current="page"><span class="num">12</span>Supervision</a></li><li><a href="licenses-ce.html"><span class="num">13</span>Licenses &amp; CE</a></li><li><a href="resources.html"><span class="num">14</span>Therapy Resources</a></li></ol><h2>Seeing where you stand</h2><ol><li><a href="dashboard.html"><span class="num">15</span>The Dashboard</a></li><li><a href="reports.html"><span class="num">16</span>Reports</a></li><li><a href="year-end.html"><span class="num">17</span>The year-end</a></li></ol><h2>Keeping your data safe</h2><ol><li><a href="backups.html"><span class="num">18</span>Backups, restoring, and moving to a new Mac</a></li><li><a href="privacy-app-lock.html"><span class="num">19</span>Privacy, security, and app lock</a></li><li><a href="settings.html"><span class="num">20</span>Settings reference</a></li></ol><h2>Appendices</h2><ol><li><a href="shortcuts.html"><span class="num">A</span>Keyboard shortcuts</a></li><li><a href="glossary.html"><span class="num">B</span>Glossary</a></li><li><a href="cpa-questions.html"><span class="num">C</span>Questions to bring to your CPA</a></li><li><a href="troubleshooting.html"><span class="num">D</span>Troubleshooting and known limitations</a></li><li><a href="help.html"><span class="num">E</span>Getting help</a></li></ol></details></nav>
+<main id="content"><article><p class="kicker">Chapter 12 · Your practice</p><h1>Supervision</h1><p class="lede">Supervision is your own record of the supervision you provide as a Board-qualified supervisor: who attended, when, for how long, in what format, and what you charged. Fathom turns those sessions into a meter for each supervisee toward Mississippi's required supervision hours, and a running balance of what they owe or have paid ahead. Two reports, the Supervision Log and the Supervisee Statement, let you check your hours against the Board's online log and send a supervisee a statement.</p><nav class="sections" aria-label="In this chapter"><strong>In this chapter</strong><ul><li><a href="#before-you-start">Before you start</a></li><li><a href="#the-screen">The Supervision screen at a glance</a></li><li><a href="#add-a-supervisee">Add a supervisee</a></li><li><a href="#log-an-individual-session">Log an individual session</a></li><li><a href="#log-a-group-session">Log a group session</a></li><li><a href="#type-a-session-length">Type a session length</a></li><li><a href="#formats-and-the-phone-warning">Formats and the phone warning</a></li><li><a href="#copy-a-session-a-week-later">Copy a session a week later</a></li><li><a href="#edit-or-delete-a-session">Edit or delete a session</a></li><li><a href="#find-sessions">Find sessions</a></li><li><a href="#read-a-supervisee-card">Read a supervisee&#x27;s card</a></li><li><a href="#balances">How balances work</a></li><li><a href="#record-a-supervision-payment">Record a supervision payment</a></li><li><a href="#supervisee-statement">Send a supervisee a statement</a></li><li><a href="#supervision-log">Check hours against the Board&#x27;s log</a></li><li><a href="#name-on-statements">Put your name on statements</a></li><li><a href="#fields">Fields</a></li><li><a href="#if-something-looks-wrong">If something looks wrong</a></li></ul></nav>
+
+<aside class="privacy">
+  <h3 id="privacy-supervision">Privacy<a class="anchor" href="#privacy-supervision" aria-label="Link to this section">¶</a></h3>
+  <p>Supervisees aren't clients, so their names belong here. What happens in supervision doesn't. A session's notes are for logistics only, as the inspector reminds you: <b class="ui">No client information. Supervision content notes stay in your clinical records.</b> Write "Rescheduled from Tuesday" or "Room B", never anything about a case.</p>
+</aside>
+
+<h2 id="before-you-start">Before you start<a class="anchor" href="#before-you-start" aria-label="Link to this section">¶</a></h2>
+<ul>
+  <li>Add each supervisee with <b class="ui">Supervisees…</b> (below). A session needs at least one.</li>
+  <li>If you want statements to carry your name, fill in <span class="menu">Settings ▸ General ▸ Statements</span> (see <a href="#name-on-statements">Put your name on statements</a>).</li>
+  <li>To record what supervisees pay you, you'll use the Income screen with the <b class="ui">Supervision</b> source (see <a href="#record-a-supervision-payment">Record a supervision payment</a>).</li>
+  <li>Typing dates, amounts, and lengths, the inspector, and undo work as on every screen; <a href="working-in-fathom.html">Working in Fathom</a> explains them.</li>
+</ul>
+
+<h2 id="the-screen">The Supervision screen at a glance<a class="anchor" href="#the-screen" aria-label="Link to this section">¶</a></h2>
+<p>Click <b class="ui">Supervision</b> in the sidebar. From top to bottom you'll see:</p>
+<ul>
+  <li><strong>The action strip:</strong> <b class="ui">Supervisees…</b> on the left, and the number of sessions shown on the right.</li>
+  <li><strong>A card for each active supervisee</strong>, in name order, with their balance, a ring toward the Board's required hours, and their last session. A supervisee is active when they aren't archived and their <b class="ui">Active to</b> date (if any) hasn't passed.</li>
+  <li><strong>The sessions table</strong> for the tax year chosen in the header, newest month first. Each month heading shows that month's total fees, its hours, and how many sessions it holds.</li>
+  <li><strong>The inspector</strong> on the right, where you enter and edit a session.</li>
+</ul>
+<p>Until you add a supervisee, the cards are replaced by a line that reads <b class="ui">No active supervisees. Add one to start logging supervision.</b> with an <b class="ui">Add Supervisee…</b> button.</p>
+
+<figure class="shot" id="fig-supervision-screen"><img src="images/supervision-screen.png" alt="The Supervision screen: a card per supervisee, then the year&#x27;s sessions." loading="lazy"><figcaption>The Supervision screen: a card per supervisee, then the year's sessions.</figcaption></figure>
+
+<h2 id="add-a-supervisee">Add a supervisee<a class="anchor" href="#add-a-supervisee" aria-label="Link to this section">¶</a></h2>
+<p>Supervisees live in a list you manage from the screen, like accounts and categories elsewhere in Fathom (see <a href="working-in-fathom.html#lists-you-manage">Lists you manage</a>). The same list opens from <b class="ui">Supervisees…</b> on the Income screen.</p>
+<ol class="steps">
+  <li>Click <b class="ui">Supervisees…</b> in the action strip. <span class="result">A panel opens with the list on the left and a form on the right.</span></li>
+  <li>Click <b class="ui">New</b>, or press <kbd>⌘N</kbd>. <span class="result">The form's heading reads NEW SUPERVISEE.</span></li>
+  <li>Type the supervisee's name in <b class="ui">Display name</b>, for example <code>Riley Chen</code>.</li>
+  <li>Type the date supervision began in <b class="ui">Active from</b>, for example <code>9/1/25</code>. <span class="result">The date it means appears under the field.</span></li>
+  <li>Type your usual fee per session in <b class="ui">Default fee</b>, for example <code>80</code>. <span class="result">Press Return and it shows as $80.00.</span></li>
+  <li>Click <b class="ui">SAVE</b>, or press <kbd>⌘↩</kbd>.</li>
+</ol>
+<p>Press <kbd>⎋</kbd> or click outside the panel to close it. Valid edits save as it closes; edits with a problem wait as a draft for next time.</p>
+
+<h3 id="supervisee-fields">Supervisee fields<a class="anchor" href="#supervisee-fields" aria-label="Link to this section">¶</a></h3>
+<dl class="fields">
+  <dt>Display name</dt>
+  <dd>How the supervisee appears everywhere in Fathom: cards, the sessions table, Income, and reports. Required. If another supervisee already has the same name, you'll see the warning <b class="ui">Same name as another supervisee.</b> (or <b class="ui">Same name as an archived supervisee.</b>); you can still save, but the two will be hard to tell apart.</dd>
+  <dt>Code</dt>
+  <dd>Optional, for example <code>S01</code>. It shows under the name in the list. Two supervisees can't share a code: <b class="ui">Code “S01” is already used by another supervisee.</b></dd>
+  <dt>Active from</dt>
+  <dd>Optional. The date supervision with you began. A session dated before it warns <b class="ui">Riley Chen's supervision starts 2025-09-01.</b></dd>
+  <dt>Active to</dt>
+  <dd>Optional. The date supervision ended. After this date the supervisee's card leaves the Supervision screen, a session dated later warns <b class="ui">Riley Chen's supervision ended …</b>, and a supervision payment dated later warns <b class="ui">This supervisee's supervision ended …</b>. It must not be before <b class="ui">Active from</b>: <b class="ui">Active to is before active from.</b></dd>
+  <dt>Default fee</dt>
+  <dd>Optional. Filled in as this supervisee's fee each time you add them to a new session. Changing it later doesn't change sessions already saved. It can't be negative.</dd>
+  <dt>Notes</dt>
+  <dd>Optional. Anything about the arrangement, such as how they prefer to pay.</dd>
+</dl>
+
+<h3 id="archive-or-delete-a-supervisee">Archive or delete a supervisee<a class="anchor" href="#archive-or-delete-a-supervisee" aria-label="Link to this section">¶</a></h3>
+<p>When supervision ends, you can set <b class="ui">Active to</b>, archive the supervisee, or both.</p>
+<ul>
+  <li><b class="ui">Archive</b> hides the supervisee from the pickers on Supervision and Income and removes their card. Their sessions and payments stay, and the Supervision Log and Supervisee Statement can still be run for them (they're listed as "(archived)"). To see archived supervisees in the list, tick <b class="ui">Show archived</b>; <b class="ui">Unarchive</b> brings one back.</li>
+  <li><b class="ui">Delete…</b> works only for a supervisee with no sessions and no payments. Otherwise Fathom explains, for example <b class="ui">“Riley Chen” can't be deleted</b>, names how many income records and supervision sessions use them, and offers <b class="ui">Archive</b> instead.</li>
+</ul>
+
+<h2 id="log-an-individual-session">Log an individual session<a class="anchor" href="#log-an-individual-session" aria-label="Link to this section">¶</a></h2>
+<ol class="steps">
+  <li>Press <kbd>⌘N</kbd> on the Supervision screen. <span class="result">The inspector reads New Session, dated today, Kind set to Individual and Format to In person. If you have only one active supervisee, they're already added with their default fee.</span></li>
+  <li>Change <b class="ui">Date</b> if the session wasn't today, for example <code>y</code> or <code>11/18</code>.</li>
+  <li>Type the session's <b class="ui">Length</b>, for example <code>60</code> (see <a href="#type-a-session-length">Type a session length</a>).</li>
+  <li>Leave <b class="ui">Kind</b> on <b class="ui">Individual</b>.</li>
+  <li>Choose the <b class="ui">Format</b>: <b class="ui">In person</b>, <b class="ui">Video</b>, or <b class="ui">Phone</b>.</li>
+  <li>Click <b class="ui">Add Supervisee</b> and choose the supervisee, for example Riley Chen. <span class="result">Their name appears with their default fee, $80.00, in the fee box.</span></li>
+  <li>Change the fee if this session was billed differently, or clear it if it wasn't billed at all.</li>
+  <li>Click <b class="ui">SAVE</b>, or press <kbd>⌘↩</kbd>. Use <b class="ui">Save and New</b> (<kbd>⇧⌘↩</kbd>) to start another right away. <span class="result">The session appears in the table, and the supervisee's card updates.</span></li>
+</ol>
+<p>An individual session has exactly one supervisee. Once one is added, the button reads <b class="ui">Change Supervisee</b>: choosing someone else replaces them.</p>
+
+<h2 id="log-a-group-session">Log a group session<a class="anchor" href="#log-a-group-session" aria-label="Link to this section">¶</a></h2>
+<ol class="steps">
+  <li>Press <kbd>⌘N</kbd>.</li>
+  <li>Type the <b class="ui">Date</b> and <b class="ui">Length</b>, for example <code>1:30</code> for a 90-minute group.</li>
+  <li>Click <b class="ui">Group</b> under <b class="ui">Kind</b>. <span class="result">The field label changes to Supervisees.</span></li>
+  <li>Click <b class="ui">Add Supervisee</b> and choose the first attendee, for example Drew Collins. <span class="result">Drew appears with their default fee, $65.00.</span></li>
+  <li>Click <b class="ui">Add Supervisee</b> again and choose the next attendee, for example Jamie Patel. Repeat for everyone who attended.</li>
+  <li>Adjust each attendee's fee. Clear the fee for anyone who wasn't charged for this group; in the sample data, Jamie isn't charged for group, so Jamie's group fee is blank.</li>
+  <li>Click <b class="ui">SAVE</b>.</li>
+</ol>
+<p>To take someone off a session, click the <b class="ui">−</b> button beside their fee. When every active supervisee is already on the session, the menu shows <b class="ui">No other active supervisees</b>.</p>
+<p>If you switch a session with several attendees back to <b class="ui">Individual</b>, Fathom won't save it until it has one: <b class="ui">An individual session has one supervisee. Make it a group session, or remove the others.</b></p>
+
+<aside class="note"><p>The <b class="ui">Fees</b> column in the table shows the session's total across all attendees, and stays empty when no one was billed. Each supervisee's own share is what counts toward their balance.</p></aside>
+
+<h2 id="type-a-session-length">Type a session length<a class="anchor" href="#type-a-session-length" aria-label="Link to this section">¶</a></h2>
+<p>Lengths are kept in whole minutes. You can type them several ways; press Return or leave the field and Fathom shows the length as hours and minutes (<code>1:30</code>). <a href="working-in-fathom.html#typing-hours">Typing hours</a> covers the shared rules.</p>
+<table>
+  <thead><tr><th>You type</th><th>Fathom reads</th></tr></thead>
+  <tbody>
+    <tr><td><code>60</code> or <code>60 min</code></td><td>60 minutes (1:00)</td></tr>
+    <tr><td><code>1.5h</code> or <code>1.5 hours</code></td><td>90 minutes (1:30)</td></tr>
+    <tr><td><code>1:30</code></td><td>90 minutes (1:30)</td></tr>
+    <tr><td><code>1h 30m</code> or <code>1h30</code></td><td>90 minutes (1:30)</td></tr>
+  </tbody>
+</table>
+<p>A plain number is always minutes. A decimal without a unit, such as <code>1.5</code>, isn't accepted, so Fathom never has to guess whether you meant hours or minutes. The messages you may see:</p>
+<ul>
+  <li><b class="ui">Type minutes (60), hours (1.5h), or 1:30.</b> The text isn't a length Fathom understands.</li>
+  <li><b class="ui">That isn't a whole number of minutes. Try 1:20 or 80.</b> For example <code>1.33h</code>.</li>
+  <li><b class="ui">A session can't be longer than 24 hours.</b></li>
+  <li><b class="ui">The length must be more than 0.</b></li>
+  <li><b class="ui">Under 10 minutes. For hours, type 2h or 2:00.</b> A warning only: you probably typed <code>2</code> meaning two hours. Fix it, or save if it really was that short.</li>
+</ul>
+
+<h2 id="formats-and-the-phone-warning">Formats and the phone warning<a class="anchor" href="#formats-and-the-phone-warning" aria-label="Link to this section">¶</a></h2>
+<p>Every session is <b class="ui">In person</b>, <b class="ui">Video</b>, or <b class="ui">Phone</b>. When you choose <b class="ui">Phone</b>, the inspector warns: <b class="ui">The Board accepts phone supervision for emergencies only. Distance supervision must be video.</b> It's a warning, not a block: you can save the session, and its time still counts on the card, because Fathom records what happened. The Supervision Log flags phone sessions too, so you can see them when you compare with the Board's log. Whether a particular phone session counts is the Board's decision.</p>
+
+<h2 id="copy-a-session-a-week-later">Copy a session a week later<a class="anchor" href="#copy-a-session-a-week-later" aria-label="Link to this section">¶</a></h2>
+<p>Most supervision repeats on a schedule. Select a session and press <kbd>⌘D</kbd> (<span class="menu">Edit ▸ Duplicate</span>). Fathom starts a new session with the same length, kind, format, attendees, fees, and notes, dated seven days after the original (not today, as on other screens). Check the date, change anything that's different, and save. If your sessions are every two weeks, as in the sample data, change the date before saving.</p>
+
+<h2 id="edit-or-delete-a-session">Edit or delete a session<a class="anchor" href="#edit-or-delete-a-session" aria-label="Link to this section">¶</a></h2>
+<ul>
+  <li>Click a session in the table to show it in the inspector, change what you need, and click <b class="ui">SAVE</b>. Moving to another row saves valid edits; <b class="ui">Revert</b> (<kbd>⎋</kbd>) throws them away. See <a href="working-in-fathom.html#the-inspector">The inspector</a>.</li>
+  <li>To delete a session, select it and press <kbd>⌫</kbd>, click <b class="ui">Delete</b> in the inspector, or choose <span class="menu">Edit ▸ Delete Session</span>. <kbd>⌘Z</kbd> puts it back. See <a href="working-in-fathom.html#undo">Undo</a>.</li>
+</ul>
+
+<h2 id="find-sessions">Find sessions<a class="anchor" href="#find-sessions" aria-label="Link to this section">¶</a></h2>
+<ul>
+  <li><strong>One supervisee's sessions:</strong> click their card. <span class="result">The card turns yellow, a strip reads "Showing Jamie Patel's sessions", and the table shows only sessions they attended.</span> Click the card again, or <b class="ui">Show All</b>, to see everyone's.</li>
+  <li><strong>Search:</strong> press <kbd>⌘F</kbd> and type a supervisee's name, a word from the notes, or a fee such as <code>65</code>. Search looks in the selected tax year unless you switch it to all years. See <a href="working-in-fathom.html#search">Search</a>.</li>
+  <li><strong>Another year:</strong> pick it with the year picker in the header. The table follows the tax year; the cards don't (see below).</li>
+</ul>
+
+<h2 id="read-a-supervisee-card">Read a supervisee's card<a class="anchor" href="#read-a-supervisee-card" aria-label="Link to this section">¶</a></h2>
+<p>Each card sums up one supervisee across every year you've logged, not just the tax year shown.</p>
+<dl class="fields">
+  <dt>The balance chip</dt>
+  <dd><b class="ui">Owes $80.00</b>, <b class="ui">Prepaid $40.00</b>, or <b class="ui">Settled</b>. See <a href="#balances">How balances work</a>. The chip is plain on purpose: a balance is information, not a problem.</dd>
+  <dt>The ring</dt>
+  <dd>How far the supervisee is toward the Board's required hours with you. It turns green when the requirement is met.</dd>
+  <dt>Credited</dt>
+  <dd>Hours that count toward the requirement: individual hours plus credited group hours.</dd>
+  <dt>Required</dt>
+  <dd>The Board's required hours, from Tax Figures.</dd>
+  <dt>To go, or Complete</dt>
+  <dd>The hours still needed, or <b class="ui">Complete ✓</b> once Credited reaches Required.</dd>
+  <dt>The breakdown line</dt>
+  <dd>It reads "Individual … h", then, once there's group time, "Group … h → … h credit": the individual hours as logged, the group hours as attended, and the credit those group hours earn. When the group credit has reached its limit, the line ends "(at the … h cap)".</dd>
+  <dt>The last line</dt>
+  <dd>How many sessions they've had with you and the date of the last one, or <b class="ui">NO SESSIONS YET</b>.</dd>
+</dl>
+<p>If the Board's figures can't be found, the card shows <b class="ui">The Board's supervision figures are missing for today. Check Taxes ▸ Tax Figures.</b> instead of a ring, so it never shows a misleading zero.</p>
+
+<figure class="shot" id="fig-supervision-card"><img src="images/supervision-card.png" alt="A supervisee&#x27;s card: balance, hours toward the requirement, and how group time counted." loading="lazy"><figcaption>A supervisee's card: balance, hours toward the requirement, and how group time counted.</figcaption></figure>
+
+<aside class="plain">
+  <h3 id="plain-board-hours">In plain terms: How group supervision counts toward the Board's hours<a class="anchor" href="#plain-board-hours" aria-label="Link to this section">¶</a></h3>
+  <p>Mississippi's Board requires a supervisee to complete a set number of hours of individual supervision. Group supervision can stand in for part of that, but not hour for hour: group time is credited at a ratio, and only up to a limit. Fathom works it out the same way for each supervisee:</p>
+  <ol>
+    <li>Add up every individual session they attended with you, in full.</li>
+    <li>Add up every group session they attended with you, and multiply by the group credit ratio.</li>
+    <li>Cap that group credit at the group credit limit.</li>
+    <li>Credited hours are the individual hours plus the capped group credit.</li>
+  </ol>
+  <p>The required hours, the ratio, and the cap are not built into Fathom. They're figures under <span class="menu">Taxes ▸ Tax Figures</span> (<code>supervision.ms.individual_required</code>, <code>supervision.ms.group_credit_ratio</code>, and <code>supervision.ms.group_credit_cap</code>), each with the Board rule it came from. If the Board changes its rule, the figure is updated there and every card follows.</p>
+  <p>Two limits to keep in mind. The card counts only supervision with you; time a supervisee spends with another supervisor isn't in Fathom. And it counts every session you've logged for them, in any year, so log their earlier sessions if you want the meter to be complete.</p>
+</aside>
+
+<h2 id="balances">How balances work<a class="anchor" href="#balances" aria-label="Link to this section">¶</a></h2>
+<p>A supervisee's balance compares what you've charged them with what they've paid you, across every year:</p>
+<ul>
+  <li><strong>Fees</strong> are the fee on each session they attended. A session with a blank fee adds nothing.</li>
+  <li><strong>Payments</strong> are the Income records with the <b class="ui">Supervision</b> source and this supervisee chosen. Each counts at its gross amount (what they sent you) if you entered one, otherwise at its net.</li>
+</ul>
+<p>Fees minus payments is the balance. More than zero shows <b class="ui">Owes</b>; less than zero (they paid ahead) shows <b class="ui">Prepaid</b>; exactly zero shows <b class="ui">Settled</b>. Fathom doesn't match a payment to a particular session. It keeps one running total, the way a simple account statement does.</p>
+<p>In the sample data, Riley Chen pays $160 a month for two $80 sessions and caught up with $240 in November, so Riley's card reads <b class="ui">Settled</b>. Jamie Patel's reads <b class="ui">Owes $80.00</b> and Drew Collins's <b class="ui">Owes $130.00</b>.</p>
+
+<aside class="plain">
+  <h3 id="plain-supervision-income">In plain terms: Supervision fees are business income<a class="anchor" href="#plain-supervision-income" aria-label="Link to this section">¶</a></h3>
+  <p>Fees your supervisees pay you are self-employment income, reported with your other practice income on Schedule C. The balance on the card is for your own billing; for taxes, what counts is what you actually received, which is why payments are recorded on the Income screen. The <a href="income.html">Income</a> chapter explains gross and net.</p>
+</aside>
+
+<h2 id="record-a-supervision-payment">Record a supervision payment<a class="anchor" href="#record-a-supervision-payment" aria-label="Link to this section">¶</a></h2>
+<p>Payments from supervisees go on the Income screen, so they're counted with the rest of your income and set-asides.</p>
+<ol class="steps">
+  <li>Press <kbd>⇧⌘I</kbd> from anywhere, or go to <b class="ui">Income</b> and press <kbd>⌘N</kbd>.</li>
+  <li>Type the <b class="ui">Date received</b>, for example <code>11/12</code>.</li>
+  <li>Choose <b class="ui">Supervision</b> as the <b class="ui">Source</b>. <span class="result">A Supervisee field appears.</span></li>
+  <li>Choose the supervisee, for example Jamie Patel. <span class="result">On a new payment, the channel they used last time is filled in, such as Venmo.</span></li>
+  <li>Fill in the channel, the deposit account, and the amount, for example <code>160</code>, as the <a href="income.html">Income</a> chapter describes.</li>
+  <li>Save. <span class="result">Back on Supervision, Jamie's balance goes down by the amount.</span></li>
+</ol>
+<p>A supervisee is required on Supervision income (<b class="ui">Choose the supervisee for supervision income.</b>) and isn't allowed on any other source. If you have no supervisees yet, the Income inspector says <b class="ui">No supervisees yet.</b> with an <b class="ui">Add Supervisee…</b> button.</p>
+
+<h2 id="supervisee-statement">Send a supervisee a statement<a class="anchor" href="#supervisee-statement" aria-label="Link to this section">¶</a></h2>
+<p>The Supervisee Statement shows one supervisee what they were charged and what they paid over a period, starting from what they owed before it.</p>
+<ol class="steps">
+  <li>Click <b class="ui">Reports</b> in the sidebar.</li>
+  <li>Choose <b class="ui">Supervisee Statement</b> from the list of reports.</li>
+  <li>Choose the period: <b class="ui">Year</b>, <b class="ui">Month</b>, <b class="ui">Estimate Period</b>, or <b class="ui">Custom</b>. For a monthly statement, choose <b class="ui">Month</b> and pick the month. The year is the one in the header.</li>
+  <li>Choose the supervisee from the menu at the right of the range bar, for example Drew Collins.</li>
+  <li>Click <b class="ui">Export</b> and choose <b class="ui">Export PDF…</b>, then read the warning and confirm (see the Privacy note below).</li>
+  <li>Choose where to save it, then send the PDF to your supervisee the way you usually would.</li>
+</ol>
+<p>The statement shows:</p>
+<ul>
+  <li>The title <b class="ui">Statement from Morgan Hale, LPC-S</b> (your name from Settings), or just <b class="ui">Statement</b> if you haven't set one, and "For Drew Collins" with the period.</li>
+  <li>Four figures: <b class="ui">Previous balance</b>, <b class="ui">Fees</b>, <b class="ui">Payments</b>, and the closing figure, labeled <b class="ui">Balance due</b>, <b class="ui">Credit balance</b>, or <b class="ui">Balance</b>. A credit shows as, for example, "$40.00 credit".</li>
+  <li><b class="ui">Supervision sessions</b>: each session's date, "Individual supervision" or "Group supervision", its length in hours, and the fee, or <b class="ui">No charge</b> for an unbilled session.</li>
+  <li><b class="ui">Payments received</b>: each payment's date, method (Zelle, Check, and so on), and amount.</li>
+</ul>
+<p>The statement has no CSV version; <b class="ui">Export CSV…</b> stays unavailable for it. See <a href="reports.html">Reports</a> for ranges and exporting.</p>
+
+<figure class="shot" id="fig-supervision-statement"><img src="images/supervision-statement.png" alt="A month&#x27;s statement for one supervisee." loading="lazy"><figcaption>A month's statement for one supervisee.</figcaption></figure>
+
+<h2 id="supervision-log">Check hours against the Board's log<a class="anchor" href="#supervision-log" aria-label="Link to this section">¶</a></h2>
+<p>The Supervision Log lists one supervisee's sessions in a range, so you can compare them line by line with the Board's online supervision log.</p>
+<ol class="steps">
+  <li>Click <b class="ui">Reports</b>, then <b class="ui">Supervision Log</b>.</li>
+  <li>Choose the range, for example <b class="ui">Year</b>.</li>
+  <li>Choose the supervisee from the menu at the right of the range bar. <span class="result">Until you choose, Fathom shows the first supervisee with sessions.</span></li>
+</ol>
+<p>The log shows:</p>
+<ul>
+  <li>Four figures: <b class="ui">Individual</b> hours, <b class="ui">Group (as attended)</b> hours, the number of <b class="ui">Sessions</b>, and the <b class="ui">Fees</b> charged to this supervisee in the range.</li>
+  <li>A line with their progress through the end of the range, for example "Through Dec 31, 2026, Jamie Patel has … of … credited hours with you", with the individual hours and how the group hours counted. It counts every session up to that date, not only those in the range.</li>
+  <li>A note, citing the Board's rule, that the Board's log takes group hours in full and applies the group credit at review. That's why this report lists group hours as attended and applies the credit only in the progress line.</li>
+  <li>When the range includes phone sessions, a highlighted line such as "1 phone session in this range. The Board accepts phone supervision for emergencies only."</li>
+  <li><b class="ui">Sessions</b>: each session's date, kind, format, number of attendees, hours, and this supervisee's fee (a dash when not billed), then totals.</li>
+</ul>
+<p>Export it with <b class="ui">Export ▸ Export PDF…</b> or <b class="ui">Export CSV…</b>. The CSV has one row per session (date, kind, format, attendees, minutes, hours, fee) and total rows at the end.</p>
+<p>If you have no supervisees with sessions yet, Reports says <b class="ui">Add a supervisee and log sessions on the Supervision screen first.</b></p>
+
+<aside class="privacy">
+  <h3 id="privacy-exports">Privacy: exported reports<a class="anchor" href="#privacy-exports" aria-label="Link to this section">¶</a></h3>
+  <p>A statement or log you export is an ordinary PDF or CSV file, outside Fathom's encryption, which is why Fathom asks before exporting. These reports carry supervisees' names, dates, and fees, never anything about clients. Send them only to the supervisee they're about.</p>
+</aside>
+
+<h2 id="name-on-statements">Put your name on statements<a class="anchor" href="#name-on-statements" aria-label="Link to this section">¶</a></h2>
+<ol class="steps">
+  <li>Open <span class="menu">Settings ▸ General</span>.</li>
+  <li>In the <b class="ui">Statements</b> panel, type your name as you'd like it printed in <b class="ui">Your name</b>, for example <code>Morgan Hale, LPC-S</code>.</li>
+  <li>Press Return or click elsewhere. <span class="result">It saves at once. The hint underneath reads "Printed at the top of supervisee statements (Reports ▸ Supervisee Statement)."</span></li>
+</ol>
+<p>Leave it blank and statements are titled simply <b class="ui">Statement</b>. See <a href="settings.html">Settings reference</a>.</p>
+
+<h2 id="fields">Fields<a class="anchor" href="#fields" aria-label="Link to this section">¶</a></h2>
+<p>The session inspector:</p>
+<dl class="fields">
+  <dt>Date</dt>
+  <dd>The day the session was held. Required. Type <code>t</code>, <code>y</code>, <code>11/18</code>, or <code>t-7</code>; ↑ and ↓ move it a day (see <a href="working-in-fathom.html#typing-dates">Typing dates</a>). A date after today warns <b class="ui">This date is in the future.</b></dd>
+  <dt>Length</dt>
+  <dd>How long the session lasted. Required. See <a href="#type-a-session-length">Type a session length</a>.</dd>
+  <dt>Kind</dt>
+  <dd><b class="ui">Individual</b> (exactly one supervisee) or <b class="ui">Group</b> (one or more). Decides how the time counts toward the Board's hours.</dd>
+  <dt>Format</dt>
+  <dd><b class="ui">In person</b>, <b class="ui">Video</b>, or <b class="ui">Phone</b>. Phone warns (see <a href="#formats-and-the-phone-warning">Formats and the phone warning</a>).</dd>
+  <dt>Supervisee / Supervisees</dt>
+  <dd>Who attended, each with a <b class="ui">Fee</b> box and a <b class="ui">−</b> to remove them. <b class="ui">Add Supervisee</b> (or <b class="ui">Change Supervisee</b> on an individual session) lists active supervisees. A session with nobody says <b class="ui">Add the supervisee who attended.</b> The footer reads "Fees start from each supervisee's default fee. Leave a fee blank if the session wasn't billed."</dd>
+  <dt>Fee</dt>
+  <dd>What you charged that supervisee for this session. Blank means not billed. Typed like any amount (see <a href="working-in-fathom.html#typing-amounts">Typing amounts</a>); it can't be negative.</dd>
+  <dt>Notes</dt>
+  <dd>Logistics only, such as a room or a reschedule. Never client information.</dd>
+</dl>
+<p>The sessions table's columns are <b class="ui">Date</b>, <b class="ui">Supervisees</b> (with the notes underneath), <b class="ui">Kind</b>, <b class="ui">Format</b>, <b class="ui">Length</b>, and <b class="ui">Fees</b>. On a narrow window, Format and then Kind hide to make room.</p>
+
+<h2 id="if-something-looks-wrong">If something looks wrong<a class="anchor" href="#if-something-looks-wrong" aria-label="Link to this section">¶</a></h2>
+<dl class="fields">
+  <dt>A supervisee has no card</dt>
+  <dd>They're archived, or their <b class="ui">Active to</b> date has passed. Open <b class="ui">Supervisees…</b> (tick <b class="ui">Show archived</b> if needed) to check. Their sessions are still in the table and in reports.</dd>
+  <dt>A supervisee isn't in the Add Supervisee menu</dt>
+  <dd>They're archived, or already on this session. Unarchive them in <b class="ui">Supervisees…</b>.</dd>
+  <dt>The balance looks too high</dt>
+  <dd>Check that each payment was recorded on Income with the <b class="ui">Supervision</b> source and the right supervisee chosen. A payment recorded under another source, or for another supervisee, doesn't reduce this balance.</dd>
+  <dt>The balance looks too low, or Prepaid unexpectedly</dt>
+  <dd>Look for sessions whose fee is blank when it shouldn't be, or a payment recorded twice. Remember that balances cover every year, so a payment from last year can affect this year's figure.</dd>
+  <dt>Credited hours seem low</dt>
+  <dd>Sessions logged as <b class="ui">Group</b> count at the group credit ratio, and group credit stops at its limit; the breakdown line on the card shows both. Sessions before you started using Fathom aren't counted unless you log them.</dd>
+  <dt>The card says the Board's supervision figures are missing</dt>
+  <dd>Open <span class="menu">Taxes ▸ Tax Figures</span> and check the three <code>supervision.ms</code> figures. The <a href="taxes.html">Taxes</a> chapter explains Tax Figures.</dd>
+  <dt>Fathom's hours don't match the Board's log</dt>
+  <dd>Run the <a href="#supervision-log">Supervision Log</a> for the same dates and compare it session by session. Fathom is your own record; the Board's log and the Board's review decide what counts.</dd>
+</dl></article><nav class="pager" aria-label="Previous and next"><a class="prev" href="health.html"><span class="dir">Previous</span>Health</a><a class="next" href="licenses-ce.html"><span class="dir">Next</span>Licenses &amp; CE</a></nav></main>
+<footer>Fathom Practice organizes your figures for you and your tax preparer. It isn't tax, legal, or financial advice. © 2026 Christopher Austin</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Income · Fathom Practice Guide</title>
+<meta name="description" content="Record payouts and payments, see their set-asides, and keep gross, split, fees, and net straight.">
+<style>
+:root { --ink:#000; --paper:#FFF5E0; --surface:#FFF; --yellow:#FFD84D; --graphite:#484848;
+  --pink:#FF8FAB; --orange:#FFB35C; --green:#7ED957; --cyan:#6FD0E0; --purple:#B79CFF; --hint:#4B3BD6; }
+* { box-sizing: border-box; }
+html { scroll-padding-top: 16px; }
+body { margin:0; background:var(--paper); color:var(--ink);
+  font: 500 17px/1.6 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
+a { color: var(--ink); text-decoration-thickness: 2px; text-underline-offset: 2px; }
+a:hover { background: var(--yellow); }
+.skip { position:absolute; left:-999px; }
+.skip:focus { left:16px; top:16px; background:var(--yellow); padding:6px 10px; border:2px solid var(--ink); z-index:2; }
+.site { display:grid; grid-template-columns: 290px minmax(0, 1fr); gap: 32px; max-width: 1240px; margin: 0 auto; padding: 32px 20px 64px; }
+.masthead { grid-column: 1 / -1; background: var(--yellow); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink);
+  padding: 14px 20px; display:flex; flex-wrap:wrap; align-items: baseline; gap: 6px 18px; }
+.masthead .name { font-size: 24px; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; text-decoration: none; }
+.masthead .name:hover { background: none; }
+.masthead .sub { color: var(--graphite); font-weight: 600; }
+.masthead nav { margin-left: auto; font-size: 15px; font-weight: 700; }
+.masthead nav a { margin-left: 14px; }
+.toc { align-self: start; position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto;
+  background: var(--surface); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); padding: 14px 16px; font-size: 15px; }
+.toc summary { font-weight: 900; letter-spacing: 1.2px; text-transform: uppercase; font-size: 14px; cursor: pointer; }
+.toc h2 { font-size: 12px; letter-spacing: 1.3px; text-transform: uppercase; color: var(--graphite); margin: 14px 0 4px; }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc li { margin: 2px 0; }
+.toc a { text-decoration: none; display:block; padding: 2px 6px; border: 2px solid transparent; }
+.toc a[aria-current="page"] { background: var(--yellow); border-color: var(--ink); font-weight: 800; }
+.toc .num { display:inline-block; min-width: 1.6em; color: var(--graphite); font-variant-numeric: tabular-nums; }
+main { min-width: 0; }
+article { background: var(--surface); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); padding: 28px 36px 36px; }
+h1 { font-size: 34px; line-height: 1.15; font-weight: 900; margin: 0 0 6px; }
+.kicker { font-size: 13px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; color: var(--graphite); margin: 0 0 4px; }
+.lede { font-size: 19px; color: var(--ink); margin: 10px 0 18px; }
+h2 { font-size: 23px; font-weight: 900; margin: 36px 0 8px; padding-top: 14px; border-top: 3px solid var(--ink); }
+h3 { font-size: 18px; font-weight: 800; margin: 24px 0 6px; }
+h2 a.anchor, h3 a.anchor { text-decoration: none; color: var(--graphite); margin-left: 6px; font-weight: 600; opacity: 0; }
+h2:hover a.anchor, h3:hover a.anchor { opacity: 1; }
+.sections { background: var(--paper); border: 2px solid var(--ink); padding: 10px 16px; margin: 16px 0 8px; font-size: 15px; }
+.sections strong { font-size: 12px; letter-spacing: 1.3px; text-transform: uppercase; }
+.sections ul { margin: 6px 0 0; padding-left: 20px; columns: 2; column-gap: 28px; }
+ol.steps { counter-reset: step; list-style: none; padding-left: 0; }
+ol.steps > li { counter-increment: step; position: relative; padding-left: 44px; margin: 10px 0; }
+ol.steps > li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px;
+  background: var(--yellow); border: 2px solid var(--ink); font-weight: 900; text-align: center; line-height: 26px; }
+.result { display: block; color: var(--graphite); font-size: 16px; margin-top: 2px; }
+b.ui { font-weight: 800; }
+.menu { font-weight: 800; white-space: nowrap; }
+kbd { font: 700 14px/1 ui-monospace, "SF Mono", Menlo, monospace; background: var(--surface); border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink); padding: 2px 6px; white-space: nowrap; }
+code { font: 600 15px ui-monospace, "SF Mono", Menlo, monospace; background: var(--paper); border: 1.5px solid var(--ink); padding: 1px 5px; }
+aside { border: 3px solid var(--ink); padding: 12px 18px; margin: 20px 0; box-shadow: 4px 4px 0 var(--ink); }
+aside h3 { margin: 0 0 6px; font-size: 15px; letter-spacing: 1px; text-transform: uppercase; }
+aside p:last-child, aside ul:last-child { margin-bottom: 0; }
+aside.plain { background: #E6F7FA; }
+aside.cpa { background: #F0EAFF; }
+aside.privacy { background: #FFE6EE; }
+aside.note { background: var(--paper); box-shadow: none; border-width: 2px; }
+dl.fields { margin: 12px 0; }
+dl.fields dt { font-weight: 800; margin-top: 12px; }
+dl.fields dd { margin: 2px 0 0 0; padding-left: 16px; border-left: 3px solid var(--yellow); }
+table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 16px; }
+th { background: var(--ink); color: #fff; text-align: left; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; padding: 8px 10px; }
+td { border-bottom: 1.5px solid var(--ink); padding: 8px 10px; vertical-align: top; }
+tr:nth-child(even) td { background: var(--paper); }
+figure.shot { margin: 22px 0; }
+figure.shot img { max-width: 100%; max-height: 640px; width: auto; height: auto; border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); background: var(--paper); display:block; }
+figure.shot .missing { border: 3px dashed var(--graphite); padding: 18px; color: var(--graphite); font-size: 14px; background: var(--paper); }
+figcaption { font-size: 15px; color: var(--graphite); margin-top: 10px; }
+.pager { display: flex; justify-content: space-between; gap: 16px; margin-top: 28px; }
+.pager a { flex: 1; background: var(--surface); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); padding: 10px 14px; text-decoration: none; font-weight: 800; }
+.pager a:hover { background: var(--yellow); }
+.pager .dir { display:block; font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--graphite); font-weight: 700; }
+.pager .next { text-align: right; }
+.contents-part { margin: 26px 0 6px; font-size: 13px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--graphite); border: 0; padding: 0; }
+.contents li { margin: 10px 0; }
+.contents a { font-weight: 800; }
+.contents .summary { display:block; color: var(--graphite); font-size: 15px; }
+.start { display:inline-block; background: var(--yellow); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink);
+  padding: 8px 16px; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; text-decoration: none; }
+footer { grid-column: 1 / -1; color: var(--graphite); font-size: 14px; }
+.chapter + .chapter { margin-top: 40px; }
+@media (max-width: 960px) {
+  .site { grid-template-columns: 1fr; gap: 20px; padding-top: 16px; }
+  /* On a narrow screen the chapter comes first and the contents after it. */
+  .masthead { order: 1; } main { order: 2; } .site > nav { order: 3; } footer { order: 4; }
+  .masthead nav { margin-left: 0; } .masthead nav a { margin: 0 14px 0 0; }
+  .toc { position: static; max-height: none; }
+  article { padding: 20px 18px 26px; }
+  .sections ul { columns: 1; }
+}
+@page { size: letter; margin: 0.6in 0.65in; }
+@media print {
+  body { background: #fff; font-size: 11pt; }
+  .print-contents { break-after: page; }
+  .site { display: block; padding: 0; max-width: none; }
+  .toc, .pager, .masthead nav, .skip, h2 a.anchor, h3 a.anchor { display: none; }
+  .masthead, article, aside, figure.shot img, .pager a, kbd { box-shadow: none; }
+  article { border: 0; padding: 0; }
+  .chapter { break-before: page; }
+  a { text-decoration: none; }
+  figure, aside, table { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the guide</a>
+<div class="site">
+<header class="masthead"><a class="name" href="index.html">Fathom Practice Guide</a><span class="sub">The user guide for Fathom Practice 1.0</span>
+<nav><a href="../index.html">Support</a><a href="../privacy.html">Privacy</a></nav></header>
+<nav aria-label="Guide contents"><details class="toc" open><summary>Contents</summary><ol><li><a href="index.html">Guide home</a></li><li><a href="all.html">The whole guide on one page</a></li></ol><h2>Start here</h2><ol><li><a href="welcome.html"><span class="num">1</span>Welcome</a></li><li><a href="getting-started.html"><span class="num">2</span>Getting Started</a></li><li><a href="working-in-fathom.html"><span class="num">3</span>Working in Fathom</a></li></ol><h2>Money</h2><ol><li><a href="income.html" aria-current="page"><span class="num">4</span>Income</a></li><li><a href="expenses.html"><span class="num">5</span>Expenses</a></li><li><a href="mileage.html"><span class="num">6</span>Mileage</a></li><li><a href="importing.html"><span class="num">7</span>Importing from your bank</a></li></ol><h2>Taxes and planning</h2><ol><li><a href="taxes.html"><span class="num">8</span>Taxes</a></li><li><a href="set-asides.html"><span class="num">9</span>Set-asides</a></li><li><a href="retirement.html"><span class="num">10</span>Retirement</a></li><li><a href="health.html"><span class="num">11</span>Health</a></li></ol><h2>Your practice</h2><ol><li><a href="supervision.html"><span class="num">12</span>Supervision</a></li><li><a href="licenses-ce.html"><span class="num">13</span>Licenses &amp; CE</a></li><li><a href="resources.html"><span class="num">14</span>Therapy Resources</a></li></ol><h2>Seeing where you stand</h2><ol><li><a href="dashboard.html"><span class="num">15</span>The Dashboard</a></li><li><a href="reports.html"><span class="num">16</span>Reports</a></li><li><a href="year-end.html"><span class="num">17</span>The year-end</a></li></ol><h2>Keeping your data safe</h2><ol><li><a href="backups.html"><span class="num">18</span>Backups, restoring, and moving to a new Mac</a></li><li><a href="privacy-app-lock.html"><span class="num">19</span>Privacy, security, and app lock</a></li><li><a href="settings.html"><span class="num">20</span>Settings reference</a></li></ol><h2>Appendices</h2><ol><li><a href="shortcuts.html"><span class="num">A</span>Keyboard shortcuts</a></li><li><a href="glossary.html"><span class="num">B</span>Glossary</a></li><li><a href="cpa-questions.html"><span class="num">C</span>Questions to bring to your CPA</a></li><li><a href="troubleshooting.html"><span class="num">D</span>Troubleshooting and known limitations</a></li><li><a href="help.html"><span class="num">E</span>Getting help</a></li></ol></details></nav>
+<main id="content"><article><p class="kicker">Chapter 4 · Money</p><h1>Income</h1><p class="lede">Income is where you record every payment your practice receives: payouts from the group practice, deposits from your own practice, supervision fees, and anything else. Each record keeps the gross amount, what the practice kept, and what reached your account, and shows at once how much of it to set aside for taxes, retirement, and health. The totals here feed the Dashboard, Taxes, Set-asides, Supervision balances, and every report.</p><nav class="sections" aria-label="In this chapter"><strong>In this chapter</strong><ul><li><a href="#before-you-start">Before you start</a></li><li><a href="#the-income-screen">The Income screen at a glance</a></li><li><a href="#record-a-group-practice-payout">Record a payout from the group practice</a></li><li><a href="#record-other-kinds-of-income">Record individual practice, supervision, and other income</a></li><li><a href="#see-the-set-asides">See the set-asides for a payout</a></li><li><a href="#edit-a-record">Edit a record</a></li><li><a href="#duplicate-delete-undo">Duplicate, delete, and undo</a></li><li><a href="#edit-several-records">Edit several records at once</a></li><li><a href="#find-a-record">Find a record</a></li><li><a href="#add-or-change-an-account">Add or change an account</a></li><li><a href="#fields">Fields</a></li><li><a href="#if-something-looks-wrong">If something looks wrong</a></li></ul></nav>
+
+<h2 id="before-you-start">Before you start<a class="anchor" href="#before-you-start" aria-label="Link to this section">¶</a></h2>
+<ul>
+  <li><strong>Add the accounts money arrives in.</strong> Fathom can record income without an account, but naming the account (for example, Business checking at Sample Bank) makes imports, set-aside transfers, and your preparer's questions easier. See <a href="getting-started.html">Getting Started</a> and <a href="#add-or-change-an-account">Add or change an account</a> below.</li>
+  <li><strong>Set your set-aside rates</strong> in <span class="menu">Settings ▸ Set-asides</span>, so each payout shows how much to move aside. Without a rate, a bucket reads <b class="ui">Rate not set</b>. See <a href="getting-started.html#set-your-set-aside-rates">Set your set-aside rates</a>.</li>
+  <li><strong>If you supervise,</strong> add your supervisees first (<b class="ui">Supervisees…</b> on this screen, or the Supervision screen), because a supervision payment must name who paid. See <a href="supervision.html">Supervision</a>.</li>
+</ul>
+
+<h2 id="the-income-screen">The Income screen at a glance<a class="anchor" href="#the-income-screen" aria-label="Link to this section">¶</a></h2>
+<p>The screen shows the tax year chosen in the header's year picker. Records are grouped by month, newest first. Each month's heading shows its total net and how many records it holds, such as <code>$4,106.50 · 6 records</code> for November.</p>
+<ul>
+  <li><strong>The table</strong> has five columns: <b class="ui">Date</b>, <b class="ui">Source</b> (with the supervisee or the reference on a second line), <b class="ui">Channel</b>, <b class="ui">Account</b>, and <b class="ui">Net</b>. When the window is narrow, Channel and then Account hide to make room for the inspector. Click a column title to sort within each month.</li>
+  <li><strong>The action strip</strong> above the table has <b class="ui">Import…</b> (bring in a bank statement; see <a href="importing.html">Importing from your bank</a>), <b class="ui">Supervisees…</b>, and <b class="ui">Accounts…</b>. At its right end are the year's total net and the number of records.</li>
+  <li><strong>The inspector</strong> on the right shows the selected record, or a new one. Press <kbd>⌥⌘I</kbd> to hide or show it.</li>
+</ul>
+
+<figure class="shot" id="fig-income-screen"><img src="images/income-screen.png" alt="The Income screen: payouts grouped by month, with the selected payout in the inspector." loading="lazy"><figcaption>The Income screen: payouts grouped by month, with the selected payout in the inspector.</figcaption></figure>
+
+<h2 id="record-a-group-practice-payout">Record a payout from the group practice<a class="anchor" href="#record-a-group-practice-payout" aria-label="Link to this section">¶</a></h2>
+<p>A group practice usually collects from clients and insurers, keeps its share (the split) and sometimes a fee, and pays you the rest. Record the payout with all three numbers from the practice's payout statement, so Fathom has both the gross and what you actually received.</p>
+<p>In this example, Morgan Hale records the November 16 payout: 20 sessions at $120, a 35% split, and a $1.25 fee per session.</p>
+<ol class="steps">
+  <li>Click <b class="ui">Income</b> in the sidebar, then press <kbd>⌘N</kbd> (or <kbd>⇧⌘I</kbd> from any screen). <span class="result">The inspector shows <b class="ui">NEW INCOME</b> with the cursor in <b class="ui">Date received</b>.</span></li>
+  <li>Type the date the money arrived, such as <code>11/16</code> or <code>t</code> for today, and press Return. <span class="result">The field shows the full date, and the long date appears under it.</span></li>
+  <li>Choose <b class="ui">Group practice</b> from <b class="ui">Source</b>. <span class="result">If you've recorded a Group practice payout before, Fathom fills in the channel and account you used last time.</span></li>
+  <li>Choose the <b class="ui">Channel</b>, such as <b class="ui">Bank transfer</b>.</li>
+  <li>Choose the <b class="ui">Deposit account</b>, such as <b class="ui">Business checking</b>.</li>
+  <li>Type the <b class="ui">Gross</b>: <code>2400</code>.</li>
+  <li>Type the <b class="ui">Practice split</b>: <code>840</code>.</li>
+  <li>Type the <b class="ui">Fees</b>: <code>25</code>. <span class="result"><b class="ui">Net received</b> fills in as $1,535.00, and the note under the section reads “Net received is filled in as gross − split − fees.”</span></li>
+  <li>Check the <b class="ui">Set-asides</b> card, which shows each bucket at its rate and what's left for operating (see <a href="#see-the-set-asides">See the set-asides for a payout</a>).</li>
+  <li>Optionally type a <b class="ui">Reference</b>, such as <code>Payout 11/16</code>.</li>
+  <li>Press <kbd>⌘↩</kbd> or click <b class="ui">SAVE</b>. <span class="result">The record joins the table, its row flashes yellow, and a message at the bottom of the window shows the set-asides, such as “Set aside: Taxes $383.75 · Retirement $153.50 · Health $92.10.”</span></li>
+</ol>
+<aside class="note"><p>Press <kbd>⇧⌘↩</kbd> (<b class="ui">Save and New</b>) instead to save and start the next payout straight away. Typing amounts: <code>2400</code>, <code>2,400</code>, <code>$2,400.00</code>, and <code>2400.5</code> all work. See <a href="working-in-fathom.html#typing-amounts">Typing amounts</a> and <a href="working-in-fathom.html#typing-dates">Typing dates</a>.</p></aside>
+
+<h3 id="when-net-doesnt-match">When the deposit doesn't match gross − split − fees<a class="anchor" href="#when-net-doesnt-match" aria-label="Link to this section">¶</a></h3>
+<p>Net received follows gross, split, and fees until you type in it yourself. If the amount that actually reached your account is different (a rounding adjustment, a correction from an earlier payout), type the real deposit in <b class="ui">Net received</b>. Fathom keeps your number and shows a warning such as “Net is $2.00 less than gross − split − fees ($1,535.00).” You can still save. Clear <b class="ui">Net received</b> to go back to the filled-in amount.</p>
+
+<h2 id="record-other-kinds-of-income">Record individual practice, supervision, and other income<a class="anchor" href="#record-other-kinds-of-income" aria-label="Link to this section">¶</a></h2>
+<p>Fathom has four income sources. You choose one for every record; the list can't be changed.</p>
+<dl class="fields">
+  <dt>Group practice</dt>
+  <dd>Payouts from the group practice you contract with.</dd>
+  <dt>Individual practice</dt>
+  <dd>Money from your own clients outside the group practice, such as a month-end deposit of payments you collected. Record the deposit, never who paid it.</dd>
+  <dt>Supervision</dt>
+  <dd>Fees supervisees pay you. Only this source has a <b class="ui">Supervisee</b> field, and it must be filled in.</dd>
+  <dt>Other</dt>
+  <dd>Business income that fits none of the above, such as a speaking fee.</dd>
+</dl>
+
+<h3 id="record-individual-practice-income">Individual practice income<a class="anchor" href="#record-individual-practice-income" aria-label="Link to this section">¶</a></h3>
+<ol class="steps">
+  <li>Press <kbd>⌘N</kbd>.</li>
+  <li>Type the date, such as <code>11/28</code>.</li>
+  <li>Choose <b class="ui">Individual practice</b> from <b class="ui">Source</b>, then the <b class="ui">Channel</b> (such as <b class="ui">Check</b>) and the <b class="ui">Deposit account</b>.</li>
+  <li>Type the amount deposited in <b class="ui">Net received</b>. Leave <b class="ui">Gross</b>, <b class="ui">Practice split</b>, and <b class="ui">Fees</b> blank unless a processor took a fee you want to record (then type the gross and the fee, and let Fathom work out the net).</li>
+  <li>Type a non-identifying <b class="ui">Reference</b>, such as <code>Month-end deposit</code>, and press <kbd>⌘↩</kbd>.</li>
+</ol>
+
+<h3 id="record-a-supervision-payment">A supervision payment<a class="anchor" href="#record-a-supervision-payment" aria-label="Link to this section">¶</a></h3>
+<ol class="steps">
+  <li>Press <kbd>⌘N</kbd> and type the date, such as <code>11/10</code>.</li>
+  <li>Choose <b class="ui">Supervision</b> from <b class="ui">Source</b>. <span class="result">A <b class="ui">Supervisee</b> field appears.</span></li>
+  <li>Choose the supervisee, such as <b class="ui">Riley Chen</b>. <span class="result">Fathom fills in the channel Riley used last time, such as <b class="ui">Zelle</b>.</span> If the list is empty, the inspector shows “No supervisees yet.” with an <b class="ui">Add Supervisee…</b> button that opens the Supervisees list with a new row ready.</li>
+  <li>Check the <b class="ui">Channel</b> and <b class="ui">Deposit account</b>.</li>
+  <li>Type the payment in <b class="ui">Net received</b>, such as <code>240</code>, and press <kbd>⌘↩</kbd>.</li>
+</ol>
+<p>Supervision payments count toward each supervisee's balance on the Supervision screen, so a supervisee who has paid for every session shows as Settled. See <a href="supervision.html">Supervision</a>.</p>
+
+<h2 id="see-the-set-asides">See the set-asides for a payout<a class="anchor" href="#see-the-set-asides" aria-label="Link to this section">¶</a></h2>
+<p>Once the inspector has a valid date and a net amount over $0.00, a <b class="ui">Set-asides</b> card appears below the amounts. It splits the net at the rates in effect on the payout's date:</p>
+<ul>
+  <li>One line per bucket with its rate, such as <b class="ui">Taxes (25%)</b> $383.75, <b class="ui">Retirement (10%)</b> $153.50, and <b class="ui">Health (6%)</b> $92.10.</li>
+  <li><b class="ui">Operating</b>: what's left for running the practice and paying yourself, here $905.65.</li>
+  <li>A bucket without a rate on that date shows <b class="ui">Rate not set</b>, and Operating then reads <b class="ui">Unavailable</b>, since what's left can't be known. If the rates on that date add up to more than 100%, the card says so and points to <span class="menu">Settings ▸ Set-asides</span>.</li>
+</ul>
+<p>When you save a <em>new</em> record, the same split appears for a few seconds as a message at the bottom of the window. Click it to open the Set-asides screen, where you record the transfers. The split is a suggestion to act on; Fathom doesn't move any money. See <a href="set-asides.html">Set-asides</a>.</p>
+
+<figure class="shot" id="fig-income-saved-split"><img src="images/income-saved-split.png" alt="After saving a new payout, its set-asides show at the bottom of the window. Click the message to open Set-asides." loading="lazy"><figcaption>After saving a new payout, its set-asides show at the bottom of the window. Click the message to open Set-asides.</figcaption></figure>
+
+<h2 id="edit-a-record">Edit a record<a class="anchor" href="#edit-a-record" aria-label="Link to this section">¶</a></h2>
+<ol class="steps">
+  <li>Click the record in the table. <span class="result">The inspector shows it, titled <b class="ui">INCOME</b>.</span></li>
+  <li>Change any field. <span class="result">An <b class="ui">Edited</b> badge appears in the inspector's header.</span></li>
+  <li>Press <kbd>⌘↩</kbd> to save, or <kbd>⎋</kbd> (<b class="ui">Revert</b>) to put it back as it was.</li>
+</ol>
+<p>If you click another record without saving, Fathom saves your change for you when it's valid. If something must be fixed first, the selection stays and the problem shows under its field. See <a href="working-in-fathom.html#the-inspector">The inspector</a>.</p>
+
+<h2 id="duplicate-delete-undo">Duplicate, delete, and undo<a class="anchor" href="#duplicate-delete-undo" aria-label="Link to this section">¶</a></h2>
+<ul>
+  <li><strong>Duplicate:</strong> select a record and press <kbd>⌘D</kbd> (<span class="menu">Edit ▸ Duplicate</span>). The inspector starts a new record with the same source, supervisee, channel, account, amounts, and notes, dated today, with the reference left blank. Change what's different and save. This is the quickest way to record the next payout from the same practice.</li>
+  <li><strong>Delete:</strong> select a record and press <kbd>⌫</kbd>, click <b class="ui">Delete</b> in the inspector, or choose <span class="menu">Edit ▸ Delete Income</span>. A single record is deleted without a question.</li>
+  <li><strong>Undo:</strong> <kbd>⌘Z</kbd> undoes the last add, edit, or delete, and <kbd>⇧⌘Z</kbd> redoes it. The Edit menu names the action, such as <b class="ui">Undo Delete Income</b>. See <a href="working-in-fathom.html#undo">Undo and redo</a>.</li>
+</ul>
+
+<h2 id="edit-several-records">Edit several records at once<a class="anchor" href="#edit-several-records" aria-label="Link to this section">¶</a></h2>
+<p>To move a run of payouts to a different account, or correct a channel on many records:</p>
+<ol class="steps">
+  <li>Select the records: <kbd>⌘</kbd>-click each one, or click the first and <kbd>⇧</kbd>-click the last. <span class="result">The inspector changes to <b class="ui">6 Income Records Selected</b> (with the count you chose) and their total net.</span></li>
+  <li>Set <b class="ui">Account</b> (or <b class="ui">No account</b>) and <b class="ui">Channel</b> as needed. Each starts by showing the shared value, such as “Business checking (all)”, or <b class="ui">Mixed</b>; a field left as it is doesn't change.</li>
+  <li>Click <b class="ui">APPLY</b> or press <kbd>⌘↩</kbd>. <span class="result">Every selected record changes together, and one <kbd>⌘Z</kbd> undoes the whole edit.</span></li>
+</ol>
+<p>Fathom checks each record before anything saves. If even one couldn't take the change, nothing changes and a message explains why, such as “Nothing was changed. 1 of 6 couldn't take this edit: …”. <b class="ui">Clear</b> resets the fields. <b class="ui">Delete…</b> deletes all the selected records after asking “Delete 6 income records?”; <span class="menu">Edit ▸ Undo</span> puts them back. Only Account and Channel can be changed together; change dates, sources, and amounts one record at a time. See <a href="working-in-fathom.html#editing-several-records">Editing several records</a>.</p>
+
+<h2 id="find-a-record">Find a record<a class="anchor" href="#find-a-record" aria-label="Link to this section">¶</a></h2>
+<p>Press <kbd>⌘F</kbd> and type in the header's search box. Income searches the source, supervisee, reference, and notes, and an amount you type matches the gross, split, fees, or net exactly (<code>1535</code> finds the November 16 payout). Choose the year or <b class="ui">All</b> beside the box to search one tax year or every year. Press <kbd>⎋</kbd> to clear the search. See <a href="working-in-fathom.html#search">Search</a>.</p>
+<p>When you click a total on a report or the Dashboard, Income opens showing only the records behind it, with a yellow strip such as “Showing Group practice · 2026”. Click <b class="ui">Show All</b> to see the whole year, or press <kbd>⌘[</kbd> to go back. See <a href="working-in-fathom.html#following-a-total">Following a total</a>.</p>
+
+<h2 id="add-or-change-an-account">Add or change an account<a class="anchor" href="#add-or-change-an-account" aria-label="Link to this section">¶</a></h2>
+<p>Click <b class="ui">Accounts…</b> in the action strip. The list is shared with Expenses, Set-asides, and imports. Press <kbd>⌘N</kbd> or <b class="ui">New</b>, fill in the fields, and press <kbd>⌘↩</kbd>:</p>
+<dl class="fields">
+  <dt>Name</dt>
+  <dd>What you call it, such as <code>Business checking</code>. Required, and no two accounts can share a name.</dd>
+  <dt>Kind</dt>
+  <dd><b class="ui">Checking</b>, <b class="ui">Savings</b>, <b class="ui">Credit card</b>, <b class="ui">Payment app</b>, <b class="ui">Cash</b>, or <b class="ui">Other</b>.</dd>
+  <dt>Institution</dt>
+  <dd>Optional, such as <code>Sample Bank</code>.</dd>
+  <dt>Last 4 digits</dt>
+  <dd>Optional, exactly four digits, such as <code>1234</code>. Only the last four are ever stored; never type a full account number.</dd>
+  <dt>Business account</dt>
+  <dd>On for accounts used for the practice. Turn it off for a personal account; the list then marks it Personal.</dd>
+  <dt>Notes</dt>
+  <dd>Optional.</dd>
+</dl>
+<p>An account you no longer use can be archived: it disappears from the pickers, and the records that use it keep it. <b class="ui">Delete…</b> works only while no record uses it; otherwise Fathom explains and offers <b class="ui">Archive</b>. See <a href="working-in-fathom.html#lists-you-manage">Lists you manage</a>.</p>
+
+<h2 id="fields">Fields<a class="anchor" href="#fields" aria-label="Link to this section">¶</a></h2>
+<dl class="fields">
+  <dt>Date received</dt>
+  <dd>The date the money reached you. Required. Accepts <code>t</code>, <code>y</code>, <code>11/16</code>, <code>t-1</code>, and full dates; <kbd>↑</kbd> and <kbd>↓</kbd> move it a day.</dd>
+  <dt>Source</dt>
+  <dd><b class="ui">Group practice</b>, <b class="ui">Individual practice</b>, <b class="ui">Supervision</b>, or <b class="ui">Other</b>. Required.</dd>
+  <dt>Supervisee</dt>
+  <dd>Only for Supervision, and then required: who paid.</dd>
+  <dt>Channel</dt>
+  <dd>How it was paid: <b class="ui">Zelle</b>, <b class="ui">Bank transfer</b>, <b class="ui">Venmo</b>, <b class="ui">PayPal</b>, <b class="ui">Cash App</b>, <b class="ui">Check</b>, <b class="ui">Cash</b>, or <b class="ui">Other</b>. Required. Taxes ▸ Overview uses it to match payment-app 1099 forms.</dd>
+  <dt>Deposit account</dt>
+  <dd>Where the money landed, or <b class="ui">None</b>.</dd>
+  <dt>Gross</dt>
+  <dd>The full amount before the practice took its share. Optional, but record it for practice payouts.</dd>
+  <dt>Practice split</dt>
+  <dd>The practice's share. Optional; blank counts as $0.00.</dd>
+  <dt>Fees</dt>
+  <dd>Other amounts taken out, such as a per-session or processing fee. Optional; blank counts as $0.00.</dd>
+  <dt>Net received</dt>
+  <dd>What actually reached your account. Required, and more than $0.00. Filled in as gross − split − fees once a gross is entered, until you type your own.</dd>
+  <dt>Set-asides</dt>
+  <dd>Not a field: the split of the net at your set-aside rates on that date.</dd>
+  <dt>Reference</dt>
+  <dd>Optional: a payout or batch label, such as <code>Payout 11/16</code>. No client names or details.</dd>
+  <dt>Notes</dt>
+  <dd>Optional, up to several lines. No client names or details.</dd>
+</dl>
+
+<h3 id="problems-and-warnings">Problems and warnings<a class="anchor" href="#problems-and-warnings" aria-label="Link to this section">¶</a></h3>
+<p>A <strong>problem</strong> must be fixed before the record can save; it appears once you've touched the field or tried to save. A <strong>warning</strong> is worth a look, but you can save anyway. See <a href="working-in-fathom.html#the-inspector">The inspector</a>.</p>
+<table>
+  <thead><tr><th>Message</th><th>Kind</th><th>What to do</th></tr></thead>
+  <tbody>
+    <tr><td>Enter the date received. / Not a date. Try t, y, 10/3, or 2026-10-03.</td><td>Problem</td><td>Type a date Fathom can read.</td></tr>
+    <tr><td>Choose a source.</td><td>Problem</td><td>Pick one of the four sources.</td></tr>
+    <tr><td>Choose the supervisee for supervision income.</td><td>Problem</td><td>Pick the supervisee, or add one with <b class="ui">Add Supervisee…</b>.</td></tr>
+    <tr><td>Choose how it was paid.</td><td>Problem</td><td>Pick a channel.</td></tr>
+    <tr><td>Enter the net amount received. / Net must be more than $0.00.</td><td>Problem</td><td>Type the deposit, or a gross so net fills in.</td></tr>
+    <tr><td>Can't be negative. / Use digits, with an optional $ and commas.</td><td>Problem</td><td>Fix the amount's typing.</td></tr>
+    <tr><td>Net is $2.00 more (or less) than gross − split − fees (…).</td><td>Warning</td><td>Check the payout statement; save if the deposit really differs.</td></tr>
+    <tr><td>Possible duplicate: another record has the same source, date, and net.</td><td>Warning</td><td>Search for the other record; delete one if it was entered twice (for example, typed and also imported).</td></tr>
+    <tr><td>This date is in 2025, not the selected tax year (2026).</td><td>Warning</td><td>Fix the date, or click <b class="ui">Switch to 2025</b> to view that year.</td></tr>
+    <tr><td>This date is in the future.</td><td>Warning</td><td>Check the date.</td></tr>
+    <tr><td>This supervisee's supervision ended 2026-06-30.</td><td>Warning</td><td>Fine for a late payment; otherwise check the supervisee.</td></tr>
+  </tbody>
+</table>
+
+<aside class="plain"><h3 id="plain-1099-income">In plain terms: 1099 contractor income<a class="anchor" href="#plain-1099-income" aria-label="Link to this section">¶</a></h3><p>As an independent contractor, no one withholds tax from what you're paid. Everything you earn in the practice is business income that you report on Schedule C (Form 1040), and you pay income tax and self-employment tax on the profit, usually through quarterly estimated payments (Form 1040-ES). A practice that pays you as a contractor generally sends a Form 1099-NEC after the year ends, and payment apps may send a Form 1099-K. You report all your business income whether or not a form arrives. That's why Fathom asks you to record every payment as it comes in, and why it suggests setting part of each one aside.</p></aside>
+
+<aside class="plain"><h3 id="plain-gross-and-net">In plain terms: Gross, split, fees, and net<a class="anchor" href="#plain-gross-and-net" aria-label="Link to this section">¶</a></h3><p><strong>Gross</strong> is everything collected for your work. The <strong>practice split</strong> is the share the group practice keeps under your contract, and <strong>fees</strong> are anything else taken out first. <strong>Net</strong> is what lands in your account. They matter because the 1099-NEC a practice sends may report either your gross or your net, and the two treatments look different on Schedule C: if the form reports gross, the split and fees may be deductible business costs; if it reports net, they were never your income. Fathom keeps all three numbers so you and your preparer can see both. Its own planning figures, the Schedule C summary report and the tax estimates, count income at <em>net received</em>, with the split and fees already out. Taxes ▸ Overview compares each 1099 form with both your gross and your net totals, so record the gross on practice payouts to make that check work.</p></aside>
+
+<aside class="cpa"><h3 id="cpa-income">Ask your CPA<a class="anchor" href="#cpa-income" aria-label="Link to this section">¶</a></h3>
+<ul>
+  <li>If the practice's 1099-NEC reports gross, where should the practice split and fees go on Schedule C (for example, as commissions and fees), and how should your net-based records be reconciled to it?</li>
+  <li>Is supervision income part of the same business as your clinical work, or a separate Schedule C? And individual practice income?</li>
+  <li>How should a Form 1099-K from a payment app be handled so supervision fees aren't counted twice?</li>
+  <li>Does any income you'd record as Other belong somewhere other than Schedule C?</li>
+</ul></aside>
+
+<aside class="privacy"><h3 id="privacy-income">Privacy<a class="anchor" href="#privacy-income" aria-label="Link to this section">¶</a></h3><p>Never put client information in an income record. Reference and Notes say “No client names or details” for a reason: use labels like <code>Payout 11/16</code> or <code>Month-end deposit</code>, never a client's name, initials, session details, or a payer's name that could identify a client. For individual practice income, record deposits, not individual client payments. Supervisees aren't clients, so their names are fine.</p></aside>
+
+<h2 id="if-something-looks-wrong">If something looks wrong<a class="anchor" href="#if-something-looks-wrong" aria-label="Link to this section">¶</a></h2>
+<dl class="fields">
+  <dt>Save does nothing, or the record won't let go when I click another row</dt>
+  <dd>A problem needs fixing. Look for the message under each field, starting at the top.</dd>
+  <dt>Net received stopped following gross</dt>
+  <dd>You typed in Net received, so Fathom keeps your number. Clear the field to have it filled in again.</dd>
+  <dt>A payout I just entered isn't in the table</dt>
+  <dd>Its date is probably in another tax year. Look for the year warning in the inspector and click <b class="ui">Switch to …</b>, or change the year in the header. A search or a yellow “Showing …” strip may also be hiding it; clear the search or click <b class="ui">Show All</b>.</dd>
+  <dt>The Set-asides card says Rate not set</dt>
+  <dd>No rate for that bucket covers the payout's date. Add one in <span class="menu">Settings ▸ Set-asides</span>; the payout's split updates on its own.</dd>
+  <dt>“That income source no longer exists.” or “The chosen supervisee or account no longer exists.”</dt>
+  <dd>Something the record pointed to was deleted while you were editing. Choose another and save again.</dd>
+  <dt>The Supervisee field is missing</dt>
+  <dd>It appears only when Source is Supervision.</dd>
+</dl></article><nav class="pager" aria-label="Previous and next"><a class="prev" href="working-in-fathom.html"><span class="dir">Previous</span>Working in Fathom</a><a class="next" href="expenses.html"><span class="dir">Next</span>Expenses</a></nav></main>
+<footer>Fathom Practice organizes your figures for you and your tax preparer. It isn't tax, legal, or financial advice. © 2026 Christopher Austin</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Working in Fathom · Fathom Practice Guide</title>
+<meta name="description" content="The habits every screen shares: the sidebar and tax year, tables, the inspector, typing values, lists, undo, search, and following a total.">
+<style>
+:root { --ink:#000; --paper:#FFF5E0; --surface:#FFF; --yellow:#FFD84D; --graphite:#484848;
+  --pink:#FF8FAB; --orange:#FFB35C; --green:#7ED957; --cyan:#6FD0E0; --purple:#B79CFF; --hint:#4B3BD6; }
+* { box-sizing: border-box; }
+html { scroll-padding-top: 16px; }
+body { margin:0; background:var(--paper); color:var(--ink);
+  font: 500 17px/1.6 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
+a { color: var(--ink); text-decoration-thickness: 2px; text-underline-offset: 2px; }
+a:hover { background: var(--yellow); }
+.skip { position:absolute; left:-999px; }
+.skip:focus { left:16px; top:16px; background:var(--yellow); padding:6px 10px; border:2px solid var(--ink); z-index:2; }
+.site { display:grid; grid-template-columns: 290px minmax(0, 1fr); gap: 32px; max-width: 1240px; margin: 0 auto; padding: 32px 20px 64px; }
+.masthead { grid-column: 1 / -1; background: var(--yellow); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink);
+  padding: 14px 20px; display:flex; flex-wrap:wrap; align-items: baseline; gap: 6px 18px; }
+.masthead .name { font-size: 24px; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; text-decoration: none; }
+.masthead .name:hover { background: none; }
+.masthead .sub { color: var(--graphite); font-weight: 600; }
+.masthead nav { margin-left: auto; font-size: 15px; font-weight: 700; }
+.masthead nav a { margin-left: 14px; }
+.toc { align-self: start; position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto;
+  background: var(--surface); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); padding: 14px 16px; font-size: 15px; }
+.toc summary { font-weight: 900; letter-spacing: 1.2px; text-transform: uppercase; font-size: 14px; cursor: pointer; }
+.toc h2 { font-size: 12px; letter-spacing: 1.3px; text-transform: uppercase; color: var(--graphite); margin: 14px 0 4px; }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc li { margin: 2px 0; }
+.toc a { text-decoration: none; display:block; padding: 2px 6px; border: 2px solid transparent; }
+.toc a[aria-current="page"] { background: var(--yellow); border-color: var(--ink); font-weight: 800; }
+.toc .num { display:inline-block; min-width: 1.6em; color: var(--graphite); font-variant-numeric: tabular-nums; }
+main { min-width: 0; }
+article { background: var(--surface); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); padding: 28px 36px 36px; }
+h1 { font-size: 34px; line-height: 1.15; font-weight: 900; margin: 0 0 6px; }
+.kicker { font-size: 13px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; color: var(--graphite); margin: 0 0 4px; }
+.lede { font-size: 19px; color: var(--ink); margin: 10px 0 18px; }
+h2 { font-size: 23px; font-weight: 900; margin: 36px 0 8px; padding-top: 14px; border-top: 3px solid var(--ink); }
+h3 { font-size: 18px; font-weight: 800; margin: 24px 0 6px; }
+h2 a.anchor, h3 a.anchor { text-decoration: none; color: var(--graphite); margin-left: 6px; font-weight: 600; opacity: 0; }
+h2:hover a.anchor, h3:hover a.anchor { opacity: 1; }
+.sections { background: var(--paper); border: 2px solid var(--ink); padding: 10px 16px; margin: 16px 0 8px; font-size: 15px; }
+.sections strong { font-size: 12px; letter-spacing: 1.3px; text-transform: uppercase; }
+.sections ul { margin: 6px 0 0; padding-left: 20px; columns: 2; column-gap: 28px; }
+ol.steps { counter-reset: step; list-style: none; padding-left: 0; }
+ol.steps > li { counter-increment: step; position: relative; padding-left: 44px; margin: 10px 0; }
+ol.steps > li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px;
+  background: var(--yellow); border: 2px solid var(--ink); font-weight: 900; text-align: center; line-height: 26px; }
+.result { display: block; color: var(--graphite); font-size: 16px; margin-top: 2px; }
+b.ui { font-weight: 800; }
+.menu { font-weight: 800; white-space: nowrap; }
+kbd { font: 700 14px/1 ui-monospace, "SF Mono", Menlo, monospace; background: var(--surface); border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink); padding: 2px 6px; white-space: nowrap; }
+code { font: 600 15px ui-monospace, "SF Mono", Menlo, monospace; background: var(--paper); border: 1.5px solid var(--ink); padding: 1px 5px; }
+aside { border: 3px solid var(--ink); padding: 12px 18px; margin: 20px 0; box-shadow: 4px 4px 0 var(--ink); }
+aside h3 { margin: 0 0 6px; font-size: 15px; letter-spacing: 1px; text-transform: uppercase; }
+aside p:last-child, aside ul:last-child { margin-bottom: 0; }
+aside.plain { background: #E6F7FA; }
+aside.cpa { background: #F0EAFF; }
+aside.privacy { background: #FFE6EE; }
+aside.note { background: var(--paper); box-shadow: none; border-width: 2px; }
+dl.fields { margin: 12px 0; }
+dl.fields dt { font-weight: 800; margin-top: 12px; }
+dl.fields dd { margin: 2px 0 0 0; padding-left: 16px; border-left: 3px solid var(--yellow); }
+table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 16px; }
+th { background: var(--ink); color: #fff; text-align: left; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; padding: 8px 10px; }
+td { border-bottom: 1.5px solid var(--ink); padding: 8px 10px; vertical-align: top; }
+tr:nth-child(even) td { background: var(--paper); }
+figure.shot { margin: 22px 0; }
+figure.shot img { max-width: 100%; max-height: 640px; width: auto; height: auto; border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); background: var(--paper); display:block; }
+figure.shot .missing { border: 3px dashed var(--graphite); padding: 18px; color: var(--graphite); font-size: 14px; background: var(--paper); }
+figcaption { font-size: 15px; color: var(--graphite); margin-top: 10px; }
+.pager { display: flex; justify-content: space-between; gap: 16px; margin-top: 28px; }
+.pager a { flex: 1; background: var(--surface); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); padding: 10px 14px; text-decoration: none; font-weight: 800; }
+.pager a:hover { background: var(--yellow); }
+.pager .dir { display:block; font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--graphite); font-weight: 700; }
+.pager .next { text-align: right; }
+.contents-part { margin: 26px 0 6px; font-size: 13px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--graphite); border: 0; padding: 0; }
+.contents li { margin: 10px 0; }
+.contents a { font-weight: 800; }
+.contents .summary { display:block; color: var(--graphite); font-size: 15px; }
+.start { display:inline-block; background: var(--yellow); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink);
+  padding: 8px 16px; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; text-decoration: none; }
+footer { grid-column: 1 / -1; color: var(--graphite); font-size: 14px; }
+.chapter + .chapter { margin-top: 40px; }
+@media (max-width: 960px) {
+  .site { grid-template-columns: 1fr; gap: 20px; padding-top: 16px; }
+  /* On a narrow screen the chapter comes first and the contents after it. */
+  .masthead { order: 1; } main { order: 2; } .site > nav { order: 3; } footer { order: 4; }
+  .masthead nav { margin-left: 0; } .masthead nav a { margin: 0 14px 0 0; }
+  .toc { position: static; max-height: none; }
+  article { padding: 20px 18px 26px; }
+  .sections ul { columns: 1; }
+}
+@page { size: letter; margin: 0.6in 0.65in; }
+@media print {
+  body { background: #fff; font-size: 11pt; }
+  .print-contents { break-after: page; }
+  .site { display: block; padding: 0; max-width: none; }
+  .toc, .pager, .masthead nav, .skip, h2 a.anchor, h3 a.anchor { display: none; }
+  .masthead, article, aside, figure.shot img, .pager a, kbd { box-shadow: none; }
+  article { border: 0; padding: 0; }
+  .chapter { break-before: page; }
+  a { text-decoration: none; }
+  figure, aside, table { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the guide</a>
+<div class="site">
+<header class="masthead"><a class="name" href="index.html">Fathom Practice Guide</a><span class="sub">The user guide for Fathom Practice 1.0</span>
+<nav><a href="../index.html">Support</a><a href="../privacy.html">Privacy</a></nav></header>
+<nav aria-label="Guide contents"><details class="toc" open><summary>Contents</summary><ol><li><a href="index.html">Guide home</a></li><li><a href="all.html">The whole guide on one page</a></li></ol><h2>Start here</h2><ol><li><a href="welcome.html"><span class="num">1</span>Welcome</a></li><li><a href="getting-started.html"><span class="num">2</span>Getting Started</a></li><li><a href="working-in-fathom.html" aria-current="page"><span class="num">3</span>Working in Fathom</a></li></ol><h2>Money</h2><ol><li><a href="income.html"><span class="num">4</span>Income</a></li><li><a href="expenses.html"><span class="num">5</span>Expenses</a></li><li><a href="mileage.html"><span class="num">6</span>Mileage</a></li><li><a href="importing.html"><span class="num">7</span>Importing from your bank</a></li></ol><h2>Taxes and planning</h2><ol><li><a href="taxes.html"><span class="num">8</span>Taxes</a></li><li><a href="set-asides.html"><span class="num">9</span>Set-asides</a></li><li><a href="retirement.html"><span class="num">10</span>Retirement</a></li><li><a href="health.html"><span class="num">11</span>Health</a></li></ol><h2>Your practice</h2><ol><li><a href="supervision.html"><span class="num">12</span>Supervision</a></li><li><a href="licenses-ce.html"><span class="num">13</span>Licenses &amp; CE</a></li><li><a href="resources.html"><span class="num">14</span>Therapy Resources</a></li></ol><h2>Seeing where you stand</h2><ol><li><a href="dashboard.html"><span class="num">15</span>The Dashboard</a></li><li><a href="reports.html"><span class="num">16</span>Reports</a></li><li><a href="year-end.html"><span class="num">17</span>The year-end</a></li></ol><h2>Keeping your data safe</h2><ol><li><a href="backups.html"><span class="num">18</span>Backups, restoring, and moving to a new Mac</a></li><li><a href="privacy-app-lock.html"><span class="num">19</span>Privacy, security, and app lock</a></li><li><a href="settings.html"><span class="num">20</span>Settings reference</a></li></ol><h2>Appendices</h2><ol><li><a href="shortcuts.html"><span class="num">A</span>Keyboard shortcuts</a></li><li><a href="glossary.html"><span class="num">B</span>Glossary</a></li><li><a href="cpa-questions.html"><span class="num">C</span>Questions to bring to your CPA</a></li><li><a href="troubleshooting.html"><span class="num">D</span>Troubleshooting and known limitations</a></li><li><a href="help.html"><span class="num">E</span>Getting help</a></li></ol></details></nav>
+<main id="content"><article><p class="kicker">Chapter 3 · Start here</p><h1>Working in Fathom</h1><p class="lede">Every screen in Fathom works the same way, so what you learn once applies everywhere. This chapter covers those shared habits. The chapters for each screen point back here instead of repeating them.</p><nav class="sections" aria-label="In this chapter"><strong>In this chapter</strong><ul><li><a href="#the-sidebar">The sidebar</a></li><li><a href="#the-tax-year">The tax year</a></li><li><a href="#record-tables">Tables of records</a></li><li><a href="#the-inspector">The inspector: adding and editing</a></li><li><a href="#typing-values">Typing dates, amounts, and other values</a></li><li><a href="#lists-you-manage">Lists you manage from a screen</a></li><li><a href="#duplicate-and-delete">Duplicate and delete</a></li><li><a href="#undo">Undo and redo</a></li><li><a href="#editing-several-records">Editing several records at once</a></li><li><a href="#search">Search</a></li><li><a href="#following-a-total">Following a total to its records</a></li><li><a href="#the-menus">The menus</a></li><li><a href="#quitting">Quitting</a></li></ul></nav>
+
+<h2 id="the-sidebar">The sidebar<a class="anchor" href="#the-sidebar" aria-label="Link to this section">¶</a></h2>
+<p>The sidebar lists every screen in four groups:</p>
+<table>
+  <thead><tr><th>Group</th><th>Screens</th></tr></thead>
+  <tbody>
+    <tr><td><b>Overview</b></td><td><a href="dashboard.html">Dashboard</a>, <a href="reports.html">Reports</a></td></tr>
+    <tr><td><b>Money</b></td><td><a href="income.html">Income</a>, <a href="expenses.html">Expenses</a>, <a href="mileage.html">Mileage</a></td></tr>
+    <tr><td><b>Planning</b></td><td><a href="taxes.html">Taxes</a>, <a href="set-asides.html">Set-asides</a>, <a href="retirement.html">Retirement</a>, <a href="health.html">Health</a></td></tr>
+    <tr><td><b>Practice</b></td><td><a href="supervision.html">Supervision</a>, <a href="licenses-ce.html">Licenses &amp; CE</a>, <a href="resources.html">Resources</a></td></tr>
+  </tbody>
+</table>
+<p>Click a screen to open it. When the sidebar has focus, <kbd>↑</kbd> and <kbd>↓</kbd> move between screens.</p>
+<p>A small number beside a screen counts things that need you: expenses missing a receipt, trips still marked Pending, estimates overdue or due soon, set-aside buckets that are short, and so on. A pink number means something is overdue or short; an orange one means it's worth a look. The <a href="dashboard.html">Dashboard</a> explains each count and how to clear it.</p>
+<p>To make room, hide the sidebar with the button at the left end of the header, or <span class="menu">View ▸ Hide Sidebar</span> (<kbd>⌃⌘S</kbd>). The same command shows it again.</p>
+
+<h2 id="the-tax-year">The tax year<a class="anchor" href="#the-tax-year" aria-label="Link to this section">¶</a></h2>
+<p>The <b>year picker</b> at the right of the header chooses the tax year for every screen at once. It offers 2026 through next year, plus any other year you have records in. The <b class="ui">TAX YEAR</b> badge beside the screen's name always shows the year you're looking at.</p>
+<ul>
+  <li><b>Income, expenses, trips, and supervision sessions</b> belong to the year of their date.</li>
+  <li><b>Tax payments, set-aside transfers, and retirement and HSA contributions</b> belong to the tax year you choose on the record, because they can be made after the year ends. A fourth-quarter estimate paid on January 15, 2027 belongs to 2026. While you haven't picked one, the tax year follows the date.</li>
+  <li><b>Health premiums</b> belong to their month of coverage, not the day you paid.</li>
+</ul>
+<p>New records start in the year you're looking at: typing <code>10/3</code> in a date means October 3 of the selected year. Licenses &amp; CE is the exception, since license cycles and CE courses aren't tied to a tax year: there, <code>10/3</code> means October 3 of the current year.</p>
+
+<h2 id="record-tables">Tables of records<a class="anchor" href="#record-tables" aria-label="Link to this section">¶</a></h2>
+<p>Income, Expenses, Mileage, Supervision, Licenses &amp; CE, and the other record screens list their records in a table, grouped under month headings, newest month first. Each heading shows the month's total and count, such as <b class="ui">$4,106.50 · 6 RECORDS</b>.</p>
+<ul>
+  <li><b>Select a record</b> by clicking its row, or move with <kbd>↑</kbd> and <kbd>↓</kbd>. The inspector shows it.</li>
+  <li><b>Sort</b> by clicking a column title, such as <b class="ui">AMOUNT</b>: rows reorder within each month, and months stay newest first. Click the same title again to reverse the order. A small arrow marks the sorted column. Fathom remembers each table's sort on this Mac. To return to the usual order, sort by the date column, newest first.</li>
+  <li><b>Resize a column</b> by dragging the thin line at the right edge of its title. When the window is narrow, a few less important columns hide until there's room.</li>
+  <li><b>Double-click a row</b> (or press <kbd>↩</kbd>) to show the inspector and put the cursor in it.</li>
+</ul>
+
+<h2 id="the-inspector">The inspector: adding and editing<a class="anchor" href="#the-inspector" aria-label="Link to this section">¶</a></h2>
+<p>The inspector on the right of a record screen is where you add and edit one record at a time. Its title says what it shows, such as <b class="ui">NEW INCOME</b> or <b class="ui">EXPENSE</b>.</p>
+<h3 id="add-a-record">Add a record<a class="anchor" href="#add-a-record" aria-label="Link to this section">¶</a></h3>
+<ol class="steps">
+  <li>Press <kbd>⌘N</kbd>, or choose <span class="menu">File ▸ New Record</span>. <span class="result">The inspector clears and shows "NEW …", with the cursor in the first field.</span></li>
+  <li>Fill in the fields. Tab moves to the next one.</li>
+  <li>Click <b class="ui">SAVE</b> or press <kbd>⌘↩</kbd>. <span class="result">The record appears in the table and flashes yellow for a moment.</span></li>
+</ol>
+<p>From any screen, <kbd>⇧⌘I</kbd> starts a new income record and <kbd>⇧⌘E</kbd> a new expense.</p>
+<h3 id="edit-a-record">Edit a record<a class="anchor" href="#edit-a-record" aria-label="Link to this section">¶</a></h3>
+<ol class="steps">
+  <li>Select the record in the table.</li>
+  <li>Change any field in the inspector. <span class="result">An <b class="ui">Edited</b> badge appears in the inspector's title.</span></li>
+  <li>Click <b class="ui">SAVE</b> (<kbd>⌘↩</kbd>), or simply select another record: valid changes save on their own when you move on.</li>
+</ol>
+<p>To throw away changes you haven't saved, click <b class="ui">Revert</b> or press <kbd>⎋</kbd>.</p>
+<h3 id="the-inspector-buttons">The inspector's buttons<a class="anchor" href="#the-inspector-buttons" aria-label="Link to this section">¶</a></h3>
+<dl class="fields">
+  <dt><b class="ui">SAVE</b> (<kbd>⌘↩</kbd>)</dt><dd>Saves the record.</dd>
+  <dt><b class="ui">Save and New</b> (<kbd>⇧⌘↩</kbd>)</dt><dd>Saves it and starts a new one, for entering several in a row.</dd>
+  <dt><b class="ui">Revert</b> (<kbd>⎋</kbd>)</dt><dd>Discards unsaved changes.</dd>
+  <dt><b class="ui">Delete</b></dt><dd>Deletes the saved record. <span class="menu">Edit ▸ Undo</span> brings it back.</dd>
+</dl>
+<h3 id="problems-and-warnings">Problems and warnings<a class="anchor" href="#problems-and-warnings" aria-label="Link to this section">¶</a></h3>
+<p>Fathom checks each record as you type and shows two kinds of messages under the field they're about:</p>
+<ul>
+  <li><b>Problems</b> (pink, with ⛔) must be fixed before the record can be saved, such as a missing date or an amount Fathom can't read. They appear once you've touched a field or tried to save. While a record has problems, Fathom keeps it selected so nothing is lost.</li>
+  <li><b>Warnings</b> (orange, with ⚠) are worth a look but don't stop you, such as a date in the future, an expense with no receipt, or a payment that looks like a duplicate.</li>
+</ul>
+<p>To show or hide the inspector, choose <span class="menu">View ▸ Toggle Inspector</span> (<kbd>⌥⌘I</kbd>). The <kbd>⌥⌘I</kbd> in its title is a reminder of the shortcut.</p>
+
+<h2 id="typing-values">Typing dates, amounts, and other values<a class="anchor" href="#typing-values" aria-label="Link to this section">¶</a></h2>
+<p>Fathom reads what you type in a forgiving way and, when you press <kbd>↩</kbd> or leave the field, rewrites it in its standard form so you can see what it understood.</p>
+
+<h3 id="typing-dates">Dates<a class="anchor" href="#typing-dates" aria-label="Link to this section">¶</a></h3>
+<table>
+  <thead><tr><th>Type</th><th>Fathom reads</th></tr></thead>
+  <tbody>
+    <tr><td><code>t</code> or <code>today</code></td><td>today</td></tr>
+    <tr><td><code>y</code> or <code>yesterday</code></td><td>yesterday</td></tr>
+    <tr><td><code>10/3</code></td><td>October 3 of the selected tax year (on Licenses &amp; CE, of the current year)</td></tr>
+    <tr><td><code>10/3/26</code> or <code>10/3/2026</code></td><td>October 3, 2026</td></tr>
+    <tr><td><code>2026-10-03</code></td><td>October 3, 2026</td></tr>
+    <tr><td><code>t-1</code>, <code>10/3+7</code></td><td>a day before today; a week after October 3</td></tr>
+    <tr><td><code>-2</code></td><td>two days before today</td></tr>
+  </tbody>
+</table>
+<p>While the field shows a date, <kbd>↑</kbd> and <kbd>↓</kbd> move it a day at a time. Under the field, Fathom spells the date out, such as "Monday, Nov 16, 2026", so you can check it. After you press <kbd>↩</kbd>, the field shows the date as year-month-day, such as <code>2026-11-16</code>.</p>
+
+<h3 id="typing-amounts">Amounts<a class="anchor" href="#typing-amounts" aria-label="Link to this section">¶</a></h3>
+<p>Type dollars and cents with or without the dollar sign and commas: <code>1535</code>, <code>1,535.00</code>, and <code>$1535</code> all mean $1,535.00. Use at most two digits after the point. Fathom shows amounts as <code>$1,535.00</code>, and negative amounts with a minus sign. A period is always the decimal point and a comma always separates thousands, whatever your Mac's region settings.</p>
+
+<h3 id="typing-percentages">Percentages<a class="anchor" href="#typing-percentages" aria-label="Link to this section">¶</a></h3>
+<p>Type <code>60</code>, <code>60%</code>, or <code>33.33</code>, from 0 to 100, with at most two decimal places. Fathom shows them as <code>60%</code>.</p>
+
+<h3 id="typing-miles">Miles and odometer readings<a class="anchor" href="#typing-miles" aria-label="Link to this section">¶</a></h3>
+<p>Type miles as <code>12.4</code> or <code>12</code>, to a tenth of a mile; Fathom shows <code>12.0</code>. Odometer readings are whole miles, such as <code>52,480</code>.</p>
+
+<h3 id="typing-hours">CE hours and session lengths<a class="anchor" href="#typing-hours" aria-label="Link to this section">¶</a></h3>
+<ul>
+  <li><b>CE hours</b>: <code>6</code>, <code>1.5</code>, or <code>1.25</code>, to two decimal places.</li>
+  <li><b>Supervision session lengths</b>: a whole number is minutes (<code>60</code>). For hours, add a unit or use a colon: <code>1.5h</code>, <code>1:30</code>, or <code>1h30m</code>. A bare <code>1.5</code> isn't accepted, because it could mean minutes or hours. Fathom shows lengths as <code>1:30</code>.</li>
+</ul>
+
+<h2 id="lists-you-manage">Lists you manage from a screen<a class="anchor" href="#lists-you-manage" aria-label="Link to this section">¶</a></h2>
+<p>Some screens have short lists behind a button in the action strip: <b class="ui">Accounts…</b> and <b class="ui">Supervisees…</b> on Income, <b class="ui">Categories…</b>, <b class="ui">Accounts…</b>, and <b class="ui">Recurring…</b> on Expenses, <b class="ui">Routes…</b> and <b class="ui">Vehicles…</b> on Mileage, <b class="ui">Retirement Accounts…</b> on Retirement, and <b class="ui">Supervisees…</b> on Supervision. They all work alike.</p>
+<figure class="shot" id="fig-working-in-fathom-accounts"><img src="images/working-in-fathom-accounts.png" alt="The Accounts… panel: the list on the left, the selected account&#x27;s form on the right." loading="lazy"><figcaption>The Accounts… panel: the list on the left, the selected account's form on the right.</figcaption></figure>
+<ol class="steps">
+  <li>Click the button, such as <b class="ui">Accounts…</b>. <span class="result">A panel opens beside it, with the list on the left and a form on the right.</span></li>
+  <li>To add one, click <b class="ui">New</b> (<kbd>⌘N</kbd>), fill in the form, and click <b class="ui">SAVE</b> (<kbd>⌘↩</kbd>).</li>
+  <li>To change one, select it, edit the form, and click <b class="ui">SAVE</b>.</li>
+  <li>Press <kbd>⎋</kbd> or click outside to close the list. Valid changes save as it closes; a form with problems waits as a draft until you come back to it.</li>
+</ol>
+<h3 id="archive-or-delete">Archive or delete<a class="anchor" href="#archive-or-delete" aria-label="Link to this section">¶</a></h3>
+<ul>
+  <li><b class="ui">Archive</b> hides an item from the choices on new records, but keeps it on the records that already use it. Tick <b class="ui">Show archived</b> to see archived items, and <b class="ui">Unarchive</b> to bring one back. Archive an account you've closed, or a supervisee who has finished.</li>
+  <li><b class="ui">Delete…</b> removes an item for good, but only when no record uses it. If records do, Fathom explains and offers to archive it instead.</li>
+</ul>
+
+<h2 id="duplicate-and-delete">Duplicate and delete<a class="anchor" href="#duplicate-and-delete" aria-label="Link to this section">¶</a></h2>
+<ul>
+  <li><span class="menu">Edit ▸ Duplicate</span> (<kbd>⌘D</kbd>) copies the selected record into a new one dated today, ready to adjust and save. (A few screens date the copy differently: Supervision a week later, Health premiums a month later. Their chapters explain. Receipts and resources aren't copied.)</li>
+  <li>Pressing <kbd>⌫</kbd> in a table deletes the selected record right away, without asking. <span class="menu">Edit ▸ Undo</span> (<kbd>⌘Z</kbd>) brings it back.</li>
+  <li><span class="menu">Edit ▸ Delete</span> does the same from the menu; its name says what it deletes, such as <b class="ui">Delete Expense</b>.</li>
+</ul>
+
+<h2 id="undo">Undo and redo<a class="anchor" href="#undo" aria-label="Link to this section">¶</a></h2>
+<p>Almost everything you do can be undone: saving, deleting, editing several records, archiving, changing a rate, marking a checklist item, importing a file. Choose <span class="menu">Edit ▸ Undo</span> (<kbd>⌘Z</kbd>); the menu names what it will undo, such as <b class="ui">Undo Delete Expense</b>. <span class="menu">Edit ▸ Redo</span> (<kbd>⇧⌘Z</kbd>) does it again. Undo history lasts until you quit Fathom.</p>
+
+<h2 id="editing-several-records">Editing several records at once<a class="anchor" href="#editing-several-records" aria-label="Link to this section">¶</a></h2>
+<p>On Income, Expenses, and Mileage you can change or delete several records together, such as giving a dozen expenses the same category.</p>
+<ol class="steps">
+  <li>⌘-click each record, or click one and ⇧-click another to select everything between. <span class="result">The inspector shows how many are selected, such as <b class="ui">12 Expenses Selected</b>.</span></li>
+  <li>Choose a new value for any field you want to change. Fields you leave alone keep each record's own value; they show the shared value with "(all)", or <b class="ui">Mixed</b> when the records differ.</li>
+  <li>Click <b class="ui">APPLY</b>. <span class="result">Fathom checks every record first and changes all of them or none.</span></li>
+</ol>
+<p><b class="ui">Clear</b> resets the choices. <b class="ui">Delete…</b> deletes every selected record after you confirm; <span class="menu">Edit ▸ Undo</span> puts them back.</p>
+
+<h2 id="search">Search<a class="anchor" href="#search" aria-label="Link to this section">¶</a></h2>
+<ol class="steps">
+  <li>Click the <b class="ui">Search</b> box at the right of the header, or press <kbd>⌘F</kbd>.</li>
+  <li>Type a word or two, such as <code>office supply</code>, or an amount, such as <code>39.00</code>. <span class="result">The table shows only matching records.</span></li>
+  <li>To search every year instead of the selected one, click <b class="ui">ALL</b> beside the box (on Income, Expenses, Mileage, and Supervision).</li>
+  <li>Press <kbd>⎋</kbd> to clear the search.</li>
+</ol>
+<p>A record matches when every word you typed appears somewhere in its text: vendor, source, purpose, reference, notes, and so on. Capitals and accents don't matter. An amount matches records of exactly that amount.</p>
+
+<h2 id="following-a-total">Following a total to its records<a class="anchor" href="#following-a-total" aria-label="Link to this section">¶</a></h2>
+<p>Many figures in Fathom are links. Click a total in a report, a tile on the Dashboard, or an item under Data hygiene, and Fathom opens the screen with just the records behind it.</p>
+<ol class="steps">
+  <li>In <span class="menu">Reports ▸ Schedule C Summary</span>, click a line's amount, such as <b>Office expense</b>. <span class="result">Expenses opens with a yellow strip: <b class="ui">Showing …</b>, then <b class="ui">Show All</b> and <b class="ui">Back to Schedule C Summary</b>.</span></li>
+  <li>Look through or fix the records as usual.</li>
+  <li>Click <b class="ui">Back to …</b>, or choose <span class="menu">View ▸ Back to …</span> (<kbd>⌘[</kbd>), to return where you started. Click <b class="ui">Show All</b> to see the whole year instead.</li>
+</ol>
+<p>Changing the tax year clears the filter.</p>
+
+<h2 id="the-menus">The menus<a class="anchor" href="#the-menus" aria-label="Link to this section">¶</a></h2>
+<p>Besides the shortcuts above, Fathom's menus hold a few commands worth knowing:</p>
+<dl class="fields">
+  <dt><span class="menu">File ▸ Back Up Now</span></dt><dd>Makes a backup right away. See <a href="backups.html">Backups</a>.</dd>
+  <dt><span class="menu">File ▸ Import CSV…</span> (<kbd>⇧⌘O</kbd>)</dt><dd>Imports expenses and income from a bank's CSV file. See <a href="importing.html">Importing from your bank</a>.</dd>
+  <dt><span class="menu">File ▸ Export PDF…</span>, <span class="menu">Export CSV…</span>, <span class="menu">Export Receipts Folder…</span></dt><dd>Export the report you're looking at. See <a href="reports.html">Reports</a>.</dd>
+  <dt><span class="menu">Fathom ▸ Settings…</span> (<kbd>⌘,</kbd>)</dt><dd>General, Backups, Set-asides, and Imports. See the <a href="settings.html">Settings reference</a>.</dd>
+  <dt><span class="menu">Help ▸ Fathom Practice Guide</span></dt><dd>Opens this guide in your web browser.</dd>
+</dl>
+<p><a href="shortcuts.html">Keyboard shortcuts</a> lists every shortcut in one place.</p>
+
+<h2 id="quitting">Quitting<a class="anchor" href="#quitting" aria-label="Link to this section">¶</a></h2>
+<p>When you quit, Fathom saves any valid changes still open in an inspector, then makes a backup if anything changed since the last one. A small panel says <b class="ui">BACKING UP BEFORE QUITTING</b>; Fathom quits when the backup finishes, or after 30 seconds. If a change can't be saved because it has a problem, Fathom asks "Quit without the changes that can't be saved?" so you can cancel and fix it. If an export is still running, Fathom asks whether to stop it.</p></article><nav class="pager" aria-label="Previous and next"><a class="prev" href="getting-started.html"><span class="dir">Previous</span>Getting Started</a><a class="next" href="income.html"><span class="dir">Next</span>Income</a></nav></main>
+<footer>Fathom Practice organizes your figures for you and your tax preparer. It isn't tax, legal, or financial advice. © 2026 Christopher Austin</footer>
+</div>
+</body>
+</html>

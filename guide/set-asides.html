@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set-asides · Fathom Practice Guide</title>
+<meta name="description" content="Set money aside from every payout for taxes, retirement, and health, and see what&#x27;s moved and what&#x27;s short.">
+<style>
+:root { --ink:#000; --paper:#FFF5E0; --surface:#FFF; --yellow:#FFD84D; --graphite:#484848;
+  --pink:#FF8FAB; --orange:#FFB35C; --green:#7ED957; --cyan:#6FD0E0; --purple:#B79CFF; --hint:#4B3BD6; }
+* { box-sizing: border-box; }
+html { scroll-padding-top: 16px; }
+body { margin:0; background:var(--paper); color:var(--ink);
+  font: 500 17px/1.6 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
+a { color: var(--ink); text-decoration-thickness: 2px; text-underline-offset: 2px; }
+a:hover { background: var(--yellow); }
+.skip { position:absolute; left:-999px; }
+.skip:focus { left:16px; top:16px; background:var(--yellow); padding:6px 10px; border:2px solid var(--ink); z-index:2; }
+.site { display:grid; grid-template-columns: 290px minmax(0, 1fr); gap: 32px; max-width: 1240px; margin: 0 auto; padding: 32px 20px 64px; }
+.masthead { grid-column: 1 / -1; background: var(--yellow); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink);
+  padding: 14px 20px; display:flex; flex-wrap:wrap; align-items: baseline; gap: 6px 18px; }
+.masthead .name { font-size: 24px; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; text-decoration: none; }
+.masthead .name:hover { background: none; }
+.masthead .sub { color: var(--graphite); font-weight: 600; }
+.masthead nav { margin-left: auto; font-size: 15px; font-weight: 700; }
+.masthead nav a { margin-left: 14px; }
+.toc { align-self: start; position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto;
+  background: var(--surface); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); padding: 14px 16px; font-size: 15px; }
+.toc summary { font-weight: 900; letter-spacing: 1.2px; text-transform: uppercase; font-size: 14px; cursor: pointer; }
+.toc h2 { font-size: 12px; letter-spacing: 1.3px; text-transform: uppercase; color: var(--graphite); margin: 14px 0 4px; }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc li { margin: 2px 0; }
+.toc a { text-decoration: none; display:block; padding: 2px 6px; border: 2px solid transparent; }
+.toc a[aria-current="page"] { background: var(--yellow); border-color: var(--ink); font-weight: 800; }
+.toc .num { display:inline-block; min-width: 1.6em; color: var(--graphite); font-variant-numeric: tabular-nums; }
+main { min-width: 0; }
+article { background: var(--surface); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); padding: 28px 36px 36px; }
+h1 { font-size: 34px; line-height: 1.15; font-weight: 900; margin: 0 0 6px; }
+.kicker { font-size: 13px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; color: var(--graphite); margin: 0 0 4px; }
+.lede { font-size: 19px; color: var(--ink); margin: 10px 0 18px; }
+h2 { font-size: 23px; font-weight: 900; margin: 36px 0 8px; padding-top: 14px; border-top: 3px solid var(--ink); }
+h3 { font-size: 18px; font-weight: 800; margin: 24px 0 6px; }
+h2 a.anchor, h3 a.anchor { text-decoration: none; color: var(--graphite); margin-left: 6px; font-weight: 600; opacity: 0; }
+h2:hover a.anchor, h3:hover a.anchor { opacity: 1; }
+.sections { background: var(--paper); border: 2px solid var(--ink); padding: 10px 16px; margin: 16px 0 8px; font-size: 15px; }
+.sections strong { font-size: 12px; letter-spacing: 1.3px; text-transform: uppercase; }
+.sections ul { margin: 6px 0 0; padding-left: 20px; columns: 2; column-gap: 28px; }
+ol.steps { counter-reset: step; list-style: none; padding-left: 0; }
+ol.steps > li { counter-increment: step; position: relative; padding-left: 44px; margin: 10px 0; }
+ol.steps > li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px;
+  background: var(--yellow); border: 2px solid var(--ink); font-weight: 900; text-align: center; line-height: 26px; }
+.result { display: block; color: var(--graphite); font-size: 16px; margin-top: 2px; }
+b.ui { font-weight: 800; }
+.menu { font-weight: 800; white-space: nowrap; }
+kbd { font: 700 14px/1 ui-monospace, "SF Mono", Menlo, monospace; background: var(--surface); border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink); padding: 2px 6px; white-space: nowrap; }
+code { font: 600 15px ui-monospace, "SF Mono", Menlo, monospace; background: var(--paper); border: 1.5px solid var(--ink); padding: 1px 5px; }
+aside { border: 3px solid var(--ink); padding: 12px 18px; margin: 20px 0; box-shadow: 4px 4px 0 var(--ink); }
+aside h3 { margin: 0 0 6px; font-size: 15px; letter-spacing: 1px; text-transform: uppercase; }
+aside p:last-child, aside ul:last-child { margin-bottom: 0; }
+aside.plain { background: #E6F7FA; }
+aside.cpa { background: #F0EAFF; }
+aside.privacy { background: #FFE6EE; }
+aside.note { background: var(--paper); box-shadow: none; border-width: 2px; }
+dl.fields { margin: 12px 0; }
+dl.fields dt { font-weight: 800; margin-top: 12px; }
+dl.fields dd { margin: 2px 0 0 0; padding-left: 16px; border-left: 3px solid var(--yellow); }
+table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 16px; }
+th { background: var(--ink); color: #fff; text-align: left; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; padding: 8px 10px; }
+td { border-bottom: 1.5px solid var(--ink); padding: 8px 10px; vertical-align: top; }
+tr:nth-child(even) td { background: var(--paper); }
+figure.shot { margin: 22px 0; }
+figure.shot img { max-width: 100%; max-height: 640px; width: auto; height: auto; border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); background: var(--paper); display:block; }
+figure.shot .missing { border: 3px dashed var(--graphite); padding: 18px; color: var(--graphite); font-size: 14px; background: var(--paper); }
+figcaption { font-size: 15px; color: var(--graphite); margin-top: 10px; }
+.pager { display: flex; justify-content: space-between; gap: 16px; margin-top: 28px; }
+.pager a { flex: 1; background: var(--surface); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); padding: 10px 14px; text-decoration: none; font-weight: 800; }
+.pager a:hover { background: var(--yellow); }
+.pager .dir { display:block; font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--graphite); font-weight: 700; }
+.pager .next { text-align: right; }
+.contents-part { margin: 26px 0 6px; font-size: 13px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--graphite); border: 0; padding: 0; }
+.contents li { margin: 10px 0; }
+.contents a { font-weight: 800; }
+.contents .summary { display:block; color: var(--graphite); font-size: 15px; }
+.start { display:inline-block; background: var(--yellow); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink);
+  padding: 8px 16px; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; text-decoration: none; }
+footer { grid-column: 1 / -1; color: var(--graphite); font-size: 14px; }
+.chapter + .chapter { margin-top: 40px; }
+@media (max-width: 960px) {
+  .site { grid-template-columns: 1fr; gap: 20px; padding-top: 16px; }
+  /* On a narrow screen the chapter comes first and the contents after it. */
+  .masthead { order: 1; } main { order: 2; } .site > nav { order: 3; } footer { order: 4; }
+  .masthead nav { margin-left: 0; } .masthead nav a { margin: 0 14px 0 0; }
+  .toc { position: static; max-height: none; }
+  article { padding: 20px 18px 26px; }
+  .sections ul { columns: 1; }
+}
+@page { size: letter; margin: 0.6in 0.65in; }
+@media print {
+  body { background: #fff; font-size: 11pt; }
+  .print-contents { break-after: page; }
+  .site { display: block; padding: 0; max-width: none; }
+  .toc, .pager, .masthead nav, .skip, h2 a.anchor, h3 a.anchor { display: none; }
+  .masthead, article, aside, figure.shot img, .pager a, kbd { box-shadow: none; }
+  article { border: 0; padding: 0; }
+  .chapter { break-before: page; }
+  a { text-decoration: none; }
+  figure, aside, table { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the guide</a>
+<div class="site">
+<header class="masthead"><a class="name" href="index.html">Fathom Practice Guide</a><span class="sub">The user guide for Fathom Practice 1.0</span>
+<nav><a href="../index.html">Support</a><a href="../privacy.html">Privacy</a></nav></header>
+<nav aria-label="Guide contents"><details class="toc" open><summary>Contents</summary><ol><li><a href="index.html">Guide home</a></li><li><a href="all.html">The whole guide on one page</a></li></ol><h2>Start here</h2><ol><li><a href="welcome.html"><span class="num">1</span>Welcome</a></li><li><a href="getting-started.html"><span class="num">2</span>Getting Started</a></li><li><a href="working-in-fathom.html"><span class="num">3</span>Working in Fathom</a></li></ol><h2>Money</h2><ol><li><a href="income.html"><span class="num">4</span>Income</a></li><li><a href="expenses.html"><span class="num">5</span>Expenses</a></li><li><a href="mileage.html"><span class="num">6</span>Mileage</a></li><li><a href="importing.html"><span class="num">7</span>Importing from your bank</a></li></ol><h2>Taxes and planning</h2><ol><li><a href="taxes.html"><span class="num">8</span>Taxes</a></li><li><a href="set-asides.html" aria-current="page"><span class="num">9</span>Set-asides</a></li><li><a href="retirement.html"><span class="num">10</span>Retirement</a></li><li><a href="health.html"><span class="num">11</span>Health</a></li></ol><h2>Your practice</h2><ol><li><a href="supervision.html"><span class="num">12</span>Supervision</a></li><li><a href="licenses-ce.html"><span class="num">13</span>Licenses &amp; CE</a></li><li><a href="resources.html"><span class="num">14</span>Therapy Resources</a></li></ol><h2>Seeing where you stand</h2><ol><li><a href="dashboard.html"><span class="num">15</span>The Dashboard</a></li><li><a href="reports.html"><span class="num">16</span>Reports</a></li><li><a href="year-end.html"><span class="num">17</span>The year-end</a></li></ol><h2>Keeping your data safe</h2><ol><li><a href="backups.html"><span class="num">18</span>Backups, restoring, and moving to a new Mac</a></li><li><a href="privacy-app-lock.html"><span class="num">19</span>Privacy, security, and app lock</a></li><li><a href="settings.html"><span class="num">20</span>Settings reference</a></li></ol><h2>Appendices</h2><ol><li><a href="shortcuts.html"><span class="num">A</span>Keyboard shortcuts</a></li><li><a href="glossary.html"><span class="num">B</span>Glossary</a></li><li><a href="cpa-questions.html"><span class="num">C</span>Questions to bring to your CPA</a></li><li><a href="troubleshooting.html"><span class="num">D</span>Troubleshooting and known limitations</a></li><li><a href="help.html"><span class="num">E</span>Getting help</a></li></ol></details></nav>
+<main id="content"><article><p class="kicker">Chapter 9 · Taxes and planning</p><h1>Set-asides</h1><p class="lede">Set-asides tells you how much of each payout belongs to your future taxes, retirement, and health costs, and whether you've actually moved that money out of your operating account. Each payout's share is worked out from the rates you set; you record the transfers you make; Fathom shows what's on target, ahead, or short for the year.</p><nav class="sections" aria-label="In this chapter"><strong>In this chapter</strong><ul><li><a href="#before-you-start">Before you start</a></li><li><a href="#how-set-asides-work">How set-asides work</a></li><li><a href="#read-the-bucket-cards">Read the bucket cards</a></li><li><a href="#record-a-transfer">Record a transfer</a></li><li><a href="#move-a-shortfall">Move a shortfall</a></li><li><a href="#the-ledger">The ledger</a></li><li><a href="#set-and-change-rates">Set and change rates</a></li><li><a href="#fields">Fields</a></li><li><a href="#if-something-looks-wrong">If something looks wrong</a></li></ul></nav>
+
+<aside class="plain">
+  <h3 id="plain-why-set-aside">In plain terms: Why set money aside from each payout<a class="anchor" href="#plain-why-set-aside" aria-label="Link to this section">¶</a></h3>
+  <p>As a 1099 contractor, the whole payout lands in your account, but part of it isn't really yours to spend: you'll owe income tax and self-employment tax on it, and you may want to fund a retirement plan and pay for health coverage yourself. Moving a fixed percentage of every payout into separate savings as it arrives keeps that money from being spent by accident, and makes quarterly estimates and contribution deadlines much less stressful.</p>
+  <p>Fathom calls each purpose a <strong>bucket</strong>: <strong>Taxes</strong>, <strong>Retirement</strong>, and <strong>Health</strong>. Whatever is left of a payout after the three buckets is <strong>Operating</strong>, the money you run the practice and your life on. The rates are your own planning choices. Fathom doesn't calculate the tax you'll owe.</p>
+</aside>
+
+<h2 id="before-you-start">Before you start<a class="anchor" href="#before-you-start" aria-label="Link to this section">¶</a></h2>
+<ul>
+  <li>Set a rate for each bucket in <span class="menu">Settings ▸ Set-asides</span> (see <a href="#set-and-change-rates">Set and change rates</a>, or <a href="getting-started.html#set-your-set-aside-rates">Set your set-aside rates</a> in Getting Started). Until a bucket has a rate, it reads <b class="ui">Rate not set</b>, never 0%.</li>
+  <li>Add the accounts you move money between, such as Business checking and Tax savings at Sample Bank (<span class="menu">Income ▸ Accounts…</span>).</li>
+  <li>Record your payouts in <a href="income.html">Income</a>. Each one adds to the buckets' targets as soon as it's saved.</li>
+</ul>
+
+<h2 id="how-set-asides-work">How set-asides work<a class="anchor" href="#how-set-asides-work" aria-label="Link to this section">¶</a></h2>
+<p>Each payout's <strong>net</strong> (what reached you after the practice's split and fees) is split by the rates in effect on the day it was received. With Morgan Hale's rates of Taxes 25%, Retirement 10%, and Health 6%, every payout puts 25% of its net toward Taxes, 10% toward Retirement, 6% toward Health, and leaves the rest for Operating. The parts always add up exactly to the net.</p>
+<ul>
+  <li><strong>Target</strong>: the total of the year's payout shares for a bucket.</li>
+  <li><strong>Moved</strong>: the total of the transfers you've recorded for it, counted toward the tax year you chose on each transfer.</li>
+  <li><strong>Pending</strong>: shares from payouts received in the last 7 days. You get a week to move the money before it counts as short.</li>
+  <li><strong>Short</strong>: the settled target (everything but pending) minus what's moved, when that's more than zero.</li>
+  <li><strong>Ahead</strong>: moved beyond the full target. Being ahead doesn't carry into the next year.</li>
+</ul>
+<p>Buckets that are short, and payouts missing a rate, are counted on the Set-asides badge in the sidebar (red when a bucket is short).</p>
+
+<figure class="shot" id="fig-set-asides-buckets"><img src="images/set-asides-buckets.png" alt="The three bucket cards and Operating, with the Health ledger below." loading="lazy"><figcaption>The three bucket cards and Operating, with the Health ledger below.</figcaption></figure>
+
+<h2 id="read-the-bucket-cards">Read the bucket cards<a class="anchor" href="#read-the-bucket-cards" aria-label="Link to this section">¶</a></h2>
+<p>The strip at the top has a card for each bucket and one for Operating. Click a bucket's card to show its ledger below; the selected card turns yellow.</p>
+<p>Each bucket card shows a bar (moved against target), then <b class="ui">Target</b>, <b class="ui">Moved</b>, <b class="ui">Pending</b> (only when there is some; hover to see why it isn't counted short yet), and <b class="ui">Short</b> (only when there is a shortfall). Its chip sums it up:</p>
+<table>
+  <thead><tr><th>Chip</th><th>What it means</th></tr></thead>
+  <tbody>
+    <tr><td><b class="ui">On target</b></td><td>You've moved what the settled payouts call for.</td></tr>
+    <tr><td><b class="ui">Pending</b></td><td>Recent payouts are inside their 7-day window and not yet covered.</td></tr>
+    <tr><td><b class="ui">+$400.00 ahead</b></td><td>You've moved more than the full target for the year.</td></tr>
+    <tr><td><b class="ui">Shortfall $310.00</b></td><td>Settled payouts call for more than you've moved. The card shows a <b class="ui">Move Shortfall</b> button.</td></tr>
+    <tr><td><b class="ui">Rate not set</b></td><td>The bucket has no rate for some of the year's payouts, or none for the year at all. The card says "1 payout without a rate" or "No rate for 2026" and shows a <b class="ui">Set Rate…</b> button.</td></tr>
+  </tbody>
+</table>
+<p>The Taxes card also has a <b class="ui">Schedule C summary</b> link. Taxes are owed on your net profit, not on your payouts, so it opens <span class="menu">Reports ▸ Schedule C summary</span> for the year for comparison (see <a href="reports.html">Reports</a>).</p>
+<p>The <b class="ui">Operating</b> card is information only: what's left of each payout, labeled "Available: what's left of each payout." It has no rate, no ledger, and is never short. If any bucket's rate is missing it reads <b class="ui">Unavailable</b>, with "Set every bucket's rate to see it."</p>
+
+<h2 id="record-a-transfer">Record a transfer<a class="anchor" href="#record-a-transfer" aria-label="Link to this section">¶</a></h2>
+<p>When you move money into savings, record it here so Fathom can count it. A transfer is a lump sum; it isn't tied to a particular payout.</p>
+<ol class="steps">
+  <li>Click the bucket's card, such as Taxes.</li>
+  <li>Press <kbd>⌘N</kbd>. <span class="result">A New Transfer form opens in the inspector with that bucket chosen.</span></li>
+  <li>Type the <b class="ui">Date moved</b>, such as <code>t</code> (see <a href="working-in-fathom.html#typing-dates">Typing dates</a>). <span class="result">The tax year fills in from the date.</span></li>
+  <li>Check the <b class="ui">Tax year</b>. In January it starts empty on purpose: choose last year if this transfer catches up on December's payouts, or this year if it's for new income. The hint reads, for example, "January transfer: choose 2026 for a catch-up, or 2027."</li>
+  <li>Type the <b class="ui">Amount</b>, such as <code>1100</code>.</li>
+  <li>Choose <b class="ui">From</b> (Business checking) and <b class="ui">To</b> (Tax savings). Both are optional.</li>
+  <li>Press <kbd>⌘↩</kbd> to save. <span class="result">The transfer appears in the ledger, and the card's Moved and chip update.</span></li>
+</ol>
+<p>To record the same transfer for another bucket, press <kbd>⇧⌘↩</kbd> to save and start a new one. <kbd>⌘D</kbd> copies the selected transfer, dated today. Editing, deleting, and undo work as on every screen (see <a href="working-in-fathom.html#the-inspector">The inspector</a> and <a href="working-in-fathom.html#undo">Undo</a>).</p>
+
+<h2 id="move-a-shortfall">Move a shortfall<a class="anchor" href="#move-a-shortfall" aria-label="Link to this section">¶</a></h2>
+<ol class="steps">
+  <li>On a card showing a shortfall, such as Health, click <b class="ui">Move Shortfall</b>. <span class="result">A New Transfer opens, dated today, for the selected tax year, with the amount set to the shortfall.</span></li>
+  <li>Move that amount in your bank, then choose <b class="ui">From</b> and <b class="ui">To</b> and change the amount if you moved a different one.</li>
+  <li>Press <kbd>⌘↩</kbd> to save. <span class="result">The chip changes to <b class="ui">On target</b> (or <b class="ui">Pending</b>, if recent payouts are still in their window).</span></li>
+</ol>
+<p>A transfer filled in by Move Shortfall is saved only when you say so. If you click elsewhere before saving, Fathom asks "Save the new health transfer?" with <b class="ui">Save</b>, <b class="ui">Discard</b>, and <b class="ui">Cancel</b>, so a shortfall you haven't actually moved is never recorded by accident.</p>
+
+<figure class="shot" id="fig-set-asides-move-shortfall"><img src="images/set-asides-move-shortfall.png" alt="Move Shortfall fills in a transfer for you to confirm." loading="lazy"><figcaption>Move Shortfall fills in a transfer for you to confirm.</figcaption></figure>
+
+<h2 id="the-ledger">The ledger<a class="anchor" href="#the-ledger" aria-label="Link to this section">¶</a></h2>
+<p>Below the cards, the selected bucket's ledger lists the year's entries in order, with a running balance. It's a running ledger, so its order is its meaning; unlike other tables, its columns don't sort.</p>
+<dl class="fields">
+  <dt>Date</dt><dd>When the payout was received or the transfer made.</dd>
+  <dt>Entry</dt><dd>For a payout, its source (such as "Group practice", or "Supervision · Riley Chen") over its net, such as "Net $1,381.50". For a transfer, "Transfer" over its accounts, such as "Business checking → Tax savings". A transfer dated in another year (usually a January catch-up) is listed at the end of the year with "Paid in 2027".</dd>
+  <dt>Target</dt><dd>The payout's share for this bucket, or "Rate not set".</dd>
+  <dt>Moved</dt><dd>The transfer's amount.</dd>
+  <dt>Owed</dt><dd>Targets so far minus moved so far, after this line. When you've moved more than the targets so far, it reads, for example, "+$40.00 ahead".</dd>
+</dl>
+<p>Month headings show that month's total target and total moved, in the form "target · moved".</p>
+<p>Select a payout to see its full split in the inspector: <b class="ui">Received</b>, <b class="ui">Source</b>, <b class="ui">Net</b>, and the share for each bucket and Operating. It's read-only; click <b class="ui">Show in Income</b> to change the payout itself. Select a transfer to edit it.</p>
+
+<h2 id="set-and-change-rates">Set and change rates<a class="anchor" href="#set-and-change-rates" aria-label="Link to this section">¶</a></h2>
+<p>Rates live in <span class="menu">Settings ▸ Set-asides</span>. Open it with <kbd>⌘,</kbd>, or with <b class="ui">Rates…</b> on the Set-asides screen (or <b class="ui">Set Rate…</b> on a card), which open it on the Set-asides tab.</p>
+<p>The tab opens with a line explaining the rule: "Each payout's net is split by the rates in effect on the day it's received. Operating gets what's left. A missing rate is never treated as 0%." Below it, a card for each bucket shows today's rate (or <b class="ui">Not set</b>) and <b class="ui">Total today</b> adds them up. Choose <b class="ui">Taxes</b>, <b class="ui">Retirement</b>, or <b class="ui">Health</b> to list that bucket's rates, newest first, with <b class="ui">From</b>, <b class="ui">To</b> ("Open-ended" when it has no end), <b class="ui">Rate</b>, and <b class="ui">Note</b>.</p>
+
+<h3 id="add-a-rate">Add a rate<a class="anchor" href="#add-a-rate" aria-label="Link to this section">¶</a></h3>
+<ol class="steps">
+  <li>Choose the bucket, such as Taxes, and click <b class="ui">Add Rate…</b>. <span class="result">The Add Taxes Rate sheet opens with From set to January 1 of this year (or the day after the latest rate ends).</span></li>
+  <li>Check <b class="ui">From</b>, and leave <b class="ui">To</b> blank for no end date.</li>
+  <li>Type the <b class="ui">Rate</b>, such as <code>25</code> (see <a href="working-in-fathom.html#typing-percentages">Typing percentages</a>).</li>
+  <li>Type a <b class="ui">Note</b> to remember where it came from, such as <code>CPA advice, Nov 2026</code>.</li>
+  <li>Click <b class="ui">Save</b> (<kbd>⌘↩</kbd>). <span class="result">Every payout from that date gets a share for the bucket.</span></li>
+</ol>
+
+<h3 id="change-a-rate-from-a-date">Change a rate from a date<a class="anchor" href="#change-a-rate-from-a-date" aria-label="Link to this section">¶</a></h3>
+<p>When your CPA suggests a new percentage, start it from a date rather than editing the old one, so earlier payouts keep the rate that applied when they arrived.</p>
+<ol class="steps">
+  <li>Select the current rate and click <b class="ui">New Rate From…</b>. <span class="result">The sheet explains that it ends the current rate the day before the date you choose.</span></li>
+  <li>Type the <b class="ui">Starting</b> date, such as <code>7/1</code>, the new <b class="ui">Rate</b>, and a <b class="ui">Note</b>.</li>
+  <li>Click <b class="ui">Add Rate</b>. <span class="result">The list shows the old rate ending and the new one starting.</span></li>
+</ol>
+<p><b class="ui">Edit…</b> (or double-clicking a row) changes a rate in place, which also changes the shares of every payout it covers; use it to fix a mistake. <b class="ui">Delete</b> removes the selected rate. Both can be undone with <kbd>⌘Z</kbd>.</p>
+<p>The three rates in effect on any day can't add up to more than 100%, and two rates for the same bucket can't cover the same days. Fathom explains either problem under the field.</p>
+
+<figure class="shot" id="fig-set-asides-rates-settings"><img src="images/set-asides-rates-settings.png" alt="Each bucket&#x27;s rates, in effect and past." loading="lazy"><figcaption>Each bucket's rates, in effect and past.</figcaption></figure>
+
+<aside class="cpa">
+  <h3 id="cpa-rates">Ask your CPA<a class="anchor" href="#cpa-rates" aria-label="Link to this section">¶</a></h3>
+  <p>What percentage of each payout to set aside for taxes, and whether that rate should cover self-employment tax (Social Security and Medicare) as well as federal and Mississippi income tax. Ask the same about retirement, once you've chosen a plan, and health, given your premiums and any HSA contributions.</p>
+</aside>
+
+<h2 id="fields">Fields<a class="anchor" href="#fields" aria-label="Link to this section">¶</a></h2>
+<h3 id="transfer-fields">Transfer<a class="anchor" href="#transfer-fields" aria-label="Link to this section">¶</a></h3>
+<dl class="fields">
+  <dt>Date moved</dt><dd>Required. A future date warns.</dd>
+  <dt>Bucket</dt><dd>Taxes, Retirement, or Health. Required.</dd>
+  <dt>Tax year</dt><dd>The year this money counts toward. Required. Follows the date except in January, when you choose it. A year other than the header's warns, with a <b class="ui">Switch to</b> button.</dd>
+  <dt>Amount</dt><dd>Required, more than $0.00.</dd>
+  <dt>From and To</dt><dd>The accounts, or None. They can't be the same account.</dd>
+  <dt>Notes</dt><dd>Optional.</dd>
+</dl>
+<h3 id="rate-fields">Rate<a class="anchor" href="#rate-fields" aria-label="Link to this section">¶</a></h3>
+<dl class="fields">
+  <dt>From</dt><dd>The first day the rate applies. Required.</dd>
+  <dt>To</dt><dd>The last day, or blank for no end date.</dd>
+  <dt>Rate</dt><dd>A percentage up to 100%, with at most two decimal places. Required.</dd>
+  <dt>Note</dt><dd>Optional, such as where the rate came from.</dd>
+</dl>
+
+<h2 id="if-something-looks-wrong">If something looks wrong<a class="anchor" href="#if-something-looks-wrong" aria-label="Link to this section">¶</a></h2>
+<dl class="fields">
+  <dt>A card says Rate not set</dt><dd>Add a rate for that bucket covering the payout's date in <span class="menu">Settings ▸ Set-asides</span>.</dd>
+  <dt>Operating says Unavailable</dt><dd>At least one bucket has no rate on some payout's date.</dd>
+  <dt>A transfer you recorded doesn't count this year</dt><dd>Check its tax year. A January transfer for last year counts there, listed at the end of last year's ledger.</dd>
+  <dt>A recent payout isn't counted as short</dt><dd>It's pending for 7 days after it's received.</dd>
+  <dt>"The rates on this date add up to more than 100%."</dt><dd>Fix the overlapping rates in <span class="menu">Settings ▸ Set-asides</span>.</dd>
+  <dt>Old payouts changed when you changed a rate</dt><dd>You edited the rate in place. Press <kbd>⌘Z</kbd>, then use <b class="ui">New Rate From…</b> instead.</dd>
+</dl></article><nav class="pager" aria-label="Previous and next"><a class="prev" href="taxes.html"><span class="dir">Previous</span>Taxes</a><a class="next" href="retirement.html"><span class="dir">Next</span>Retirement</a></nav></main>
+<footer>Fathom Practice organizes your figures for you and your tax preparer. It isn't tax, legal, or financial advice. © 2026 Christopher Austin</footer>
+</div>
+</body>
+</html>

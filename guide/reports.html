@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reports · Fathom Practice Guide</title>
+<meta name="description" content="Summaries for you and your tax preparer: Schedule C, mileage, monthly profit and loss, supervision, and statements, with PDF and CSV export.">
+<style>
+:root { --ink:#000; --paper:#FFF5E0; --surface:#FFF; --yellow:#FFD84D; --graphite:#484848;
+  --pink:#FF8FAB; --orange:#FFB35C; --green:#7ED957; --cyan:#6FD0E0; --purple:#B79CFF; --hint:#4B3BD6; }
+* { box-sizing: border-box; }
+html { scroll-padding-top: 16px; }
+body { margin:0; background:var(--paper); color:var(--ink);
+  font: 500 17px/1.6 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
+a { color: var(--ink); text-decoration-thickness: 2px; text-underline-offset: 2px; }
+a:hover { background: var(--yellow); }
+.skip { position:absolute; left:-999px; }
+.skip:focus { left:16px; top:16px; background:var(--yellow); padding:6px 10px; border:2px solid var(--ink); z-index:2; }
+.site { display:grid; grid-template-columns: 290px minmax(0, 1fr); gap: 32px; max-width: 1240px; margin: 0 auto; padding: 32px 20px 64px; }
+.masthead { grid-column: 1 / -1; background: var(--yellow); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink);
+  padding: 14px 20px; display:flex; flex-wrap:wrap; align-items: baseline; gap: 6px 18px; }
+.masthead .name { font-size: 24px; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; text-decoration: none; }
+.masthead .name:hover { background: none; }
+.masthead .sub { color: var(--graphite); font-weight: 600; }
+.masthead nav { margin-left: auto; font-size: 15px; font-weight: 700; }
+.masthead nav a { margin-left: 14px; }
+.toc { align-self: start; position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto;
+  background: var(--surface); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); padding: 14px 16px; font-size: 15px; }
+.toc summary { font-weight: 900; letter-spacing: 1.2px; text-transform: uppercase; font-size: 14px; cursor: pointer; }
+.toc h2 { font-size: 12px; letter-spacing: 1.3px; text-transform: uppercase; color: var(--graphite); margin: 14px 0 4px; }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc li { margin: 2px 0; }
+.toc a { text-decoration: none; display:block; padding: 2px 6px; border: 2px solid transparent; }
+.toc a[aria-current="page"] { background: var(--yellow); border-color: var(--ink); font-weight: 800; }
+.toc .num { display:inline-block; min-width: 1.6em; color: var(--graphite); font-variant-numeric: tabular-nums; }
+main { min-width: 0; }
+article { background: var(--surface); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); padding: 28px 36px 36px; }
+h1 { font-size: 34px; line-height: 1.15; font-weight: 900; margin: 0 0 6px; }
+.kicker { font-size: 13px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; color: var(--graphite); margin: 0 0 4px; }
+.lede { font-size: 19px; color: var(--ink); margin: 10px 0 18px; }
+h2 { font-size: 23px; font-weight: 900; margin: 36px 0 8px; padding-top: 14px; border-top: 3px solid var(--ink); }
+h3 { font-size: 18px; font-weight: 800; margin: 24px 0 6px; }
+h2 a.anchor, h3 a.anchor { text-decoration: none; color: var(--graphite); margin-left: 6px; font-weight: 600; opacity: 0; }
+h2:hover a.anchor, h3:hover a.anchor { opacity: 1; }
+.sections { background: var(--paper); border: 2px solid var(--ink); padding: 10px 16px; margin: 16px 0 8px; font-size: 15px; }
+.sections strong { font-size: 12px; letter-spacing: 1.3px; text-transform: uppercase; }
+.sections ul { margin: 6px 0 0; padding-left: 20px; columns: 2; column-gap: 28px; }
+ol.steps { counter-reset: step; list-style: none; padding-left: 0; }
+ol.steps > li { counter-increment: step; position: relative; padding-left: 44px; margin: 10px 0; }
+ol.steps > li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px;
+  background: var(--yellow); border: 2px solid var(--ink); font-weight: 900; text-align: center; line-height: 26px; }
+.result { display: block; color: var(--graphite); font-size: 16px; margin-top: 2px; }
+b.ui { font-weight: 800; }
+.menu { font-weight: 800; white-space: nowrap; }
+kbd { font: 700 14px/1 ui-monospace, "SF Mono", Menlo, monospace; background: var(--surface); border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink); padding: 2px 6px; white-space: nowrap; }
+code { font: 600 15px ui-monospace, "SF Mono", Menlo, monospace; background: var(--paper); border: 1.5px solid var(--ink); padding: 1px 5px; }
+aside { border: 3px solid var(--ink); padding: 12px 18px; margin: 20px 0; box-shadow: 4px 4px 0 var(--ink); }
+aside h3 { margin: 0 0 6px; font-size: 15px; letter-spacing: 1px; text-transform: uppercase; }
+aside p:last-child, aside ul:last-child { margin-bottom: 0; }
+aside.plain { background: #E6F7FA; }
+aside.cpa { background: #F0EAFF; }
+aside.privacy { background: #FFE6EE; }
+aside.note { background: var(--paper); box-shadow: none; border-width: 2px; }
+dl.fields { margin: 12px 0; }
+dl.fields dt { font-weight: 800; margin-top: 12px; }
+dl.fields dd { margin: 2px 0 0 0; padding-left: 16px; border-left: 3px solid var(--yellow); }
+table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 16px; }
+th { background: var(--ink); color: #fff; text-align: left; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; padding: 8px 10px; }
+td { border-bottom: 1.5px solid var(--ink); padding: 8px 10px; vertical-align: top; }
+tr:nth-child(even) td { background: var(--paper); }
+figure.shot { margin: 22px 0; }
+figure.shot img { max-width: 100%; max-height: 640px; width: auto; height: auto; border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); background: var(--paper); display:block; }
+figure.shot .missing { border: 3px dashed var(--graphite); padding: 18px; color: var(--graphite); font-size: 14px; background: var(--paper); }
+figcaption { font-size: 15px; color: var(--graphite); margin-top: 10px; }
+.pager { display: flex; justify-content: space-between; gap: 16px; margin-top: 28px; }
+.pager a { flex: 1; background: var(--surface); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); padding: 10px 14px; text-decoration: none; font-weight: 800; }
+.pager a:hover { background: var(--yellow); }
+.pager .dir { display:block; font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--graphite); font-weight: 700; }
+.pager .next { text-align: right; }
+.contents-part { margin: 26px 0 6px; font-size: 13px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--graphite); border: 0; padding: 0; }
+.contents li { margin: 10px 0; }
+.contents a { font-weight: 800; }
+.contents .summary { display:block; color: var(--graphite); font-size: 15px; }
+.start { display:inline-block; background: var(--yellow); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink);
+  padding: 8px 16px; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; text-decoration: none; }
+footer { grid-column: 1 / -1; color: var(--graphite); font-size: 14px; }
+.chapter + .chapter { margin-top: 40px; }
+@media (max-width: 960px) {
+  .site { grid-template-columns: 1fr; gap: 20px; padding-top: 16px; }
+  /* On a narrow screen the chapter comes first and the contents after it. */
+  .masthead { order: 1; } main { order: 2; } .site > nav { order: 3; } footer { order: 4; }
+  .masthead nav { margin-left: 0; } .masthead nav a { margin: 0 14px 0 0; }
+  .toc { position: static; max-height: none; }
+  article { padding: 20px 18px 26px; }
+  .sections ul { columns: 1; }
+}
+@page { size: letter; margin: 0.6in 0.65in; }
+@media print {
+  body { background: #fff; font-size: 11pt; }
+  .print-contents { break-after: page; }
+  .site { display: block; padding: 0; max-width: none; }
+  .toc, .pager, .masthead nav, .skip, h2 a.anchor, h3 a.anchor { display: none; }
+  .masthead, article, aside, figure.shot img, .pager a, kbd { box-shadow: none; }
+  article { border: 0; padding: 0; }
+  .chapter { break-before: page; }
+  a { text-decoration: none; }
+  figure, aside, table { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the guide</a>
+<div class="site">
+<header class="masthead"><a class="name" href="index.html">Fathom Practice Guide</a><span class="sub">The user guide for Fathom Practice 1.0</span>
+<nav><a href="../index.html">Support</a><a href="../privacy.html">Privacy</a></nav></header>
+<nav aria-label="Guide contents"><details class="toc" open><summary>Contents</summary><ol><li><a href="index.html">Guide home</a></li><li><a href="all.html">The whole guide on one page</a></li></ol><h2>Start here</h2><ol><li><a href="welcome.html"><span class="num">1</span>Welcome</a></li><li><a href="getting-started.html"><span class="num">2</span>Getting Started</a></li><li><a href="working-in-fathom.html"><span class="num">3</span>Working in Fathom</a></li></ol><h2>Money</h2><ol><li><a href="income.html"><span class="num">4</span>Income</a></li><li><a href="expenses.html"><span class="num">5</span>Expenses</a></li><li><a href="mileage.html"><span class="num">6</span>Mileage</a></li><li><a href="importing.html"><span class="num">7</span>Importing from your bank</a></li></ol><h2>Taxes and planning</h2><ol><li><a href="taxes.html"><span class="num">8</span>Taxes</a></li><li><a href="set-asides.html"><span class="num">9</span>Set-asides</a></li><li><a href="retirement.html"><span class="num">10</span>Retirement</a></li><li><a href="health.html"><span class="num">11</span>Health</a></li></ol><h2>Your practice</h2><ol><li><a href="supervision.html"><span class="num">12</span>Supervision</a></li><li><a href="licenses-ce.html"><span class="num">13</span>Licenses &amp; CE</a></li><li><a href="resources.html"><span class="num">14</span>Therapy Resources</a></li></ol><h2>Seeing where you stand</h2><ol><li><a href="dashboard.html"><span class="num">15</span>The Dashboard</a></li><li><a href="reports.html" aria-current="page"><span class="num">16</span>Reports</a></li><li><a href="year-end.html"><span class="num">17</span>The year-end</a></li></ol><h2>Keeping your data safe</h2><ol><li><a href="backups.html"><span class="num">18</span>Backups, restoring, and moving to a new Mac</a></li><li><a href="privacy-app-lock.html"><span class="num">19</span>Privacy, security, and app lock</a></li><li><a href="settings.html"><span class="num">20</span>Settings reference</a></li></ol><h2>Appendices</h2><ol><li><a href="shortcuts.html"><span class="num">A</span>Keyboard shortcuts</a></li><li><a href="glossary.html"><span class="num">B</span>Glossary</a></li><li><a href="cpa-questions.html"><span class="num">C</span>Questions to bring to your CPA</a></li><li><a href="troubleshooting.html"><span class="num">D</span>Troubleshooting and known limitations</a></li><li><a href="help.html"><span class="num">E</span>Getting help</a></li></ol></details></nav>
+<main id="content"><article><p class="kicker">Chapter 16 · Seeing where you stand</p><h1>Reports</h1><p class="lede">Reports turns your records into the summaries you and your tax preparer need: a Schedule C summary, a mileage log, a month-by-month profit and loss, supervision logs and statements, and the year-end packet. Every total links back to the records behind it, and any report can be saved as a PDF, most also as a spreadsheet file (CSV).</p><nav class="sections" aria-label="In this chapter"><strong>In this chapter</strong><ul><li><a href="#before-you-start">Before you start</a></li><li><a href="#the-reports-screen">The Reports screen</a></li><li><a href="#choose-a-report-and-range">Choose a report and a range</a></li><li><a href="#schedule-c-summary">Schedule C Summary</a></li><li><a href="#mileage-log">Mileage Log</a></li><li><a href="#monthly-pnl">Monthly P&amp;amp;L</a></li><li><a href="#supervision-log">Supervision Log</a></li><li><a href="#supervisee-statement">Supervisee Statement</a></li><li><a href="#year-end-packet">Year-End Packet</a></li><li><a href="#see-the-records-behind-a-total">See the records behind a total</a></li><li><a href="#export-a-report">Export a report as a PDF or CSV</a></li><li><a href="#if-something-looks-wrong">If something looks wrong</a></li></ul></nav>
+
+<h2 id="before-you-start">Before you start<a class="anchor" href="#before-you-start" aria-label="Link to this section">¶</a></h2>
+<ul>
+  <li>Reports only read your records; nothing you do here changes them. The more complete your income, expenses, and trips are, the more useful the reports.</li>
+  <li>The mileage figures use the IRS mileage rate for each trip's date, from Taxes ▸ Tax Figures. A business trip with no rate makes some reports unavailable until the rate is there (see <a href="#if-something-looks-wrong">If something looks wrong</a>).</li>
+  <li>Expenses go on Schedule C lines through their categories (Expenses ▸ Categories…; see <a href="expenses.html">Expenses</a>).</li>
+  <li>The Supervision log and Supervisee statement need at least one supervisee with sessions (see <a href="supervision.html">Supervision</a>). The statement's title uses your <b>Name on statements</b> from Settings ▸ General.</li>
+</ul>
+
+<h2 id="the-reports-screen">The Reports screen<a class="anchor" href="#the-reports-screen" aria-label="Link to this section">¶</a></h2>
+<p>The screen has three parts:</p>
+<ul>
+  <li><b>The list of reports</b> down the left, each with a one-line description: <b class="ui">Schedule C Summary</b>, <b class="ui">Mileage Log</b>, <b class="ui">Monthly P&amp;L</b>, <b class="ui">Supervision Log</b>, <b class="ui">Supervisee Statement</b>, and <b class="ui">Year-End Packet</b>. Click one, or use ↑ and ↓ when the list is selected.</li>
+  <li><b>The range bar</b> across the top: which dates the report covers.</li>
+  <li><b>The report itself</b>, drawn as the white page it prints on, so what you see is what the PDF will look like. At the top of each page: <b>FATHOM</b>, the date it was generated, the report's title, and its range.</li>
+</ul>
+<p>The action strip above them holds the <b class="ui">Export</b> menu and, at the right, the range being shown, such as <b class="ui">TAX YEAR 2026</b> or <b class="ui">NOVEMBER 2026</b>.</p>
+
+<figure class="shot" id="fig-reports-schedule-c"><img src="images/reports-schedule-c.png" alt="Reports, with the Schedule C summary for 2026." loading="lazy"><figcaption>Reports, with the Schedule C summary for 2026.</figcaption></figure>
+
+<h2 id="choose-a-report-and-range">Choose a report and a range<a class="anchor" href="#choose-a-report-and-range" aria-label="Link to this section">¶</a></h2>
+<ol class="steps">
+  <li>Pick the tax year in the header (see <a href="working-in-fathom.html#the-tax-year">The tax year</a>). Every range starts from it.</li>
+  <li>Click <b class="ui">Reports</b> in the sidebar.</li>
+  <li>Click a report in the list.</li>
+  <li>In the range bar, choose <b class="ui">Year</b>, <b class="ui">Month</b>, <b class="ui">Estimate Period</b>, or <b class="ui">Custom</b>.</li>
+  <li>For <b class="ui">Month</b>, choose the month from the menu beside it; for <b class="ui">Estimate Period</b>, click <b class="ui">P1</b>, <b class="ui">P2</b>, <b class="ui">P3</b>, or <b class="ui">P4</b>; for <b class="ui">Custom</b>, type or step the <b>From</b> and <b>To</b> dates. <span class="result">The report redraws for the new range.</span></li>
+  <li>For the Supervision log or a statement, choose the supervisee from the menu at the right of the range bar.</li>
+</ol>
+
+<h3 id="range-presets">The range presets<a class="anchor" href="#range-presets" aria-label="Link to this section">¶</a></h3>
+<table>
+  <thead><tr><th>Range</th><th>Covers</th><th>Shown as</th></tr></thead>
+  <tbody>
+    <tr><td><b class="ui">Year</b></td><td>January 1 to December 31 of the selected tax year.</td><td><b class="ui">TAX YEAR 2026</b></td></tr>
+    <tr><td><b class="ui">Month</b></td><td>One calendar month of the selected year. It starts on the current month for the current year, January for any other.</td><td><b class="ui">NOVEMBER 2026</b></td></tr>
+    <tr><td><b class="ui">Estimate Period</b></td><td>One of the year's four estimated-tax periods. Their start and end dates come from Taxes ▸ Tax Figures, so a period's months match the IRS schedule for that year.</td><td>The period with its dates, like <b class="ui">P2 2026 (<i>start</i> – <i>end</i>)</b></td></tr>
+    <tr><td><b class="ui">Custom</b></td><td>Any dates you choose, even across two years. Choosing another tax year in the header resets them to that whole year.</td><td>Both dates, like <b class="ui">Nov 15, 2026 – Feb 3, 2027</b></td></tr>
+  </tbody>
+</table>
+<p>The Year-End Packet always covers the whole tax year, so the range bar is dimmed while it's selected.</p>
+
+<h2 id="schedule-c-summary">Schedule C Summary<a class="anchor" href="#schedule-c-summary" aria-label="Link to this section">¶</a></h2>
+<p><i>Deductions by Schedule C line.</i> The summary groups your income and deductible expenses the way Schedule C does, so you and your preparer can see the year's profit at a glance.</p>
+
+<aside class="plain"><h3 id="plain-schedule-c">In plain terms: Schedule C<a class="anchor" href="#plain-schedule-c" aria-label="Link to this section">¶</a></h3><p>Schedule C (Form 1040), "Profit or Loss From Business," is the IRS form a self-employed person files with their return to report business income and expenses. As a 1099 contractor or a counselor with your own practice, you're running a business in the IRS's eyes, even if it's just you. Schedule C's numbered lines sort expenses by kind (line 9 for car and truck expenses, line 18 for office expense, and so on), and the bottom line, net profit, is what income tax and self-employment tax are figured on.</p></aside>
+
+<aside class="plain"><h3 id="plain-summary-not-return">In plain terms: A summary, not a return<a class="anchor" href="#plain-summary-not-return" aria-label="Link to this section">¶</a></h3><p>Fathom's Schedule C Summary is a planning summary: it organizes your records under the lines they'd likely go on, so your preparer starts from clean totals. It isn't a filled-in form, and your preparer decides what actually goes where. The report says so itself.</p></aside>
+
+<h3 id="schedule-c-whats-on-it">What's on it<a class="anchor" href="#schedule-c-whats-on-it" aria-label="Link to this section">¶</a></h3>
+<dl class="fields">
+  <dt>Gross receipts</dt>
+  <dd>Your income in the range, as net received: the practice's split and fees are already out of it. Click it to see the income records behind it.</dd>
+  <dt>Total expenses</dt>
+  <dd>The sum of the lines below.</dd>
+  <dt>Net profit</dt>
+  <dd>Gross receipts minus total expenses.</dd>
+  <dt>Expenses by line</dt>
+  <dd>Only the lines you use, in line order, each with its number, the form's wording, and its total. A short bar under each shows its size against the largest line. Each amount is the deductible part of your expenses (after business-use and deductible percentages). Click a line to see the expenses behind it.</dd>
+  <dt>Line 9, Car and truck expenses</dt>
+  <dd>Your mileage deduction (business miles at the IRS rate) plus any expenses you've put on line 9, such as parking and tolls. Under the line, each part has its own link: <b class="ui"><i>miles</i> business miles <i>amount</i></b> opens the trips, and <b class="ui">parking and tolls <i>amount</i></b> opens those expenses.</dd>
+</dl>
+
+<h3 id="schedule-c-notes">The notes at the bottom<a class="anchor" href="#schedule-c-notes" aria-label="Link to this section">¶</a></h3>
+<ul>
+  <li><b class="ui">Where the practice split goes on Schedule C is a question for your CPA.</b></li>
+  <li><b class="ui">A planning summary, not a return. Gross receipts are income net received; the practice split and fees are already out of it.</b></li>
+  <li>When the range has Pending trips: <b class="ui">11.8 pending miles aren't deducted until they're classified.</b> (Morgan's November 16 trip from Home to the Practice office.)</li>
+  <li>With no expenses or business miles: <b class="ui">No expenses or business mileage in this range.</b></li>
+</ul>
+
+<aside class="cpa"><h3 id="cpa-practice-split">Ask your CPA<a class="anchor" href="#cpa-practice-split" aria-label="Link to this section">¶</a></h3><p>Whether your return should report your income gross (before the practice's split and fees) or net, and if gross, where the split and fees go on Schedule C. A group practice's 1099-NEC may report the gross amount, while Fathom's Schedule C summary starts from what you actually received. Bring both figures; <a href="year-end.html#reconcile-your-1099s">reconciling your 1099s</a> shows them side by side.</p></aside>
+
+<h2 id="mileage-log">Mileage Log<a class="anchor" href="#mileage-log" aria-label="Link to this section">¶</a></h2>
+<p><i>Every trip, with the deduction.</i> A landscape list of every trip in the range, with its business deduction.</p>
+
+<aside class="plain"><h3 id="plain-mileage-log">In plain terms: Why a mileage log needs every trip<a class="anchor" href="#plain-mileage-log" aria-label="Link to this section">¶</a></h3><p>To deduct business driving at the IRS standard mileage rate, you need a record made at or near the time of each trip: the date, where you went, the business purpose, and the miles. A yearly total on its own isn't enough if the IRS asks. Schedule C (Part IV) also asks for each vehicle's date placed in service and its business, commuting, and other miles for the year. The Mileage log puts all of that on paper. Commuting (home to your regular workplace) generally isn't deductible, which is why Fathom keeps it apart.</p></aside>
+
+<h3 id="mileage-log-whats-on-it">What's on it<a class="anchor" href="#mileage-log-whats-on-it" aria-label="Link to this section">¶</a></h3>
+<dl class="fields">
+  <dt>Business miles, Commuting miles, Pending miles</dt>
+  <dd>The range's miles by class. Each is a link to those trips.</dd>
+  <dt>Deduction</dt>
+  <dd>Business miles at the IRS rate, priced once for each period the rate was in effect. It reads <b class="ui">Unavailable</b> (never $0) when a business trip's date has no rate, with a note saying which date.</dd>
+  <dt>Trips</dt>
+  <dd>One row per trip, oldest first: <b>Date</b>, <b>Vehicle</b>, <b>Route</b> (from → to), <b>Purpose</b>, <b>Class</b>, <b>Miles</b>, and for business trips the <b>Rate</b> and <b>Amount</b>. A business trip with no rate shows <b class="ui">No rate</b>. Commuting and Pending trips have no amount.</dd>
+  <dt>Trips as listed, Rounding</dt>
+  <dd>Each trip is priced on its own, but the deduction prices all of a rate period's miles at once, so the two can differ by a cent or two. When they do, <b class="ui">Rounding (priced once per rate period)</b> shows the difference.</dd>
+  <dt>Vehicles (Schedule C Part IV)</dt>
+  <dd>For each vehicle: <b>In service</b> date and its <b>Business</b>, <b>Commuting</b>, <b>Pending</b>, <b>Other</b>, and <b>Total</b> miles. Total comes from the year's start and end odometer readings, and Other is total minus every logged trip (personal driving). These appear only for a full tax year with both readings; otherwise they show —.</dd>
+</dl>
+
+<h3 id="mileage-log-notes">The notes<a class="anchor" href="#mileage-log-notes" aria-label="Link to this section">¶</a></h3>
+<ul>
+  <li><b class="ui">1 Pending trip in this range. They aren't deducted until they're classified.</b></li>
+  <li><b class="ui">Total and other miles need the year's start and end odometer readings (Mileage ▸ Vehicles…).</b> (for a full year missing a reading)</li>
+  <li><b class="ui">Total and other miles appear for a full tax year, since odometer readings are yearly.</b> (for any shorter range)</li>
+  <li><b class="ui">A vehicle's logged trips exceed its odometer distance. Check the readings and trips.</b></li>
+  <li><b class="ui">No trips in this range.</b></li>
+</ul>
+
+<figure class="shot" id="fig-reports-mileage-log"><img src="images/reports-mileage-log.png" alt="The Mileage log: per-trip detail and the vehicle totals Schedule C asks for." loading="lazy"><figcaption>The Mileage log: per-trip detail and the vehicle totals Schedule C asks for.</figcaption></figure>
+
+<h2 id="monthly-pnl">Monthly P&amp;L<a class="anchor" href="#monthly-pnl" aria-label="Link to this section">¶</a></h2>
+<p><i>Income and expenses by month.</i> A landscape table with a column for each month in the range and a total at the end.</p>
+
+<aside class="plain"><h3 id="plain-pnl">In plain terms: Profit and loss<a class="anchor" href="#plain-pnl" aria-label="Link to this section">¶</a></h3><p>A profit and loss statement (P&amp;L) lists what came in and what went out over a period, and the difference: your profit (or loss). Seeing it month by month shows slow months, spending that's creeping up, and how the year is trending, which helps when you and your CPA plan estimated payments.</p></aside>
+
+<h3 id="pnl-whats-on-it">What's on it<a class="anchor" href="#pnl-whats-on-it" aria-label="Link to this section">¶</a></h3>
+<dl class="fields">
+  <dt>Income, Expenses and mileage, Net profit</dt>
+  <dd>The range's totals, across the top.</dd>
+  <dt>Income</dt>
+  <dd>One row per income source (net received), then <b class="ui">Total income</b>.</dd>
+  <dt>Expenses</dt>
+  <dd>One row per expense category (deductible amounts), then <b class="ui">Mileage deduction</b> (each month's business miles priced on their own), then <b class="ui">Total expenses</b>.</dd>
+  <dt>Mileage rounding</dt>
+  <dd>Shown only when pricing the whole range at once differs from adding up the months; it keeps the total equal to the Schedule C summary's.</dd>
+  <dt>Net profit</dt>
+  <dd>Income minus expenses and mileage, for each month and in total.</dd>
+</dl>
+<p>A month with nothing in a row shows –. A full year is split into two tables, January to June and July to December, with the total column on the second. The note at the bottom reads <b class="ui">Expenses are deductible amounts (business use × deductible %). A planning figure, not a return.</b></p>
+<p>Any amount that isn't zero in a source, category, total income, or mileage row is a link: a month's cell opens that month's records, and the row's name or total opens the whole range's. Clicking a month on the Dashboard's chart opens this report for that month.</p>
+
+<h2 id="supervision-log">Supervision Log<a class="anchor" href="#supervision-log" aria-label="Link to this section">¶</a></h2>
+<p><i>One supervisee's sessions, to check the Board log.</i> For the supervisee chosen at the right of the range bar (Riley Chen, Jamie Patel, or Drew Collins in the sample), the log lists every session in the range.</p>
+<dl class="fields">
+  <dt>Individual, Group (as attended), Sessions, Fees</dt>
+  <dd>Hours of individual and group supervision, the number of sessions, and the fees, across the top.</dd>
+  <dt>Hours toward the requirement</dt>
+  <dd>A note giving the supervisee's credited hours with you through the end of the range, out of the Board's required hours, with individual and group hours and how much the group hours count for. It uses the Board's supervision figures in Taxes ▸ Tax Figures; without them it says the hours can't be shown.</dd>
+  <dt>Sessions</dt>
+  <dd>One row per session: <b>Date</b>, <b>Kind</b> (individual or group), <b>Format</b>, <b>Attendees</b>, <b>Hours</b>, and <b>Fee</b> (— when it wasn't billed), then the totals.</dd>
+</dl>
+<p>Another note explains how the Board's log treats group hours. When the range has phone sessions, a warning counts them and reminds you that <b class="ui">The Board accepts phone supervision for emergencies only.</b> With no supervisees yet, the report reads <b class="ui">Add a supervisee and log sessions on the Supervision screen first.</b> <a href="supervision.html">Supervision</a> explains the Board meter and session formats.</p>
+
+<h2 id="supervisee-statement">Supervisee Statement<a class="anchor" href="#supervisee-statement" aria-label="Link to this section">¶</a></h2>
+<p><i>Fees, payments, and balance to send a supervisee.</i> A one-page statement for the chosen supervisee and range, titled <b class="ui">Statement from Morgan Hale, LPC-S</b> (your Name on statements; just <b class="ui">Statement</b> when that setting is empty).</p>
+<dl class="fields">
+  <dt>Previous balance</dt>
+  <dd>What the supervisee owed (or had paid ahead) before the range.</dd>
+  <dt>Fees, Payments</dt>
+  <dd>Fees for sessions in the range, and payments received in it.</dd>
+  <dt>Balance due, Credit balance, or Balance</dt>
+  <dd>Where things stand at the end of the range: owed, paid ahead (shown as a credit), or even.</dd>
+  <dt>Supervision sessions</dt>
+  <dd><b>Date</b>, <b>Session</b>, <b>Length</b>, and <b>Fee</b> (<b class="ui">No charge</b> for an unbilled session).</dd>
+  <dt>Payments received</dt>
+  <dd><b>Date</b>, <b>Method</b> (Zelle, Venmo, check, and so on), and <b>Amount</b>.</dd>
+</dl>
+<p>For example, choose Jamie Patel and the Month range for November 2026 to send Jamie a statement for that month. Export it as a PDF to send; the statement has no CSV.</p>
+
+<h2 id="year-end-packet">Year-End Packet<a class="anchor" href="#year-end-packet" aria-label="Link to this section">¶</a></h2>
+<p><i>Everything for your CPA, one PDF.</i> The packet gathers the year's Schedule C summary, mileage log, tax payments, self-employment tax, retirement, health, and 1099 reconciliation into one landscape PDF, each section on its own page. It always covers the whole tax year and exports as a PDF or a receipts folder. Every section, and how to hand it over, is in <a href="year-end.html#create-the-year-end-packet">The year-end</a>.</p>
+
+<h2 id="see-the-records-behind-a-total">See the records behind a total<a class="anchor" href="#see-the-records-behind-a-total" aria-label="Link to this section">¶</a></h2>
+<p>On screen, a total you can follow highlights in yellow when you point at it. Clicking it opens Income, Expenses, or Mileage showing only the records it adds up. (<a href="working-in-fathom.html#following-a-total">Following a total</a> covers this for every screen.)</p>
+<ol class="steps">
+  <li>On Reports ▸ Monthly P&amp;L for 2026, point at the <b class="ui">Group practice</b> row's name. <span class="result">It turns yellow.</span></li>
+  <li>Click it. <span class="result">Income opens with a yellow strip reading <b class="ui">Showing Group practice · 2026</b>, and only the group practice payouts are listed.</span></li>
+  <li>Look over or fix the records as usual.</li>
+  <li>Click <b class="ui">Back to Monthly P&amp;L</b> in the strip, or press <kbd>⌘[</kbd> (<span class="menu">View ▸ Back to Monthly P&amp;L</span>). <span class="result">The report shows again, updated with any change you made.</span></li>
+</ol>
+<p><b class="ui">Show All</b> in the strip shows the whole tax year's records instead; <kbd>⌘[</kbd> still returns to the report until you leave that screen.</p>
+
+<h3 id="which-totals-are-links">Which totals are links<a class="anchor" href="#which-totals-are-links" aria-label="Link to this section">¶</a></h3>
+<table>
+  <thead><tr><th>Report</th><th>Links</th></tr></thead>
+  <tbody>
+    <tr><td>Schedule C Summary</td><td>Gross receipts; each expense line; on line 9, the business miles and the parking and tolls.</td></tr>
+    <tr><td>Mileage Log</td><td>Business miles, Commuting miles, Pending miles, and Deduction.</td></tr>
+    <tr><td>Monthly P&amp;L</td><td>Each source and category row, Total income, and Mileage deduction: each month's cell (when not zero), the row's name, and its total.</td></tr>
+    <tr><td>Year-End Packet</td><td>The same links in its Schedule C and mileage pages.</td></tr>
+    <tr><td>Supervision Log, Supervisee Statement</td><td>None.</td></tr>
+  </tbody>
+</table>
+<p>Links appear only on screen; in a PDF the totals are plain text.</p>
+
+<figure class="shot" id="fig-reports-drill-down"><img src="images/reports-drill-down.png" alt="Following a total: the records behind it, and the way back." loading="lazy"><figcaption>Following a total: the records behind it, and the way back.</figcaption></figure>
+
+<h2 id="export-a-report">Export a report as a PDF or CSV<a class="anchor" href="#export-a-report" aria-label="Link to this section">¶</a></h2>
+<p>A PDF is for reading, printing, or sending; a CSV opens in Numbers, Excel, or Google Sheets for your preparer to work with.</p>
+<ol class="steps">
+  <li>Show the report and range you want.</li>
+  <li>Click <b class="ui">Export</b> in the action strip and choose <b class="ui">Export PDF…</b> or <b class="ui">Export CSV…</b> (or choose them from the <span class="menu">File</span> menu). <span class="result">A warning appears: <b class="ui">Exported reports aren't encrypted</b>.</span></li>
+  <li>Read it, and click <b class="ui">Export PDF…</b> (or <b class="ui">Export CSV…</b>) to go on, or <b class="ui">Cancel</b>.</li>
+  <li>Choose where to save. The name is filled in for you, such as <b>Schedule C Summary 2026</b>, <b>Monthly P&amp;L 2026-11</b>, or <b>Statement Jamie Patel 2026-11</b>.</li>
+  <li>Click <b class="ui">Save</b>. <span class="result">A PDF shows an <b class="ui">Exporting PDF</b> sheet with its progress (<b class="ui">Laying out the report…</b>, then <b class="ui">Writing page 1 of 3…</b>) and <b class="ui">Cancel</b>; a CSV is written at once.</span></li>
+</ol>
+<p>The <b class="ui">Export</b> menu is dimmed until the report is ready. <b class="ui">Export CSV…</b> is dimmed for the Supervisee Statement (PDF only). For the Year-End Packet, the menu offers <b class="ui">Export Receipts Folder…</b> in its place (see <a href="year-end.html#export-the-receipts-folder">Export the receipts folder</a>). Only one PDF exports at a time.</p>
+
+<h3 id="what-the-files-contain">What each export contains<a class="anchor" href="#what-the-files-contain" aria-label="Link to this section">¶</a></h3>
+<dl class="fields">
+  <dt>PDF</dt>
+  <dd>The report exactly as on screen, on US Letter pages (portrait, or landscape for the Mileage log, Monthly P&amp;L, and Year-End Packet), with <b>Page 1 of 3</b> at the foot of each page. Long tables break between rows and repeat their column titles on each page. The text is real text, so it can be searched and copied.</dd>
+  <dt>CSV, Schedule C Summary</dt>
+  <dd>Columns Line, Description, Amount: line 1 Gross receipts, each line in use, line 28 Total expenses, and Net profit.</dd>
+  <dt>CSV, Mileage Log</dt>
+  <dd>One row per trip: Date, Vehicle, From, To, Purpose, Class, Miles, Rate, Amount, plus a rounding row when there is one.</dd>
+  <dt>CSV, Monthly P&amp;L</dt>
+  <dd>Section, Item, a column per month, and Total, with the same rows as the report.</dd>
+  <dt>CSV, Supervision Log</dt>
+  <dd>Date, Kind, Format, Attendees, Minutes, Hours, Fee for each session, then the totals.</dd>
+</dl>
+<p>Amounts in a CSV are plain numbers (<code>1234.56</code>, no dollar sign) and dates are written <code>2026-11-16</code>, so a spreadsheet can sort and add them.</p>
+
+<figure class="shot" id="fig-reports-export-warning"><img src="images/reports-export-warning.png" alt="Fathom warns before any file leaves its encryption." loading="lazy"><figcaption>Fathom warns before any file leaves its encryption.</figcaption></figure>
+
+<aside class="privacy"><h3 id="privacy-exports">Privacy<a class="anchor" href="#privacy-exports" aria-label="Link to this section">¶</a></h3><p>Inside Fathom, everything is encrypted. An exported PDF or CSV is an ordinary file: anyone who can open the folder it's in can read it. Reports hold your business figures, not client information, but they're still private: income, expenses, where you drive, and supervisee names and fees. Save exports somewhere private (not a shared or public folder), send them to your preparer by a secure method they recommend, and delete your copy once it's no longer needed. <a href="privacy-app-lock.html">Privacy, security, and app lock</a> has more.</p></aside>
+
+<h2 id="if-something-looks-wrong">If something looks wrong<a class="anchor" href="#if-something-looks-wrong" aria-label="Link to this section">¶</a></h2>
+<dl class="fields">
+  <dt><b class="ui">Report unavailable</b>: There's no IRS mileage rate for <i>date</i> in Fathom yet. Add it in Taxes ▸ Tax Figures.</dt>
+  <dd>A business trip falls on a date with no mileage rate. Fathom won't guess or use $0. Check Taxes ▸ Tax Figures; new rates normally arrive with Fathom updates.</dd>
+  <dt><b class="ui">Report unavailable</b>: Fathom has no estimate-period dates for 2027 yet…</dt>
+  <dd>The Estimate Period range needs that year's period dates from Taxes ▸ Tax Figures. Use Month or Custom meanwhile.</dd>
+  <dt><b class="ui">Report unavailable</b>: An expense's category is missing…, or Category … has … as its Schedule C line, which isn't a line number…</dt>
+  <dd>Open Expenses ▸ Categories… and give the category a valid Schedule C line, such as <code>18</code> or <code>27b</code>.</dd>
+  <dt><b class="ui">Report unavailable</b>: This year's totals are far too large to compute…</dt>
+  <dd>An amount was probably typed or imported with extra digits. Sort Expenses or Income by amount to find it.</dd>
+  <dt>The Gross receipts figure doesn't match your 1099</dt>
+  <dd>Fathom's gross receipts are net received, after the practice's split and fees. See <a href="year-end.html#reconcile-your-1099s">Reconcile your 1099s</a>, and ask your CPA how to report it.</dd>
+  <dt>The Mileage log's Total and Other columns show —</dt>
+  <dd>They need a full Year range and both of the year's odometer readings in Mileage ▸ Vehicles….</dd>
+  <dt>The deduction differs from the trips' amounts by a cent</dt>
+  <dd>That's the rounding line: the deduction prices each rate period's miles at once. The deduction is the figure to use.</dd>
+  <dt>The Export menu or File ▸ Export items are dimmed</dt>
+  <dd>The report is still loading or unavailable, or a PDF is already exporting. Exports work only on the Reports screen.</dd>
+  <dt><b class="ui">Couldn't export the PDF</b> or <b class="ui">Couldn't export the CSV</b></dt>
+  <dd>Fathom couldn't write the file where you chose, often a disconnected drive or a folder you can't write to. Try your Documents folder.</dd>
+</dl></article><nav class="pager" aria-label="Previous and next"><a class="prev" href="dashboard.html"><span class="dir">Previous</span>The Dashboard</a><a class="next" href="year-end.html"><span class="dir">Next</span>The year-end</a></nav></main>
+<footer>Fathom Practice organizes your figures for you and your tax preparer. It isn't tax, legal, or financial advice. © 2026 Christopher Austin</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Questions to bring to your CPA · Fathom Practice Guide</title>
+<meta name="description" content="The judgment calls Fathom leaves to you and your tax professional, gathered in one list.">
+<style>
+:root { --ink:#000; --paper:#FFF5E0; --surface:#FFF; --yellow:#FFD84D; --graphite:#484848;
+  --pink:#FF8FAB; --orange:#FFB35C; --green:#7ED957; --cyan:#6FD0E0; --purple:#B79CFF; --hint:#4B3BD6; }
+* { box-sizing: border-box; }
+html { scroll-padding-top: 16px; }
+body { margin:0; background:var(--paper); color:var(--ink);
+  font: 500 17px/1.6 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
+a { color: var(--ink); text-decoration-thickness: 2px; text-underline-offset: 2px; }
+a:hover { background: var(--yellow); }
+.skip { position:absolute; left:-999px; }
+.skip:focus { left:16px; top:16px; background:var(--yellow); padding:6px 10px; border:2px solid var(--ink); z-index:2; }
+.site { display:grid; grid-template-columns: 290px minmax(0, 1fr); gap: 32px; max-width: 1240px; margin: 0 auto; padding: 32px 20px 64px; }
+.masthead { grid-column: 1 / -1; background: var(--yellow); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink);
+  padding: 14px 20px; display:flex; flex-wrap:wrap; align-items: baseline; gap: 6px 18px; }
+.masthead .name { font-size: 24px; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; text-decoration: none; }
+.masthead .name:hover { background: none; }
+.masthead .sub { color: var(--graphite); font-weight: 600; }
+.masthead nav { margin-left: auto; font-size: 15px; font-weight: 700; }
+.masthead nav a { margin-left: 14px; }
+.toc { align-self: start; position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto;
+  background: var(--surface); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); padding: 14px 16px; font-size: 15px; }
+.toc summary { font-weight: 900; letter-spacing: 1.2px; text-transform: uppercase; font-size: 14px; cursor: pointer; }
+.toc h2 { font-size: 12px; letter-spacing: 1.3px; text-transform: uppercase; color: var(--graphite); margin: 14px 0 4px; }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc li { margin: 2px 0; }
+.toc a { text-decoration: none; display:block; padding: 2px 6px; border: 2px solid transparent; }
+.toc a[aria-current="page"] { background: var(--yellow); border-color: var(--ink); font-weight: 800; }
+.toc .num { display:inline-block; min-width: 1.6em; color: var(--graphite); font-variant-numeric: tabular-nums; }
+main { min-width: 0; }
+article { background: var(--surface); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); padding: 28px 36px 36px; }
+h1 { font-size: 34px; line-height: 1.15; font-weight: 900; margin: 0 0 6px; }
+.kicker { font-size: 13px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; color: var(--graphite); margin: 0 0 4px; }
+.lede { font-size: 19px; color: var(--ink); margin: 10px 0 18px; }
+h2 { font-size: 23px; font-weight: 900; margin: 36px 0 8px; padding-top: 14px; border-top: 3px solid var(--ink); }
+h3 { font-size: 18px; font-weight: 800; margin: 24px 0 6px; }
+h2 a.anchor, h3 a.anchor { text-decoration: none; color: var(--graphite); margin-left: 6px; font-weight: 600; opacity: 0; }
+h2:hover a.anchor, h3:hover a.anchor { opacity: 1; }
+.sections { background: var(--paper); border: 2px solid var(--ink); padding: 10px 16px; margin: 16px 0 8px; font-size: 15px; }
+.sections strong { font-size: 12px; letter-spacing: 1.3px; text-transform: uppercase; }
+.sections ul { margin: 6px 0 0; padding-left: 20px; columns: 2; column-gap: 28px; }
+ol.steps { counter-reset: step; list-style: none; padding-left: 0; }
+ol.steps > li { counter-increment: step; position: relative; padding-left: 44px; margin: 10px 0; }
+ol.steps > li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px;
+  background: var(--yellow); border: 2px solid var(--ink); font-weight: 900; text-align: center; line-height: 26px; }
+.result { display: block; color: var(--graphite); font-size: 16px; margin-top: 2px; }
+b.ui { font-weight: 800; }
+.menu { font-weight: 800; white-space: nowrap; }
+kbd { font: 700 14px/1 ui-monospace, "SF Mono", Menlo, monospace; background: var(--surface); border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink); padding: 2px 6px; white-space: nowrap; }
+code { font: 600 15px ui-monospace, "SF Mono", Menlo, monospace; background: var(--paper); border: 1.5px solid var(--ink); padding: 1px 5px; }
+aside { border: 3px solid var(--ink); padding: 12px 18px; margin: 20px 0; box-shadow: 4px 4px 0 var(--ink); }
+aside h3 { margin: 0 0 6px; font-size: 15px; letter-spacing: 1px; text-transform: uppercase; }
+aside p:last-child, aside ul:last-child { margin-bottom: 0; }
+aside.plain { background: #E6F7FA; }
+aside.cpa { background: #F0EAFF; }
+aside.privacy { background: #FFE6EE; }
+aside.note { background: var(--paper); box-shadow: none; border-width: 2px; }
+dl.fields { margin: 12px 0; }
+dl.fields dt { font-weight: 800; margin-top: 12px; }
+dl.fields dd { margin: 2px 0 0 0; padding-left: 16px; border-left: 3px solid var(--yellow); }
+table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 16px; }
+th { background: var(--ink); color: #fff; text-align: left; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; padding: 8px 10px; }
+td { border-bottom: 1.5px solid var(--ink); padding: 8px 10px; vertical-align: top; }
+tr:nth-child(even) td { background: var(--paper); }
+figure.shot { margin: 22px 0; }
+figure.shot img { max-width: 100%; max-height: 640px; width: auto; height: auto; border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); background: var(--paper); display:block; }
+figure.shot .missing { border: 3px dashed var(--graphite); padding: 18px; color: var(--graphite); font-size: 14px; background: var(--paper); }
+figcaption { font-size: 15px; color: var(--graphite); margin-top: 10px; }
+.pager { display: flex; justify-content: space-between; gap: 16px; margin-top: 28px; }
+.pager a { flex: 1; background: var(--surface); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); padding: 10px 14px; text-decoration: none; font-weight: 800; }
+.pager a:hover { background: var(--yellow); }
+.pager .dir { display:block; font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--graphite); font-weight: 700; }
+.pager .next { text-align: right; }
+.contents-part { margin: 26px 0 6px; font-size: 13px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--graphite); border: 0; padding: 0; }
+.contents li { margin: 10px 0; }
+.contents a { font-weight: 800; }
+.contents .summary { display:block; color: var(--graphite); font-size: 15px; }
+.start { display:inline-block; background: var(--yellow); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink);
+  padding: 8px 16px; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; text-decoration: none; }
+footer { grid-column: 1 / -1; color: var(--graphite); font-size: 14px; }
+.chapter + .chapter { margin-top: 40px; }
+@media (max-width: 960px) {
+  .site { grid-template-columns: 1fr; gap: 20px; padding-top: 16px; }
+  /* On a narrow screen the chapter comes first and the contents after it. */
+  .masthead { order: 1; } main { order: 2; } .site > nav { order: 3; } footer { order: 4; }
+  .masthead nav { margin-left: 0; } .masthead nav a { margin: 0 14px 0 0; }
+  .toc { position: static; max-height: none; }
+  article { padding: 20px 18px 26px; }
+  .sections ul { columns: 1; }
+}
+@page { size: letter; margin: 0.6in 0.65in; }
+@media print {
+  body { background: #fff; font-size: 11pt; }
+  .print-contents { break-after: page; }
+  .site { display: block; padding: 0; max-width: none; }
+  .toc, .pager, .masthead nav, .skip, h2 a.anchor, h3 a.anchor { display: none; }
+  .masthead, article, aside, figure.shot img, .pager a, kbd { box-shadow: none; }
+  article { border: 0; padding: 0; }
+  .chapter { break-before: page; }
+  a { text-decoration: none; }
+  figure, aside, table { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the guide</a>
+<div class="site">
+<header class="masthead"><a class="name" href="index.html">Fathom Practice Guide</a><span class="sub">The user guide for Fathom Practice 1.0</span>
+<nav><a href="../index.html">Support</a><a href="../privacy.html">Privacy</a></nav></header>
+<nav aria-label="Guide contents"><details class="toc" open><summary>Contents</summary><ol><li><a href="index.html">Guide home</a></li><li><a href="all.html">The whole guide on one page</a></li></ol><h2>Start here</h2><ol><li><a href="welcome.html"><span class="num">1</span>Welcome</a></li><li><a href="getting-started.html"><span class="num">2</span>Getting Started</a></li><li><a href="working-in-fathom.html"><span class="num">3</span>Working in Fathom</a></li></ol><h2>Money</h2><ol><li><a href="income.html"><span class="num">4</span>Income</a></li><li><a href="expenses.html"><span class="num">5</span>Expenses</a></li><li><a href="mileage.html"><span class="num">6</span>Mileage</a></li><li><a href="importing.html"><span class="num">7</span>Importing from your bank</a></li></ol><h2>Taxes and planning</h2><ol><li><a href="taxes.html"><span class="num">8</span>Taxes</a></li><li><a href="set-asides.html"><span class="num">9</span>Set-asides</a></li><li><a href="retirement.html"><span class="num">10</span>Retirement</a></li><li><a href="health.html"><span class="num">11</span>Health</a></li></ol><h2>Your practice</h2><ol><li><a href="supervision.html"><span class="num">12</span>Supervision</a></li><li><a href="licenses-ce.html"><span class="num">13</span>Licenses &amp; CE</a></li><li><a href="resources.html"><span class="num">14</span>Therapy Resources</a></li></ol><h2>Seeing where you stand</h2><ol><li><a href="dashboard.html"><span class="num">15</span>The Dashboard</a></li><li><a href="reports.html"><span class="num">16</span>Reports</a></li><li><a href="year-end.html"><span class="num">17</span>The year-end</a></li></ol><h2>Keeping your data safe</h2><ol><li><a href="backups.html"><span class="num">18</span>Backups, restoring, and moving to a new Mac</a></li><li><a href="privacy-app-lock.html"><span class="num">19</span>Privacy, security, and app lock</a></li><li><a href="settings.html"><span class="num">20</span>Settings reference</a></li></ol><h2>Appendices</h2><ol><li><a href="shortcuts.html"><span class="num">A</span>Keyboard shortcuts</a></li><li><a href="glossary.html"><span class="num">B</span>Glossary</a></li><li><a href="cpa-questions.html" aria-current="page"><span class="num">C</span>Questions to bring to your CPA</a></li><li><a href="troubleshooting.html"><span class="num">D</span>Troubleshooting and known limitations</a></li><li><a href="help.html"><span class="num">E</span>Getting help</a></li></ol></details></nav>
+<main id="content"><article><p class="kicker">Appendix C</p><h1>Questions to bring to your CPA</h1><p class="lede">Fathom records and adds up your figures, but some decisions depend on your whole situation and the current rules. This list gathers them, by topic, so you can take it to your CPA or tax preparer. Each one links to the chapter where it comes up.</p><nav class="sections" aria-label="In this chapter"><strong>In this chapter</strong><ul><li><a href="#estimated-taxes">Estimated taxes</a></li><li><a href="#income">Income and 1099s</a></li><li><a href="#set-asides">Set-asides</a></li><li><a href="#self-employment-tax">Self-employment tax</a></li><li><a href="#expenses">Expenses and deductions</a></li><li><a href="#mileage">Mileage</a></li><li><a href="#retirement">Retirement</a></li><li><a href="#health">Health insurance and HSAs</a></li><li><a href="#setting-up">Setting up the business</a></li></ul></nav>
+
+<aside class="note"><p>Not every question applies to everyone. Skip what doesn't fit, and write down the answers you get: several of them change how you set up Fathom.</p></aside>
+
+<h2 id="estimated-taxes">Estimated taxes<a class="anchor" href="#estimated-taxes" aria-label="Link to this section">¶</a></h2>
+<ul>
+  <li>How much should I pay in federal and Mississippi estimated tax each quarter? Does a safe-harbor rule based on last year's tax apply to me? (<a href="taxes.html">Taxes</a>)</li>
+  <li>Do I need to make a payment for every period, especially in my first year of self-employment, or can some be marked <b class="ui">No payment needed</b>? (<a href="taxes.html">Taxes</a>)</li>
+  <li>If I miss a payment or pay late, what should I do next?</li>
+</ul>
+
+<h2 id="income">Income and 1099s<a class="anchor" href="#income" aria-label="Link to this section">¶</a></h2>
+<ul>
+  <li>My group practice pays me after taking its split. Does its 1099-NEC report the gross billed or what I received? If it reports gross, how should the practice split and fees be reported on Schedule C? (<a href="income.html">Income</a>, <a href="reports.html">Reports</a>)</li>
+  <li>Are my group practice work, my own practice, and my supervision one business on one Schedule C, or separate ones? (<a href="income.html">Income</a>)</li>
+  <li>If I receive a Form 1099-K from a payment app, how do I keep that income from being counted twice? (<a href="taxes.html">Taxes</a>)</li>
+  <li>A 1099 doesn't match what Fathom recorded. Which figure should I use? (<a href="taxes.html">Taxes</a>, <a href="year-end.html">The year-end</a>)</li>
+  <li>If I see clients licensed in another state by telehealth, does that create a filing obligation there?</li>
+  <li>Do I qualify for the qualified business income (QBI) deduction?</li>
+</ul>
+
+<h2 id="set-asides">Set-asides<a class="anchor" href="#set-asides" aria-label="Link to this section">¶</a></h2>
+<ul>
+  <li>What percentage of each payout should I set aside for taxes, and should it cover self-employment tax as well as income tax? (<a href="set-asides.html">Set-asides</a>)</li>
+  <li>How much should I set aside for retirement and health? (<a href="set-asides.html">Set-asides</a>)</li>
+</ul>
+
+<h2 id="self-employment-tax">Self-employment tax<a class="anchor" href="#self-employment-tax" aria-label="Link to this section">¶</a></h2>
+<ul>
+  <li>Does the minimum net earnings threshold for self-employment tax matter for me? (Fathom's estimate doesn't apply it.) (<a href="taxes.html">Taxes</a>)</li>
+  <li>I also have W-2 wages. How do they affect my self-employment tax and the Additional Medicare Tax? (Fathom's estimate leaves both out.) (<a href="taxes.html">Taxes</a>)</li>
+</ul>
+
+<h2 id="expenses">Expenses and deductions<a class="anchor" href="#expenses" aria-label="Link to this section">¶</a></h2>
+<ul>
+  <li>Which of my expenses are deductible, and on which Schedule C line does each belong? Do Fathom's starter categories fit my situation? (<a href="expenses.html">Expenses</a>)</li>
+  <li>How should I set the business-use percentage for mixed-use items, such as a phone or internet service, and what records support it? (<a href="expenses.html">Expenses</a>)</li>
+  <li>Should books, software, or payment-processing fees go on a different line than Fathom's category puts them? (<a href="expenses.html">Expenses</a>)</li>
+  <li>Can I deduct a home office, and should I use the simplified method or actual expenses? (Fathom doesn't track a home office yet.)</li>
+  <li>Are license renewals, CE courses, and consultation I pay for deductible? (<a href="licenses-ce.html">Licenses &amp; CE</a>)</li>
+</ul>
+
+<h2 id="mileage">Mileage<a class="anchor" href="#mileage" aria-label="Link to this section">¶</a></h2>
+<ul>
+  <li>Are my trips between home and my practice office business miles or commuting? Until you know, log them as <b class="ui">Pending</b>. (<a href="mileage.html">Mileage</a>)</li>
+  <li>Should I use the standard mileage rate or actual vehicle expenses, and does choosing one now limit my choices later? (<a href="mileage.html">Mileage</a>)</li>
+</ul>
+
+<h2 id="retirement">Retirement<a class="anchor" href="#retirement" aria-label="Link to this section">¶</a></h2>
+<ul>
+  <li>Which plan fits me best: a Solo 401(k), a SEP-IRA, or an IRA? Should my contributions be Roth or traditional? (<a href="retirement.html">Retirement</a>)</li>
+  <li>How much can I contribute as the employer, given my net earnings? (Fathom tracks contributions against the limits but doesn't calculate this.) (<a href="retirement.html">Retirement</a>)</li>
+  <li>When is the deadline to open a plan, and to make contributions that count for last year? (<a href="retirement.html">Retirement</a>)</li>
+  <li>If I'm old enough for catch-up contributions, do any of them have to be Roth? (<a href="retirement.html">Retirement</a>)</li>
+</ul>
+
+<h2 id="health">Health insurance and HSAs<a class="anchor" href="#health" aria-label="Link to this section">¶</a></h2>
+<ul>
+  <li>Do my health insurance premiums qualify for the self-employed health insurance deduction? (<a href="health.html">Health</a>)</li>
+  <li>Is my health plan HSA-qualified? If I was eligible for only part of the year, how much can I contribute? (Fathom tracks one HSA setting for the year and doesn't prorate.) (<a href="health.html">Health</a>)</li>
+  <li>Does Mississippi treat retirement contributions, health insurance, and HSA contributions the same way as the federal return?</li>
+</ul>
+
+<h2 id="setting-up">Setting up the business<a class="anchor" href="#setting-up" aria-label="Link to this section">¶</a></h2>
+<ul>
+  <li>Should I open a separate bank account for the practice, and do I need an EIN, or is my Social Security number enough?</li>
+  <li>What records should I keep, and for how long?</li>
+</ul></article><nav class="pager" aria-label="Previous and next"><a class="prev" href="glossary.html"><span class="dir">Previous</span>Glossary</a><a class="next" href="troubleshooting.html"><span class="dir">Next</span>Troubleshooting and known limitations</a></nav></main>
+<footer>Fathom Practice organizes your figures for you and your tax preparer. It isn't tax, legal, or financial advice. © 2026 Christopher Austin</footer>
+</div>
+</body>
+</html>
